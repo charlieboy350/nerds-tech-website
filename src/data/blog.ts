@@ -5069,6 +5069,149 @@ export const BLOG_POSTS: BlogPost[] = [
       slug: "ai-automation",
     },
   },
+  {
+    slug: "why-your-website-not-generating-leads",
+    title: "Why Your Website Is Not Generating Leads (and How to Fix It)",
+    excerpt:
+      "Your website gets visitors and almost no enquiries. The problem is rarely traffic. Here are the six reasons business websites fail to generate leads, and the fix plan that turns the same traffic into a pipeline.",
+    category: "Lead Generation",
+    date: "2026-11-24",
+    readTime: 8,
+    keywords: [
+      "why website not generating leads",
+      "website not generating leads",
+      "website lead generation",
+      "increase website leads",
+      "website conversion rate",
+      "business website leads",
+      "website not converting",
+      "fix website leads",
+    ],
+    sections: [
+      {
+        heading: "The Short Answer: You Have a Conversion Problem, Not a Traffic Problem",
+        paragraphs: [
+          "If your website gets visitors but almost no enquiries, the short answer is this: you do not have a traffic problem, you have a conversion problem. Most business websites lose visitors in the first few seconds because the visitor cannot tell what the business does, who it is for, or what to do next. The rest leave because the site asks for too much, shows no proof, loads slowly on a phone, or sends the enquiry into a void nobody answers. Fix those six leaks and the same traffic starts producing leads.",
+          "This matters because traffic without conversion is just an expense. A business paying for ads or content to bring people to a site that converts almost nobody is pouring money into a leaking bucket. Before spending more on bringing people in, fix the bucket. This post walks through each leak in the order a visitor experiences it, and ends with a simple 30 day plan to fix them in order of impact.",
+        ],
+      },
+      {
+        heading: "Reason 1: Visitors Cannot Tell What You Do in Five Seconds",
+        paragraphs: [
+          "A visitor decides whether to stay in about five seconds. In that time they need to answer three questions: what does this business do, is it for me, and what should I do next. Most business websites fail the first question. The headline talks about passion, excellence, or innovation instead of the service. The hero image is a stock photo. The visitor has to scroll and read to work out whether this is even the right kind of company.",
+          "The fix is blunt and cheap. Put a plain sentence at the top of the page that says what you do and who you do it for, for example: we design and build websites for dental clinics in Manchester. Then put one clear next step beside it: a button that says Book a free consultation or Get a quote, not Learn more. Test it on someone who knows nothing about your business and ask them what the company does after five seconds. If they cannot answer, rewrite the headline.",
+        ],
+        list: [
+          "One plain sentence at the top: what you do, and who you do it for",
+          "One clear button: book, get a quote, or call, not Learn more",
+          "Remove clever headlines that say nothing about the service",
+          "Test it on a stranger: five seconds, then ask what the business does",
+        ],
+      },
+      {
+        heading: "Reason 2: Your Site Asks for Too Much, Too Soon",
+        paragraphs: [
+          "A form with ten fields is a wall. Every field you add costs you enquiries. A visitor who is only curious will not give you their company size, budget, and full address before they know whether you can help. Many business websites still ask for all of it on the first contact, then wonder why the form is never submitted.",
+          "Ask for the minimum that lets you reply: name, email or phone, and one line about what they need. Everything else can wait for the call. If the enquiry is high value, offer a low friction first step instead of a form: a short call booking, a WhatsApp button, or a simple quote request. Each extra field is a filter, and most businesses cannot afford to filter out people who were ready to talk.",
+        ],
+        list: [
+          "Ask for name, contact, and one line about the need, nothing more",
+          "Offer a call booking or message button beside the form",
+          "Put the form where the visitor is, not only on a contact page",
+          "Reply fast: an enquiry answered in minutes converts far better than one answered tomorrow",
+        ],
+      },
+      {
+        heading: "Reason 3: There Is No Proof, So There Is No Trust",
+        paragraphs: [
+          "Nobody becomes a lead on a promise alone. Before a visitor fills in a form, they look for evidence: real work, real clients, real results, and a real business behind the site. A website with no portfolio, no testimonials, no case studies, no reviews, and no company details reads as a risk. The visitor leaves to find a competitor who looks established.",
+          "Proof does not need to be fancy. A few named clients or projects with photos, two or three short quotes from real customers, a Google review score shown on the page, and a real address and phone number all move the needle. Keep it honest: only show results you can stand behind, and never invent a testimonial or a client. One real case study beats ten stock photos of smiling people.",
+        ],
+        list: [
+          "Show real work with photos and named clients where possible",
+          "Add two or three short testimonials from real customers",
+          "Show your review score and a real address and phone number",
+          "Never invent testimonials, clients, or results",
+        ],
+      },
+      {
+        heading: "Reason 4: The Wrong People Are Finding You",
+        paragraphs: [
+          "A website can rank well and still generate no leads if it ranks for the wrong searches. A blog post about a general topic brings readers who will never buy. A service page written for everyone attracts no one in particular. The traffic looks healthy in analytics while the enquiry form stays empty.",
+          "Fix this by writing pages for the searches buyers actually make: the service plus the place, the problem plus the business type. A page built around website design for dental clinics in Leeds will bring fewer visitors than a post about design trends, and far more of them will be buyers. Check your analytics for the pages that bring traffic and ask which of them a buyer would ever land on.",
+        ],
+        list: [
+          "Build service pages around buyer searches: service plus place plus business type",
+          "Write for the decision a buyer is making, not for general readers",
+          "Check which pages bring traffic and which bring enquiries, then fix the mismatch",
+          "Answer the questions buyers ask, in plain language, on the page itself",
+        ],
+      },
+      {
+        heading: "Reason 5: Your Site Is Slow or Hard to Use on a Phone",
+        paragraphs: [
+          "Most of your visitors are on a phone, and most of them will leave if the site is slow or awkward. A page that takes several seconds to load, a button too small to tap, a form that needs pinching and zooming, or a phone number that cannot be tapped to call will quietly kill enquiries all day. The owner never sees it happen because it happens on someone else's phone.",
+          "Test the site on a real phone. Tap every button, fill in the form, and time the load on a mobile connection. Compress images, remove heavy sliders and popups that cover the screen, and make the call and message buttons big and easy to reach. Speed and mobile ease are not technical nice to haves, they are the front door of the business.",
+        ],
+        list: [
+          "Test the whole journey on a real phone: load, tap, fill in the form",
+          "Make phone numbers and message buttons tappable",
+          "Compress images and remove popups that cover the screen",
+          "Fix slow pages before spending more on ads or content",
+        ],
+      },
+      {
+        heading: "Reason 6: Leads Arrive and Nobody Follows Up",
+        paragraphs: [
+          "Some websites do generate enquiries and still produce no business, because the enquiry dies after it arrives. It lands in an inbox nobody checks, sits until Monday, gets a slow generic reply, or never gets a second message when the person does not reply. By then the buyer has moved on. Speed is the difference: the business that replies first usually wins the job.",
+          "Build a simple follow up system: an instant acknowledgement so the person knows the message arrived, a personal reply within the same working day at the latest, and a short sequence of reminders if they go quiet. A missed call should get a message back within minutes. None of this needs expensive software to start, a shared inbox, a phone notification, and a simple rule that every enquiry gets a reply the same day will recover leads you are already paying to generate.",
+        ],
+        list: [
+          "Send an instant acknowledgement for every enquiry",
+          "Reply personally within the same working day, faster is better",
+          "Follow up twice more if the person goes quiet, then stop",
+          "Return missed calls with a message within minutes",
+        ],
+      },
+      {
+        heading: "What to Fix First: A Simple 30 Day Plan",
+        paragraphs: [
+          "Fix in the order a visitor experiences the site, not in the order that feels most impressive. Week one: rewrite the headline and the first button, and cut the form to three fields. Week two: add proof, real work, testimonials, reviews, and contact details, and test the whole site on a phone. Week three: check analytics, find the pages buyers actually land on, and rewrite the worst ones around buyer searches. Week four: set up the follow up system and measure enquiries per week, not traffic.",
+          "Measure the right number. Traffic can rise while enquiries stay flat, and that tells you the site still leaks. Enquiries per hundred visitors, the conversion rate, is the number that matters. If it rises after a fix, keep going. If it does not, the leak is somewhere else in the list. Most business websites need fixes from this list, not a full rebuild.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I know if my website has a traffic problem or a conversion problem?",
+        a: "Look at two numbers: visitors per month and enquiries per month. If you get a steady flow of visitors and almost no enquiries, the problem is conversion, and this post is the fix list. If you get almost no visitors at all, the problem is traffic, and you need search visibility, local listings, and content aimed at buyers first. Most small business websites have both, but conversion is the cheaper fix and should come first.",
+      },
+      {
+        q: "How many leads should a small business website generate?",
+        a: "There is no universal number, because it depends on traffic, price, and how ready the buyer is. A useful way to judge it is the conversion rate: enquiries divided by visitors. For a local service business, around 2 to 5 enquiries per 100 visitors is a reasonable planning estimate, and below 1 per 100 usually means the site leaks. Track your own rate weekly and improve it; comparing yourself with other industries is less useful than watching your own trend.",
+      },
+      {
+        q: "Is my website too old to fix, or should I rebuild it?",
+        a: "Fix first. Most old websites can be improved a lot by rewriting the headline, cutting the form, adding proof, and speeding up the pages. Rebuild when the platform cannot do those things, when the site breaks on phones, when edits take days instead of minutes, or when the design actively damages trust. If you do rebuild, keep the pages and links that already rank in search, and fix the conversion problems at the same time, or the new site will repeat the old one's results.",
+      },
+      {
+        q: "How long does it take to see more leads after fixing a website?",
+        a: "Headline, form, and proof fixes can change enquiry numbers within a couple of weeks, because they affect the visitors you already have. Search changes take longer, usually one to three months, because search engines need time to notice rewritten pages. That is why the 30 day plan starts with conversion fixes and only then moves to search: you get early results while the slower work builds.",
+      },
+      {
+        q: "Do I need SEO, or is my website design the problem?",
+        a: "Usually both, in order. Design and messaging decide whether a visitor becomes a lead, and SEO decides whether the visitor arrives at all. Fix the conversion first so the visitors you already get turn into enquiries, then invest in search so more of the right visitors arrive. Spending on SEO before fixing conversion is the most common way businesses waste a marketing budget.",
+      },
+    ],
+    closingHeading: "Your Traffic Is Already There. Fix the Leaks.",
+    closingParagraphs: [
+      "Most businesses do not need more visitors before they need a better website. The traffic you already have is enough to prove the point: fix the headline, shorten the form, show the proof, reach the right people, speed up the phone experience, and answer every enquiry fast. Each fix is small. Together they are the difference between a website that costs money and one that brings in business.",      "If you would rather have it fixed properly than work through the list yourself, get in touch through the contact form. Tell us what your website does now and what a good month of enquiries would look like. We will audit the site against this list, show you the leaks in order of impact, and rebuild or fix what is holding it back.",
+    ],
+    serviceLink: {
+      label: "Web Design and Development",
+      slug: "web-design-development",
+    },
+  },
 
 ];
 
