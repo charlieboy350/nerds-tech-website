@@ -8,9 +8,9 @@ import { trackEvent } from "@/components/GoogleAnalytics";
 import FlatSelect from "./FlatSelect";
 
 const inputClsDark =
-  "w-full border-2 border-white/25 bg-black px-4 py-3.5 text-sm text-cream placeholder:text-zinc-500 outline-none focus:border-brand-400";
+  "w-full rounded-xl border border-ink-line bg-ink-soft px-4 py-3.5 text-[15px] text-paper placeholder:text-on-ink/60 outline-none focus:border-signal";
 const inputClsLight =
-  "w-full border-2 border-black/60 bg-cream px-4 py-3.5 text-sm text-black placeholder:text-zinc-500 outline-none focus:border-cobalt";
+  "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/60 outline-none focus:border-steel";
 
 /**
  * Reusable contact form — used in the homepage ContactSection
@@ -22,7 +22,7 @@ export default function ContactForm({
   tone = "dark",
 }: { onSent?: () => void; idPrefix?: string; tone?: "dark" | "light" } = {}) {
   const inputCls = tone === "light" ? inputClsLight : inputClsDark;
-  const labelCls = tone === "light" ? "mb-2 block text-sm font-bold text-black" : "mb-2 block text-sm font-bold text-cream";
+  const labelCls = tone === "light" ? "mb-2 block text-sm font-semibold text-ink" : "mb-2 block text-sm font-semibold text-paper";
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,17 +65,17 @@ export default function ContactForm({
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.1 }}
-          className="grid size-20 place-items-center bg-cobalt text-white"
+          className="grid size-20 place-items-center rounded-full bg-signal text-ink"
         >
           <CheckCircle2 className="size-10" />
         </motion.span>
-        <h3 className="mt-6 font-display text-2xl font-black uppercase text-current">Message received!</h3>
+        <h3 className="t-h3 mt-6 text-current">Message sent</h3>
         <p className="mt-2 max-w-sm text-sm opacity-70">
-          Thanks for reaching out, we’ll get back to you within 24 hours with next steps.
+          We’ll reply within 24 hours with next steps and, where we can, a fixed quote.
         </p>
         <button
           onClick={() => setSent(false)}
-          className="mt-6 text-sm font-bold uppercase tracking-wider underline underline-offset-4"
+          className="mt-6 text-sm font-semibold underline underline-offset-4"
         >
           Send another message
         </button>
@@ -142,17 +142,17 @@ export default function ContactForm({
       </div>
       <div className="sm:col-span-2">
         {error && (
-          <p role="alert" className="mb-4 border-2 border-red-600 bg-red-600/10 px-4 py-3 text-sm font-semibold text-red-500">
+          <p role="alert" className="mb-4 rounded-xl border border-red-500/60 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-600">
             {error}
           </p>
         )}
         <button
           type="submit"
           disabled={sending}
-          className={`inline-flex whitespace-nowrap w-full items-center justify-center gap-2 px-8 py-4 text-base font-bold uppercase tracking-wider disabled:opacity-60 sm:w-auto ${tone === "light" ? "bg-black text-cream hover:bg-cobalt hover:text-white" : "bg-cobalt text-white hover:bg-cream hover:text-black"}`}
+          className={`btn w-full disabled:opacity-60 sm:w-auto ${tone === "light" ? "btn-ink" : "btn-signal"}`}
         >
           {sending ? "Sending…" : "Send message"}
-          <Send className="size-4" />
+          <Send className="size-4" aria-hidden="true" />
         </button>
         <p className="mt-3 text-xs opacity-60">
           By submitting, you agree to be contacted about your inquiry. We never share your details.

@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Marquee from "@/components/Marquee";
-import Services from "@/components/home/Services";
-import AiIntegration from "@/components/home/AiIntegration";
 import Stats from "@/components/home/Stats";
+import Services from "@/components/home/Services";
 import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
 import Testimonials from "@/components/home/Testimonials";
+import AiIntegration from "@/components/home/AiIntegration";
 import Pricing from "@/components/home/Pricing";
 import Faq from "@/components/home/Faq";
 import ContactSection from "@/components/home/ContactSection";
-import CtaBanner from "@/components/CtaBanner";
 import JsonLd from "@/components/JsonLd";
 import { FAQS } from "@/data/content";
 import { SITE } from "@/site";
@@ -41,16 +39,14 @@ export default function HomePage() {
     <>
       <JsonLd data={faqSchema} />
       <Hero />
-      <Marquee />
-      <Services limit={6} />
-      <AiIntegration />
       <Stats />
-      <Work limit={6} />
+      <Services />
+      <Work limit={5} />
       <Process />
       <Testimonials />
+      <AiIntegration />
       <Pricing />
       <Faq />
-      <CtaBanner />
       <ContactSection />
     </>
   );

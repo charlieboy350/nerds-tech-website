@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Work from "@/components/home/Work";
 import Testimonials from "@/components/home/Testimonials";
-import CtaBanner from "@/components/CtaBanner";
 import { PROJECTS } from "@/data/content";
 import { SITE } from "@/site";
 
@@ -22,13 +21,14 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
-        title="Work we're proud to sign."
-        sub="A selection of recent launches across web, brand, mobile, and AI. Every project below shipped on time, and kept performing after."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
+        title="Work we are proud to put our name on."
+        sub="Recent launches across web, brand, mobile and AI. Each one shipped on time and kept performing afterwards."
       />
-      <Work limit={PROJECTS.length} filterable tight />
-      <Testimonials />
-      <CtaBanner />
+      <Work limit={PROJECTS.length} filterable showHeading={false} />
+      <div className="border-t border-line">
+        <Testimonials />
+      </div>
     </>
   );
 }

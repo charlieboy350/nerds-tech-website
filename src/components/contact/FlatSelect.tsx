@@ -49,13 +49,13 @@ export default function FlatSelect({ id, name, options, placeholder, tone = "dar
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center justify-between gap-3 border-2 px-4 py-3.5 text-left text-sm outline-none ${
+        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-[15px] outline-none ${
           dark
-            ? "border-white/25 bg-black text-cream focus:border-brand-400"
-            : "border-black/60 bg-cream text-black focus:border-cobalt"
+            ? "border-ink-line bg-ink-soft text-paper focus:border-signal"
+            : "border-line bg-white text-ink focus:border-steel"
         }`}
       >
-        <span className={value ? "" : "text-zinc-500"}>{value || placeholder}</span>
+        <span className={value ? "" : "opacity-60"}>{value || placeholder}</span>
         <ChevronDown className={`size-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
@@ -63,8 +63,8 @@ export default function FlatSelect({ id, name, options, placeholder, tone = "dar
         <ul
           role="listbox"
           aria-labelledby={id}
-          className={`absolute inset-x-0 top-full z-30 mt-2 max-h-60 overflow-auto border-2 py-1 ${
-            dark ? "border-white/25 bg-black" : "border-black/60 bg-cream"
+          className={`absolute inset-x-0 top-full z-30 mt-2 max-h-60 overflow-auto rounded-xl border py-1.5 ${
+            dark ? "border-ink-line bg-ink-soft" : "border-line bg-white"
           }`}
         >
           {options.map((opt) => {
@@ -79,10 +79,12 @@ export default function FlatSelect({ id, name, options, placeholder, tone = "dar
                   }}
                   className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm ${
                     selected
-                      ? "bg-cobalt text-white"
+                      ? dark
+                        ? "bg-signal text-ink"
+                        : "bg-ink text-paper"
                       : dark
-                        ? "text-zinc-200 hover:bg-white hover:text-black"
-                        : "text-zinc-800 hover:bg-black hover:text-cream"
+                        ? "text-paper hover:bg-ink"
+                        : "text-ink hover:bg-mist"
                   }`}
                 >
                   {opt}

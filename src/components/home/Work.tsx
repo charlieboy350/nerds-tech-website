@@ -3,99 +3,137 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, TrendingUp } from "lucide-react";
-import { PROJECTS } from "@/data/content";
+import { PROJECTS, type Project } from "@/data/content";
 import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
 
 const CATEGORIES = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
 
-export default function Work({ limit = 6, filterable = false, tight = false }: { limit?: number; filterable?: boolean; tight?: boolean }) {
+function Result({ text }: { text: string }) {
+  return (
+    <p className="mt-4 flex items-center gap-2.5 text-[15px] font-medium">
+      <span className="size-2 shrink-0 rounded-full bg-signal ring-4 ring-signal/20" aria-hidden="true" />
+      {text}
+    </p>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="group relative">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-mist">
+        <Image
+          src={project.image}
+          alt={`${project.client}: ${project.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          style={{ objectPosition: project.imagePosition ?? "center" }}
+        />
+      </div>
+      <p className="mt-6 text-sm font-semibold text-steel-deep">
+        {project.client}
+        <span className="font-normal text-muted"> in {project.category}</span>
+      </p>
+      <h3 className="t-h3 mt-2">
+        <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+          {project.title}
+        </Link>
+      </h3>
+      <Result text={project.result} />
+    </article>
+  );
+}
+
+export default function Work({
+  limit = 5,
+  filterable = false,
+  showHeading = true,
+}: {
+  limit?: number;
+  filterable?: boolean;
+  showHeading?: boolean;
+}) {
   const [active, setActive] = useState("All");
   const filtered = active === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === active);
   const projects = filtered.slice(0, limit);
-  const countFor = (cat: string) => (cat === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length);
+  const [feature, ...rest] = projects;
+  const countFor = (cat: string) =>
+    cat === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
 
   return (
-    <section className={`bg-black ${tight ? "pt-10 pb-24 sm:pt-14 sm:pb-32" : "py-24 sm:py-32"}`} aria-label="Selected work">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Recent work"
-          title="A few things we've shipped."
-          sub="Real projects, real outcomes. Every engagement below combined at least two of our disciplines, that's where the magic happens."
-        />
-
-        {filterable && (
-          <Reveal className="mt-10">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
-              {CATEGORIES.map((cat) => {
-                const isActive = active === cat;
-                return (
-                  <button
-                    key={cat}
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActive(cat)}
-                    className={`whitespace-nowrap border px-5 py-2.5 text-sm font-bold uppercase tracking-wider ${
-                      isActive
-                        ? "border-cobalt bg-cobalt text-white"
-                        : "border-white/25 text-zinc-400 hover:bg-white hover:text-black"
-                    }`}
-                  >
-                    {cat}
-                    <span className={`ml-2 text-xs ${isActive ? "text-white/70" : "text-zinc-500"}`}>
-                      {countFor(cat)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </Reveal>
+    <section className={showHeading ? "py-24 sm:py-32" : "pt-12 pb-24 sm:pb-32"} aria-label="Selected work">
+      <div className="wrap">
+        {showHeading && (
+          <SectionHeading
+            title="Recent work, and what it changed."
+            sub="Every project here combined at least two of our disciplines. That overlap is where most of the results came from."
+          />
         )}
 
-        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <Reveal key={project.slug} delay={(i % 2) * 0.1}>
-              <article className="group relative">
-                <div className="relative h-64 overflow-hidden bg-ink-800 sm:h-80">
-                  <Image
-                    src={project.image}
-                    alt={`${project.client} | ${project.title}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute left-0 top-0 bg-cobalt px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-                    {project.category}
-                  </span>
-                </div>
-                <div className="border-b-2 border-white/15 pb-8 pt-6 group-hover:border-cobalt">
-                  <p className="font-display text-sm font-black uppercase tracking-[0.2em] text-zinc-500">{project.client}</p>
-                  <h3 className="mt-2 font-display text-2xl font-black uppercase leading-tight tracking-tight text-cream sm:text-3xl">
-                    <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 hover:text-brand-400">
-                      {project.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">{project.description}</p>
-                  <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-brand-400">
-                    <TrendingUp className="size-4" />
-                    {project.result}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        {filterable && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+            {CATEGORIES.map((cat) => {
+              const isActive = active === cat;
+              return (
+                <button
+                  key={cat}
+                  aria-pressed={isActive}
+                  onClick={() => setActive(cat)}
+                  className={`rounded-full border px-4 py-2 text-[15px] font-medium transition-colors ${
+                    isActive ? "border-ink bg-ink text-paper" : "border-line text-ink hover:border-ink"
+                  }`}
+                >
+                  {cat}
+                  <span className={`ml-2 text-sm ${isActive ? "text-on-ink" : "text-muted"}`}>{countFor(cat)}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {feature && (
+          <article className={`group relative grid gap-8 lg:grid-cols-12 lg:items-end ${showHeading ? "mt-16" : "mt-10"}`}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-mist lg:col-span-8">
+              <Image
+                src={feature.image}
+                alt={`${feature.client}: ${feature.title}`}
+                fill
+                priority={!showHeading}
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                style={{ objectPosition: feature.imagePosition ?? "center" }}
+              />
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm font-semibold text-steel-deep">
+                {feature.client}
+                <span className="font-normal text-muted"> in {feature.category}</span>
+              </p>
+              <h3 className="mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-tight tracking-tight">
+                <Link href={`/work/${feature.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                  {feature.title}
+                </Link>
+              </h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{feature.description}</p>
+              <Result text={feature.result} />
+            </div>
+          </article>
+        )}
+
+        {rest.length > 0 && (
+          <div className="mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2">
+            {rest.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        )}
 
         {limit < PROJECTS.length && (
-          <Reveal className="mt-14">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 whitespace-nowrap bg-cream px-8 py-4 text-sm font-bold uppercase tracking-wider text-black hover:bg-cobalt hover:text-white"
-            >
-              View all case studies <ArrowUpRight className="size-4" />
+          <div className="mt-16 flex justify-start">
+            <Link href="/work" className="btn btn-line">
+              All {PROJECTS.length} case studies
             </Link>
-          </Reveal>
+          </div>
         )}
       </div>
     </section>

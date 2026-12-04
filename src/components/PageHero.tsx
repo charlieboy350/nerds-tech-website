@@ -1,31 +1,26 @@
-import SplitWords from "@/components/SplitWords";
-import Reveal from "@/components/Reveal";
+import type { ReactNode } from "react";
+import Trail, { type Crumb } from "@/components/brand/Trail";
 
 interface PageHeroProps {
-  eyebrow: string;
   title: string;
   sub?: string;
+  crumbs?: Crumb[];
+  children?: ReactNode;
 }
 
-/** Inner-page hero — pure black, oversized split-word title. */
-export default function PageHero({ eyebrow, title, sub }: PageHeroProps) {
+/** Inner-page opening: trail, large headline, and an offset lede. */
+export default function PageHero({ title, sub, crumbs, children }: PageHeroProps) {
   return (
-    <section className="bg-black pt-36 pb-20 sm:pt-44 sm:pb-28" aria-label="Page introduction">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <Reveal>
-          <p className="eyebrow">{eyebrow}</p>
-        </Reveal>
-        <SplitWords
-          as="h1"
-          className="mt-8 max-w-5xl font-display text-4xl font-black uppercase leading-[1.0] tracking-tight text-cream sm:text-6xl lg:text-7xl"
-        >
-          {title}
-        </SplitWords>
-        {sub && (
-          <Reveal delay={0.2}>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">{sub}</p>
-          </Reveal>
-        )}
+    <section className="border-b border-line pt-32 pb-16 sm:pt-40 sm:pb-20" aria-label="Page introduction">
+      <div className="wrap">
+        {crumbs && <Trail crumbs={crumbs} />}
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          <h1 className="t-hero text-balance lg:col-span-9">{title}</h1>
+          {sub && (
+            <p className="t-lede max-w-xl text-muted lg:col-span-5 lg:col-start-8">{sub}</p>
+          )}
+        </div>
+        {children}
       </div>
     </section>
   );

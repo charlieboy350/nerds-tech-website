@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, Check, ChevronRight, Clock } from "lucide-react";
-import GsapReveal from "@/components/gsap/GsapReveal";
-import CtaBanner from "@/components/CtaBanner";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import HoverFaq from "@/components/HoverFaq";
+import Trail from "@/components/brand/Trail";
 import { BLOG_POSTS, getPost, formatDate } from "@/data/blog";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
@@ -94,166 +93,113 @@ export default async function BlogPostPage({
     <>
       <JsonLd data={[articleSchema, breadcrumbSchema, faqSchema]} />
 
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-4xl px-5 pt-28 sm:px-8 sm:pt-36">
-        <ol className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
-          <li>
-            <Link href="/" className="transition-colors hover:text-brand-400">Home</Link>
-          </li>
-          <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-          <li>
-            <Link href="/blog" className="transition-colors hover:text-brand-400">Blog</Link>
-          </li>
-          <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-          <li className="max-w-[220px] truncate text-zinc-300 sm:max-w-none">{post.title}</li>
-        </ol>
-      </nav>
-
-      <header className="relative overflow-hidden bg-ink-950">
-        <div data-beam="1" className="light-beam absolute inset-0" aria-hidden="true" />
-        <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="relative mx-auto max-w-4xl px-5 pt-10 sm:px-8 sm:pt-14">
-        <GsapReveal>
-          <span className="inline-flex items-center gap-2 bg-brand-500/10 px-3.5 py-1.5 text-xs font-semibold text-brand-400">
-            {post.category}
-          </span>
-        </GsapReveal>
-        <GsapReveal delay={0.08}>
-          <h1 className="mt-5 font-display text-3xl font-black uppercase tracking-tight text-cream sm:text-5xl">
-            {post.title}
-          </h1>
-        </GsapReveal>
-        <GsapReveal delay={0.16}>
-          <p className="mt-5 text-lg leading-relaxed text-zinc-400">{post.excerpt}</p>
-        </GsapReveal>
-        <GsapReveal delay={0.2}>
-          <div className="mt-6 flex flex-col items-center gap-2 text-sm sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-4 sm:gap-y-2">
-            <div className="flex items-center gap-x-4">
-              <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                <Calendar className="size-4 text-brand-400" />
-                {formatDate(post.date)}
-              </span>
-              <span className="size-1 rounded-full bg-zinc-600" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5 text-zinc-300">
-                <Clock className="size-4 text-brand-400" />
-                {post.readTime} min read
-              </span>
-            </div>
-            <span className="hidden size-1 rounded-full bg-zinc-600 sm:block" aria-hidden="true" />
-            <span className="text-zinc-400">
-              By <span className="font-semibold text-white">{SITE.name}</span>
-            </span>
+      <header className="border-b border-line pt-32 pb-14 sm:pt-40 sm:pb-16">
+        <div className="wrap">
+          <Trail crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} />
+          <div className="mt-10 max-w-4xl">
+            <p className="text-sm font-semibold text-steel-deep">{post.category}</p>
+            <h1 className="mt-4 text-[clamp(2.2rem,4.6vw,3.9rem)] font-bold leading-[1.04] tracking-[-0.03em] text-balance">
+              {post.title}
+            </h1>
+            <p className="t-lede mt-6 max-w-2xl text-muted">{post.excerpt}</p>
+            <p className="mt-8 text-[15px] text-muted">
+              By <span className="font-medium text-ink">{SITE.name}</span>, {formatDate(post.date)}.{" "}
+              {post.readTime} min read
+            </p>
           </div>
-        </GsapReveal>
         </div>
       </header>
 
-      <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-        {post.sections.map((section, i) => (
-          <GsapReveal key={section.heading} delay={Math.min(i * 0.03, 0.15)}>
-            <section className="mb-12">
-              <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cream">
-                {section.heading}
-              </h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-zinc-300 sm:text-base">
-                {section.paragraphs.map((para, j) => (
+      <div className="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+        {/* Contents */}
+        <aside className="hidden lg:col-span-3 lg:block">
+          <nav aria-label="In this article" className="sticky top-28">
+            <p className="text-sm font-semibold">In this article</p>
+            <ol className="rail mt-4 space-y-2.5">
+              {post.sections.map((section, i) => (
+                <li key={section.heading} className="relative flex items-start gap-3 text-sm leading-snug">
+                  <span className="relative z-10 mt-1 ml-[0.4rem] size-2 shrink-0 rounded-full border-[1.5px] border-muted bg-paper" aria-hidden="true" />
+                  <a href={`#s-${i}`} className="text-muted hover:text-ink">
+                    {section.heading}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <article className="min-w-0 lg:col-span-8 lg:col-start-5">
+          <div className="max-w-[44rem]">
+            {post.sections.map((section, i) => (
+              <section key={section.heading} id={`s-${i}`} className="mb-14 scroll-mt-28">
+                <h2 className="text-[1.7rem] font-semibold leading-tight tracking-tight">{section.heading}</h2>
+                <div className="prose-nt mt-5">
+                  {section.paragraphs.map((para, j) => (
+                    <p key={j}>{para}</p>
+                  ))}
+                </div>
+                {section.list && section.list.length > 0 && (
+                  <ul className="mt-6 space-y-3 border-l-2 border-line pl-6">
+                    {section.list.map((item, j) => (
+                      <li key={j} className="relative text-[1.05rem] leading-relaxed text-[#2b3858]">
+                        <span className="absolute -left-[1.85rem] top-[0.6rem] size-2.5 rounded-full bg-steel" aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            <section className="mb-16 rounded-[var(--radius-card)] bg-ink p-8 text-paper sm:p-10">
+              <h2 className="t-h3">{post.closingHeading}</h2>
+              <div className="mt-4 space-y-4 text-[16px] leading-relaxed text-on-ink">
+                {post.closingParagraphs.map((para, j) => (
                   <p key={j}>{para}</p>
                 ))}
               </div>
-              {section.list && section.list.length > 0 && (
-                <ul className="mt-5 space-y-3">
-                  {section.list.map((item, j) => (
-                    <li key={j} className="flex items-start gap-3 text-[15px] leading-relaxed text-zinc-300">
-                      <span className="mt-1 grid size-5 shrink-0 place-items-center bg-brand-500/15 text-brand-400">
-                        <Check className="size-3" />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <ContactButton className="btn btn-signal">Talk to us about your project</ContactButton>
+                {post.serviceLink && (
+                  <Link href={`/services/${post.serviceLink.slug}`} className="btn btn-line-dark">
+                    Explore {post.serviceLink.label}
+                  </Link>
+                )}
+              </div>
             </section>
-          </GsapReveal>
-        ))}
 
-        <GsapReveal>
-          <section className="mb-12 border border-brand-400/20 bg-brand-500/5 p-8 sm:p-10">
-            <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cream">
-              {post.closingHeading}
-            </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-zinc-300 sm:text-base">
-              {post.closingParagraphs.map((para, j) => (
-                <p key={j}>{para}</p>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ContactButton
-                className="group inline-flex whitespace-nowrap items-center gap-2 bg-brand-400 btn-gradient-rev px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
-              >
-                Talk to us about automation
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </ContactButton>
-              {post.serviceLink && (
-                <Link
-                  href={`/services/${post.serviceLink.slug}`}
-                  className="group inline-flex whitespace-nowrap items-center gap-2 border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-brand-400/50 hover:bg-brand-500/10"
-                >
-                  Explore {post.serviceLink.label}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              )}
-            </div>
-          </section>
-        </GsapReveal>
+            {post.faqs.length > 0 && (
+              <section aria-labelledby="post-faq">
+                <h2 id="post-faq" className="text-[1.7rem] font-semibold leading-tight tracking-tight">
+                  Frequently asked questions
+                </h2>
+                <div className="mt-6">
+                  <HoverFaq faqs={post.faqs} idPrefix="post-faq" />
+                </div>
+              </section>
+            )}
+          </div>
+        </article>
+      </div>
 
-        {post.faqs.length > 0 && (
-          <section aria-label="Frequently asked questions" className="mb-4">
-            <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cream">
-              Frequently asked questions
-            </h2>
-            <p className="mt-2 text-sm text-zinc-500">Select a question to reveal the answer.</p>
-            <div className="mt-6">
-              <HoverFaq faqs={post.faqs} />
-            </div>
-          </section>
-        )}
-      </article>
-
-      <nav aria-label="More articles" className="mx-auto max-w-4xl px-5 pb-20 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Link
-            href={`/blog/${prev.slug}`}
-            className="group border border-white/10 bg-ink-800/50 p-6 transition-all duration-300 hover:border-brand-400/40 hover:bg-ink-800"
-          >
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-              <ArrowLeft className="size-3.5" /> Previous
-            </span>
-            <span className="mt-2 block font-display text-base font-semibold text-white transition-colors group-hover:text-brand-300">
-              {prev.title}
+      <nav aria-label="More articles" className="border-t border-line">
+        <div className="wrap grid sm:grid-cols-2">
+          <Link href={`/blog/${prev.slug}`} className="group flex items-center gap-4 border-b border-line py-10 sm:border-b-0 sm:border-r sm:pr-8">
+            <ArrowLeft className="size-5 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
+            <span>
+              <span className="block text-sm text-muted">Previous</span>
+              <span className="mt-1 block text-lg font-semibold">{prev.title}</span>
             </span>
           </Link>
-          <Link
-            href={`/blog/${next.slug}`}
-            className="group border border-white/10 bg-ink-800/50 p-6 text-right transition-all duration-300 hover:border-brand-400/40 hover:bg-ink-800"
-          >
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-              Next <ArrowRight className="size-3.5" />
+          <Link href={`/blog/${next.slug}`} className="group flex items-center justify-end gap-4 py-10 text-right sm:pl-8">
+            <span>
+              <span className="block text-sm text-muted">Next</span>
+              <span className="mt-1 block text-lg font-semibold">{next.title}</span>
             </span>
-            <span className="mt-2 block font-display text-base font-semibold text-white transition-colors group-hover:text-brand-300">
-              {next.title}
-            </span>
-          </Link>
-        </div>
-        <div className="mt-8 text-center">
-          <Link
-            href="/blog"
-            className="inline-flex whitespace-nowrap items-center gap-2 border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-brand-400/50 hover:bg-brand-500/10"
-          >
-            <ArrowLeft className="size-4" /> All articles
+            <ArrowRight className="size-5 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
           </Link>
         </div>
       </nav>
-
-      <CtaBanner />
     </>
   );
 }

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import GsapReveal from "@/components/gsap/GsapReveal";
-import CtaBanner from "@/components/CtaBanner";
+import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import HoverFaq from "@/components/HoverFaq";
+import Trail from "@/components/brand/Trail";
 import { SERVICES, PROJECTS } from "@/data/content";
 import { getServiceDetail } from "@/data/service-details";
+import { clusterOf, servicesIn } from "@/data/clusters";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
 
@@ -83,184 +83,157 @@ export default async function ServicePage({
       }
     : null;
 
+  const cluster = clusterOf(service.slug);
+  const siblings = cluster ? servicesIn(cluster).filter((s) => s.slug !== service.slug) : [];
+
   return (
     <>
       <JsonLd data={[serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]} />
 
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-[1440px] px-5 pt-28 sm:px-8 sm:pt-36">
-        <ol className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
-          <li><Link href="/" className="transition-colors hover:text-brand-400">Home</Link></li>
-          <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-          <li><Link href="/services" className="transition-colors hover:text-brand-400">Services</Link></li>
-          <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-          <li className="text-zinc-300">{service.title}</li>
-        </ol>
-      </nav>
-
       {/* Hero */}
-      <header className="relative overflow-hidden bg-ink-950 pt-10 pb-14 sm:pt-14 sm:pb-20">
-        <div data-beam="1" className="light-beam absolute inset-0" aria-hidden="true" />
-        <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
-          <GsapReveal>
-            <span className="grid size-16 place-items-center bg-cobalt text-white">
-              <Icon className="size-8" />
-            </span>
-          </GsapReveal>
-          <GsapReveal delay={0.08}>
-            <h1 className="mt-6 max-w-4xl font-display text-4xl font-black uppercase tracking-tight text-cream sm:text-5xl lg:text-6xl">
-              {service.title}
-            </h1>
-          </GsapReveal>
-          <GsapReveal delay={0.16}>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              {service.long}
-            </p>
-          </GsapReveal>
-          <GsapReveal delay={0.24}>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ContactButton
-                className="group inline-flex whitespace-nowrap items-center justify-center gap-2 btn-gradient px-8 py-4 text-base font-bold uppercase tracking-wider text-white hover:bg-cream hover:text-black shadow-steel-500/30 transition-transform hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
-              >
-                Start your project
-                <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-              </ContactButton>
-              <Link
-                href="/services"
-                className="group inline-flex whitespace-nowrap items-center justify-center gap-2 border border-white/15 bg-white/[0.03] px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:border-brand-400/50 hover:bg-brand-500/10 sm:w-auto"
-              >
-                All services
-              </Link>
+      <header className="border-b border-line pt-32 pb-16 sm:pt-40 sm:pb-20">
+        <div className="wrap">
+          <Trail
+            crumbs={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: service.title },
+            ]}
+          />
+          <div className="mt-10 grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              {cluster && (
+                <Link
+                  href={`/services#${cluster.id}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-steel-deep hover:border-ink"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  {cluster.name}
+                </Link>
+              )}
+              <h1 className="t-hero mt-6 text-balance">{service.title}</h1>
+              <p className="t-lede mt-6 max-w-2xl text-muted">{service.long}</p>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <ContactButton className="btn btn-ink">
+                  <span className="dot text-signal" aria-hidden="true" />
+                  Start a project
+                </ContactButton>
+                <Link href="/services" className="btn btn-line">
+                  All services
+                </Link>
+              </div>
             </div>
-          </GsapReveal>
+
+            <aside className="rounded-[var(--radius-card)] bg-ink p-8 text-paper lg:col-span-4 lg:col-start-9 lg:self-start">
+              <h2 className="font-semibold">What you get</h2>
+              <ul className="rail mt-5 space-y-3">
+                {service.deliverables.map((d) => (
+                  <li key={d} className="relative flex items-start gap-4 text-[15px]">
+                    <span className="relative z-10 mt-[0.3rem] ml-[0.4rem] size-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+              {siblings.length > 0 && cluster && (
+                <div className="mt-8 border-t border-ink-line pt-6">
+                  <p className="text-sm text-on-ink">Often paired with</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {siblings.map((s) => (
+                      <li key={s.slug}>
+                        <Link href={`/services/${s.slug}`} className="text-[15px] font-medium hover:text-signal">
+                          {s.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </aside>
+          </div>
         </div>
       </header>
 
       {/* Problems & solutions */}
       {detail && detail.problems.length > 0 && (
-        <section aria-label="Problems this service solves" className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20">
-          <GsapReveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-steel-400">
-              Real world problems
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-3xl font-black uppercase tracking-tight text-cream sm:text-4xl">
-              Sound familiar? Here&apos;s how we fix it.
+        <section aria-labelledby="problems-title" className="py-20 sm:py-28">
+          <div className="wrap">
+            <h2 id="problems-title" className="t-h2 max-w-2xl text-balance">
+              Sound familiar? Here is how we fix it.
             </h2>
-          </GsapReveal>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {detail.problems.map((problem, i) => (
-              <GsapReveal key={problem.title} delay={Math.min(i * 0.06, 0.24)}>
-                <article className="group flex h-full flex-col border border-white/10 bg-ink-800/60 p-8 transition-all duration-300 hover:border-brand-400/40 hover:bg-ink-800">
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-400/90">
-                    The problem
-                  </span>
-                  <h3 className="mt-3 font-display text-xl font-black uppercase tracking-tight text-cream">
-                    {problem.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
-                    {problem.description}
-                  </p>
-                  <div className="my-6 h-px bg-cobalt" aria-hidden="true" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-400">
-                    Our solution
-                  </span>
-                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-zinc-300">
+            <div className="mt-14 border-t border-line">
+              <div className="hidden grid-cols-12 gap-8 border-b border-line py-4 text-sm text-muted md:grid">
+                <p className="col-span-5">The problem</p>
+                <p className="col-span-6 col-start-7">What we do about it</p>
+              </div>
+              {detail.problems.map((problem) => (
+                <article key={problem.title} className="grid gap-6 border-b border-line py-10 md:grid-cols-12 md:gap-8">
+                  <div className="md:col-span-5">
+                    <h3 className="t-h3">{problem.title}</h3>
+                    <p className="mt-3 text-[16px] leading-relaxed text-muted">{problem.description}</p>
+                  </div>
+                  <div className="relative hidden md:col-span-1 md:block" aria-hidden="true">
+                    <span className="absolute left-0 right-0 top-3 h-px bg-line" />
+                    <span className="absolute -left-1 top-2 size-2 rounded-full border-[1.5px] border-muted bg-paper" />
+                    <span className="absolute -right-1 top-2 size-2 rounded-full bg-steel" />
+                  </div>
+                  <p className="text-[16px] leading-relaxed md:col-span-6">
+                    <span className="mb-2 block text-sm font-semibold text-steel-deep md:hidden">What we do about it</span>
                     {problem.solution}
                   </p>
                 </article>
-              </GsapReveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Deliverables */}
-      <section aria-label="What you get" className="border-t border-white/5 bg-ink-900/40">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20">
-          <GsapReveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-steel-400">
-              Deliverables
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-3xl font-black uppercase tracking-tight text-cream sm:text-4xl">
-              What&apos;s included
-            </h2>
-          </GsapReveal>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {service.deliverables.map((d, i) => (
-              <GsapReveal key={d} delay={Math.min(i * 0.05, 0.2)}>
-                <li className="group flex items-start gap-3 border border-white/10 bg-ink-800/50 p-5 transition-all duration-300 hover:border-brand-400/40 hover:bg-ink-800">
-                  <span className="grid size-6 shrink-0 place-items-center bg-brand-500/15 text-brand-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500/25 ">
-                    <Check className="size-3.5" />
-                  </span>
-                  <span className="text-[15px] text-zinc-200">{d}</span>
-                </li>
-              </GsapReveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Related case study */}
-      {related && (
-        <section aria-label="Related work" className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20">
-          <GsapReveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-steel-400">
-              Proof, not promises
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-3xl font-black uppercase tracking-tight text-cream sm:text-4xl">
-              See it in action
-            </h2>
-          </GsapReveal>
-          <GsapReveal delay={0.1}>
-            <Link
-              href={`/work/${related.slug}`}
-              className="group mt-10 grid overflow-hidden border border-white/10 bg-ink-800/60 transition-all duration-300 hover:border-brand-400/40 lg:grid-cols-2"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={related.image}
-                  alt={`${related.client} | ${related.title}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-              <div className="flex flex-col justify-center p-8 sm:p-12">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">
-                  {related.category}
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-black uppercase tracking-tight text-cream transition-colors group-hover:text-brand-300 sm:text-3xl">
-                  {related.client}: {related.title}
-                </h3>
-                <p className="mt-4 leading-relaxed text-zinc-400">{related.description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-400">
-                  Read the case study
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
-          </GsapReveal>
-        </section>
-      )}
-
-      {/* FAQ */}
-      {detail && detail.faqs.length > 0 && (
-        <section aria-label="Frequently asked questions" className="border-t border-white/5 bg-ink-900/40">
-          <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-20">
-            <GsapReveal>
-              <h2 className="font-display text-3xl font-black uppercase tracking-tight text-cream sm:text-4xl">
-                Questions, answered
-              </h2>
-              <p className="mt-3 text-sm text-zinc-500">Select a question to reveal the answer.</p>
-            </GsapReveal>
-            <div className="mt-10">
-              <HoverFaq faqs={detail.faqs} />
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      <CtaBanner />
+      {/* Related case study */}
+      {related && (
+        <section aria-label="Related work" className="bg-mist py-20 sm:py-28">
+          <div className="wrap">
+            <Link href={`/work/${related.slug}`} className="group grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] lg:col-span-7">
+                <Image
+                  src={related.image}
+                  alt={`${related.client}: ${related.title}`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  style={{ objectPosition: related.imagePosition ?? "center" }}
+                />
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                <p className="text-sm font-semibold text-steel-deep">See it in a real project</p>
+                <h2 className="t-h2 mt-4 text-balance">
+                  {related.client}: {related.title}
+                </h2>
+                <p className="mt-4 text-[16px] leading-relaxed text-muted">{related.description}</p>
+                <p className="mt-6 flex items-center gap-2.5 font-medium">
+                  <span className="size-2 rounded-full bg-signal ring-4 ring-signal/20" aria-hidden="true" />
+                  {related.result}
+                </p>
+                <span className="link mt-8 inline-flex items-center gap-1.5">
+                  Read the case study <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* FAQ */}
+      {detail && detail.faqs.length > 0 && (
+        <section aria-labelledby="faq-title" className="py-20 sm:py-28">
+          <div className="wrap grid gap-12 lg:grid-cols-12">
+            <h2 id="faq-title" className="t-h2 lg:col-span-4">
+              Questions about {service.title}
+            </h2>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <HoverFaq faqs={detail.faqs} idPrefix="svc-faq" />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
