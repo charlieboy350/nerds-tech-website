@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CLUSTERS, servicesIn } from "@/data/clusters";
 import SectionHeading from "@/components/SectionHeading";
+import Photo from "@/components/Photo";
+import { servicePhoto } from "@/data/photos";
 
 /** The twelve services, organised as the four branches of the network. */
 export default function Services() {
@@ -17,6 +19,7 @@ export default function Services() {
         <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {CLUSTERS.map((cluster) => (
             <div key={cluster.id}>
+              <Photo photo={servicePhoto(cluster.slugs[0])} className="mb-8 aspect-[4/3]" sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" />
               <div className="flex items-center gap-3">
                 <span className="size-3 rounded-full bg-signal" aria-hidden="true" />
                 <span className="h-px flex-1 bg-ink-line" aria-hidden="true" />

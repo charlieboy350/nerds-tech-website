@@ -11,6 +11,8 @@ import { clusterOf, servicesIn } from "@/data/clusters";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
 import ProjectCover from "@/components/work/ProjectCover";
+import Photo from "@/components/Photo";
+import { servicePhoto } from "@/data/photos";
 
 // Every part of this page depends on the slug, so there is no shared shell
 // to prefetch across links; let navigations to it render per URL.
@@ -50,6 +52,7 @@ export default async function ServicePage({
   if (!service) notFound();
   const detail = getServiceDetail(slug);
   const Icon = service.icon;
+  const photo = servicePhoto(service.slug);
   const url = `${SITE.url}/services/${service.slug}`;
   const related = service.relatedProject
     ? PROJECTS.find((p) => p.slug === service.relatedProject)
@@ -154,6 +157,11 @@ export default async function ServicePage({
               )}
             </aside>
           </div>
+          {photo && (
+            <div className="mt-16">
+              <Photo photo={photo} className="aspect-[4/3] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1200px, 100vw" priority credit />
+            </div>
+          )}
         </div>
       </header>
 

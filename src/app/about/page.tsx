@@ -3,7 +3,8 @@ import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import Stats from "@/components/home/Stats";
 import Process from "@/components/home/Process";
-import { LogoMark } from "@/components/brand/Logo";
+import Photo from "@/components/Photo";
+import { TEAM_PHOTOS } from "@/data/photos";
 import { SITE } from "@/site";
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function AboutPage() {
       <section aria-label="Our story" className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <LogoMark className="size-24" />
+            <Photo photo={TEAM_PHOTOS.laughing} className="aspect-[4/3] lg:aspect-[4/5]" sizes="(min-width: 1024px) 380px, 100vw" credit />
           </div>
           <div className="prose-nt max-w-[38rem] lg:col-span-7 lg:col-start-6">
             <p className="!text-[clamp(1.35rem,2.2vw,1.75rem)] !leading-snug !text-ink font-medium tracking-tight">

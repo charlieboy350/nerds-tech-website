@@ -1,5 +1,7 @@
 import { SITE } from "@/site";
 import ContactForm from "@/components/contact/ContactForm";
+import Photo from "@/components/Photo";
+import { TEAM_PHOTOS } from "@/data/photos";
 
 /** Closing section: the form, with direct lines beside it. */
 export default function ContactSection() {
@@ -34,6 +36,8 @@ export default function ContactSection() {
               <dd className="mt-1 text-lg font-medium">{SITE.address}</dd>
             </div>
           </dl>
+          <Photo photo={TEAM_PHOTOS.review} className="mt-12 aspect-[16/10]" sizes="(min-width: 1024px) 480px, 100vw" />
+          <p className="mt-3 text-sm text-on-ink">The people who answer are the people who build it.</p>
         </div>
         <div className="rounded-[var(--radius-card)] border border-ink-line p-6 sm:p-10 lg:col-span-7">
           <ContactForm idPrefix="section" tone="dark" />

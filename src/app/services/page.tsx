@@ -5,6 +5,8 @@ import JsonLd from "@/components/JsonLd";
 import { SERVICES } from "@/data/content";
 import { CLUSTERS, servicesIn } from "@/data/clusters";
 import { SITE } from "@/site";
+import Photo from "@/components/Photo";
+import { servicePhoto } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Services | AI Automation, Web Design, Branding & More",
@@ -86,27 +88,34 @@ export default function ServicesPage() {
             <ol className="border-t border-line lg:col-span-8">
               {servicesIn(cluster).map((service) => (
                 <li key={service.slug} id={service.slug} className="scroll-mt-24 border-b border-line py-10">
-                  <div className="grid gap-8 md:grid-cols-[1fr_15rem]">
+                  <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
+                    {servicePhoto(service.slug) && (
+                      <Link href={`/services/${service.slug}`} tabIndex={-1} aria-hidden="true">
+                        <Photo photo={servicePhoto(service.slug)} className="aspect-[4/3] md:aspect-[4/5]" sizes="(min-width: 768px) 224px, 100vw" />
+                      </Link>
+                    )}
                     <div>
                       <div className="flex items-center gap-3">
                         <service.icon className="size-5 text-steel" aria-hidden="true" />
-                        <h3 className="t-h3">{service.title}</h3>
+                        <h3 className="t-h3">
+                          <Link href={`/services/${service.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                            {service.title}
+                          </Link>
+                        </h3>
                       </div>
                       <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted">{service.long}</p>
-                      <Link href={`/services/${service.slug}`} className="link mt-5 inline-block text-[15px]">
-                        Problems it solves, and how
-                      </Link>
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold">Included</p>
-                      <ul className="rail mt-3 space-y-2 text-muted">
+                      <p className="mt-6 text-sm font-semibold">Included</p>
+                      <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                         {service.deliverables.map((d) => (
-                          <li key={d} className="relative flex items-start gap-3 text-[15px] text-ink">
-                            <span className="relative z-10 mt-[0.4rem] ml-[0.4rem] size-2 shrink-0 rounded-full bg-steel" aria-hidden="true" />
+                          <li key={d} className="flex items-start gap-3 text-[15px]">
+                            <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-steel" aria-hidden="true" />
                             {d}
                           </li>
                         ))}
                       </ul>
+                      <Link href={`/services/${service.slug}`} className="link mt-6 inline-block text-[15px]">
+                        Problems it solves, and how
+                      </Link>
                     </div>
                   </div>
                 </li>

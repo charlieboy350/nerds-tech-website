@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/site";
 import { SERVICES } from "@/data/content";
-import { CLUSTERS, servicesIn } from "@/data/clusters";
+import { CLUSTERS, clusterOf, servicesIn } from "@/data/clusters";
+import { servicePhoto } from "@/data/photos";
+import Photo from "@/components/Photo";
 import ContactButton from "@/components/contact/ContactButton";
 import Logo from "@/components/brand/Logo";
 
@@ -29,48 +32,133 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
   );
 }
 
-function ServicesMenu({ active }: { active: boolean }) {
+function ServicesMenu({
+  active,
+  open,
+  onOpen,
+  onClose,
+  current,
+}: {
+  active: boolean;
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
+  current?: string;
+}) {
+  const [preview, setPreview] = useState(current ?? SERVICES[0].slug);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shown = SERVICES.find((s) => s.slug === preview) ?? SERVICES[0];
+  const shownCluster = clusterOf(shown.slug);
+  const photo = servicePhoto(shown.slug);
+
+  const enter = () => {
+    if (timer.current) clearTimeout(timer.current);
+    onOpen();
+  };
+  const leave = () => {
+    timer.current = setTimeout(onClose, 140);
+  };
+
   return (
-    <li className="group relative">
+    <li
+      className="flex items-center"
+      onMouseEnter={enter}
+      onMouseLeave={leave}
+      onFocus={enter}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          onClose();
+          (e.currentTarget.querySelector("a") as HTMLAnchorElement | null)?.focus();
+        }
+      }}
+    >
       <Link
         href="/services"
-        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls="services-menu"
         aria-current={active ? "page" : undefined}
         className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium ${
-          active ? "text-ink" : "text-muted hover:text-ink"
+          active || open ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
         {active && <span className="size-1.5 rounded-full bg-signal ring-2 ring-signal/30" aria-hidden="true" />}
         Services
-        <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
+        <ChevronDown className={`size-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </Link>
 
-      <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="w-[760px] max-w-[calc(100vw-2.5rem)] rounded-[var(--radius-card)] border border-line bg-paper p-6">
-          <div className="grid grid-cols-4 gap-6">
+      {/* Dim the page behind the open menu; moving onto it closes the menu. */}
+      <div
+        aria-hidden="true"
+        onMouseEnter={onClose}
+        className={`fixed inset-x-0 top-[4.5rem] bottom-0 -z-10 bg-ink/25 transition-opacity duration-200 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <div
+        id="services-menu"
+        className={`absolute inset-x-0 top-full border-y border-line bg-paper transition-opacity duration-150 ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <div className="wrap grid grid-cols-12 gap-10 py-10">
+          <div className="col-span-9 grid grid-cols-4 gap-x-8">
             {CLUSTERS.map((cluster) => (
               <div key={cluster.id}>
-                <p className="flex items-center gap-2 text-sm font-semibold text-steel-deep">
+                <Link href={`/services#${cluster.id}`} className="group/c flex items-center gap-2 font-semibold text-steel-deep">
                   <span className="size-2 rounded-full bg-steel" aria-hidden="true" />
-                  {cluster.name}
-                </p>
-                <ul className="mt-3 space-y-1 border-l border-line pl-4">
-                  {servicesIn(cluster).map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`/services/${s.slug}`}
-                        className="block py-1 text-[15px] leading-snug text-ink hover:text-steel-deep"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
+                  <span className="group-hover/c:underline group-hover/c:underline-offset-4">{cluster.name}</span>
+                </Link>
+                <p className="mt-1.5 min-h-[2.6rem] text-sm leading-snug text-muted">{cluster.line}</p>
+                <ul className="mt-4 space-y-1">
+                  {servicesIn(cluster).map((s) => {
+                    const thumb = servicePhoto(s.slug);
+                    const isShown = s.slug === shown.slug;
+                    return (
+                      <li key={s.slug}>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          onMouseEnter={() => setPreview(s.slug)}
+                          onFocus={() => setPreview(s.slug)}
+                          className={`-mx-2 flex items-center gap-3 rounded-xl p-2 ${isShown ? "bg-mist" : "hover:bg-mist"}`}
+                        >
+                          <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-mist">
+                            {thumb && (
+                              <Image
+                                src={thumb.src}
+                                alt=""
+                                fill
+                                sizes="44px"
+                                className="object-cover"
+                                style={{ objectPosition: thumb.focus }}
+                              />
+                            )}
+                          </span>
+                          <span className="text-[15px] font-medium leading-snug text-ink">{s.title}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
           </div>
-          <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-            <p className="text-sm text-muted">One team runs all {SERVICES.length}. Mix them however you need.</p>
+
+          <Link href={`/services/${shown.slug}`} className="group col-span-3 block" tabIndex={-1} aria-hidden="true">
+            {photo && <Photo photo={photo} className="aspect-[4/3]" sizes="320px" />}
+            {shownCluster && <p className="mt-4 text-sm font-semibold text-steel-deep">{shownCluster.name}</p>}
+            <p className="mt-1 text-lg font-semibold leading-snug tracking-tight">{shown.title}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{shown.short}</p>
+            <span className="link mt-3 inline-block text-sm">Explore {shown.title}</span>
+          </Link>
+        </div>
+
+        <div className="border-t border-line bg-mist/60">
+          <div className="wrap flex items-center justify-between gap-6 py-4">
+            <p className="text-sm text-muted">One team runs all {SERVICES.length}. Mix them however you need, on one fixed quote.</p>
             <Link href="/services" className="link text-sm">
               See every service
             </Link>
@@ -88,6 +176,10 @@ export default function Navbar() {
   const open = openOn === pathname;
   const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
     setOpenOn((typeof next === "function" ? next(open) : next) ? pathname : null);
+  // Same for the desktop services menu: a navigation closes it.
+  const [megaOn, setMegaOn] = useState<string | null>(null);
+  const megaOpen = megaOn === pathname;
+  const currentService = pathname.startsWith("/services/") ? pathname.split("/")[2] : undefined;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -103,10 +195,16 @@ export default function Navbar() {
           <Logo priority />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          <ServicesMenu active={isActivePath(pathname, "/services")} />
+        <ul className="hidden items-stretch gap-1 self-stretch md:flex">
+          <ServicesMenu
+            active={isActivePath(pathname, "/services")}
+            open={megaOpen}
+            onOpen={() => setMegaOn(pathname)}
+            onClose={() => setMegaOn(null)}
+            current={currentService}
+          />
           {NAV_LINKS.filter((l) => l.href !== "/services").map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="flex items-center">
               <NavLink href={link.href} label={link.label} active={isActivePath(pathname, link.href)} />
             </li>
           ))}
