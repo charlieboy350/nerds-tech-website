@@ -100,7 +100,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
       <nav aria-label="Main navigation" className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
-          <Logo />
+          <Logo priority />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
