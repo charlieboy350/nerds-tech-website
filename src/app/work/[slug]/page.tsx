@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PROJECTS, serviceSlugFor } from "@/data/content";
@@ -8,10 +7,15 @@ import { SITE } from "@/site";
 import JsonLd from "@/components/JsonLd";
 import Trail from "@/components/brand/Trail";
 import ContactButton from "@/components/contact/ContactButton";
+import ProjectCover from "@/components/work/ProjectCover";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+// Every part of this page depends on the slug, so there is no shared shell
+// to prefetch across links; let navigations to it render per URL.
+export const instant = false;
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -90,61 +94,85 @@ export default async function CaseStudyPage({ params }: PageProps) {
               { label: project.client },
             ]}
           />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className="text-sm font-semibold text-steel-deep">
-                {project.client}
-                <span className="font-normal text-muted"> in {project.category}</span>
-              </p>
-              <h1 className="t-hero mt-4 text-balance">{project.title}</h1>
-              <p className="t-lede mt-6 max-w-2xl text-muted">{project.description}</p>
-            </div>
-            <dl className="space-y-6 border-t border-line pt-6 text-[15px] lg:col-span-3 lg:col-start-10 lg:self-end">
-              <div>
-                <dt className="text-muted">Timeline</dt>
-                <dd className="mt-1 font-medium">{project.timeline}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Services</dt>
-                <dd className="mt-2 flex flex-wrap gap-1.5">
-                  {project.services.map((service) => {
-                    const slug = serviceSlugFor(service);
-                    const cls = "rounded-full border border-line px-3 py-1 text-sm";
-                    return slug ? (
-                      <Link key={service} href={`/services/${slug}`} className={`${cls} hover:border-ink`}>
-                        {service}
-                      </Link>
-                    ) : (
-                      <span key={service} className={cls}>
-                        {service}
-                      </span>
-                    );
-                  })}
-                </dd>
-              </div>
-            </dl>
+          <div className="mt-10 max-w-4xl">
+            <p className="text-sm font-semibold text-steel-deep">
+              {project.client}
+              <span className="font-normal text-muted">, {project.industry}</span>
+            </p>
+            <h1 className="t-hero mt-4 text-balance">{project.title}</h1>
+            <p className="t-lede mt-6 max-w-2xl text-muted">{project.description}</p>
           </div>
         </div>
       </header>
 
-      {/* Hero image */}
+      {/* Cover: the work itself */}
       <div className="wrap">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-mist sm:aspect-[21/9]">
-          <Image
-            src={project.image}
-            alt={`${project.client}: ${project.title}`}
-            fill
-            priority
-            sizes="(max-width: 1320px) 100vw, 1320px"
-            className="object-cover"
-            style={{ objectPosition: project.imagePosition ?? "center" }}
-          />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] sm:aspect-[16/9]">
+          <ProjectCover slug={project.slug} />
         </div>
       </div>
 
+      {/* At a glance */}
+      <section aria-label="Project at a glance" className="wrap pt-12">
+        <dl className="grid gap-x-8 gap-y-8 border-b border-line pb-12 text-[15px] sm:grid-cols-2 lg:grid-cols-5">
+          <div>
+            <dt className="text-muted">Client</dt>
+            <dd className="mt-1.5 font-medium">{project.client}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Industry and year</dt>
+            <dd className="mt-1.5 font-medium">
+              {project.industry}, {project.year}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted">Timeline</dt>
+            <dd className="mt-1.5 font-medium">{project.timeline}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Our team</dt>
+            <dd className="mt-1.5 font-medium">
+              <ul>
+                {project.team.map((role) => (
+                  <li key={role}>{role}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted">Built with</dt>
+            <dd className="mt-1.5 font-medium">
+              <ul>
+                {project.stack.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div className="sm:col-span-2 lg:col-span-5">
+            <dt className="text-muted">Services</dt>
+            <dd className="mt-2 flex flex-wrap gap-1.5">
+              {project.services.map((service) => {
+                const slug = serviceSlugFor(service);
+                const cls = "rounded-full border border-line px-3 py-1 text-sm";
+                return slug ? (
+                  <Link key={service} href={`/services/${slug}`} className={`${cls} hover:border-ink`}>
+                    {service}
+                  </Link>
+                ) : (
+                  <span key={service} className={cls}>
+                    {service}
+                  </span>
+                );
+              })}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       {/* Metrics */}
-      <section aria-label="Key results" className="wrap pt-12">
-        <dl className="grid grid-cols-2 gap-px border-y border-line bg-line lg:grid-cols-4">
+      <section aria-label="Key results" className="wrap">
+        <dl className="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
           {project.metrics.map((metric, i) => (
             <div key={metric.label} className={`flex flex-col-reverse gap-1 bg-paper py-8 ${i % 2 === 1 ? "pl-6" : ""} ${i > 0 ? "lg:pl-8" : ""}`}>
               <dt className="text-[15px] text-muted">{metric.label}</dt>
@@ -175,6 +203,28 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* What we built */}
+      <section aria-labelledby="built-title" className="bg-mist py-20 sm:py-28">
+        <div className="wrap">
+          <h2 id="built-title" className="t-h2 max-w-2xl">
+            What we built.
+          </h2>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-3">
+            {project.built.map((feature) => (
+              <article key={feature.title} className="bg-paper p-8 sm:p-10">
+                <span
+                  className="block size-3 rounded-full"
+                  style={{ background: project.brand.primary }}
+                  aria-hidden="true"
+                />
+                <h3 className="t-h3 mt-6">{feature.title}</h3>
+                <p className="mt-3 text-[16px] leading-relaxed text-muted">{feature.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

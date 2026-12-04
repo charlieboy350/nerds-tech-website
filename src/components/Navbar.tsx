@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/site";
 import { SERVICES } from "@/data/content";
 import { CLUSTERS, servicesIn } from "@/data/clusters";
 import ContactButton from "@/components/contact/ContactButton";
+import Logo from "@/components/brand/Logo";
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -100,7 +100,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
       <nav aria-label="Main navigation" className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
-          <Image src="/logo.png" alt={`${SITE.name} logo`} width={168} height={44} className="h-8 w-auto" priority />
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">

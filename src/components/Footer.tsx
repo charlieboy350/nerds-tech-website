@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { XIcon, InstagramIcon, LinkedInIcon, DribbbleIcon } from "@/components/SocialIcons";
 import CopyrightYear from "@/components/CopyrightYear";
-import NodeMark from "@/components/brand/NodeMark";
+import Logo, { LogoMark } from "@/components/brand/Logo";
 import { NAV_LINKS, SITE } from "@/site";
 import { CLUSTERS, servicesIn } from "@/data/clusters";
 import ContactButton from "@/components/contact/ContactButton";
@@ -21,7 +21,7 @@ export default function Footer() {
         <FooterCta>
         <div className="grid gap-10 pt-20 pb-16 sm:pt-24 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="flex items-start gap-6">
-            <NodeMark className="hidden size-20 shrink-0 text-paper sm:block" />
+            <LogoMark tone="paper" className="hidden size-20 shrink-0 sm:block" />
             <div>
               <p className="t-h2 max-w-2xl">Got a project in mind? Tell us where you want to go.</p>
               <p className="mt-4 text-on-ink">
@@ -41,7 +41,7 @@ export default function Footer() {
 
         <div className="grid gap-12 border-t border-ink-line py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
-            <p className="text-xl font-semibold tracking-tight">{SITE.name}</p>
+            <Logo tone="paper" />
             <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-on-ink">
               AI, design and engineering in one studio. One team, no handoffs.
             </p>

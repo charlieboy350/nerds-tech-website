@@ -9,6 +9,10 @@ import { BLOG_POSTS, getPost, formatDate } from "@/data/blog";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
 
+// Every part of this page depends on the slug, so there is no shared shell
+// to prefetch across links; let navigations to it render per URL.
+export const instant = false;
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }

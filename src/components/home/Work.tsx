@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { PROJECTS, type Project } from "@/data/content";
 import SectionHeading from "@/components/SectionHeading";
+import ProjectCover from "@/components/work/ProjectCover";
 
 const CATEGORIES = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
 
@@ -20,19 +20,12 @@ function Result({ text }: { text: string }) {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-mist">
-        <Image
-          src={project.image}
-          alt={`${project.client}: ${project.title}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          style={{ objectPosition: project.imagePosition ?? "center" }}
-        />
+      <div className="relative aspect-[16/11] overflow-hidden rounded-[var(--radius-card)]">
+        <ProjectCover slug={project.slug} />
       </div>
       <p className="mt-6 text-sm font-semibold text-steel-deep">
         {project.client}
-        <span className="font-normal text-muted"> in {project.category}</span>
+        <span className="font-normal text-muted">, {project.industry}, {project.year}</span>
       </p>
       <h3 className="t-h3 mt-2">
         <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
@@ -93,21 +86,13 @@ export default function Work({
 
         {feature && (
           <article className={`group relative grid gap-8 lg:grid-cols-12 lg:items-end ${showHeading ? "mt-16" : "mt-10"}`}>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-mist lg:col-span-8">
-              <Image
-                src={feature.image}
-                alt={`${feature.client}: ${feature.title}`}
-                fill
-                priority={!showHeading}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                style={{ objectPosition: feature.imagePosition ?? "center" }}
-              />
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] lg:col-span-8">
+              <ProjectCover slug={feature.slug} />
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm font-semibold text-steel-deep">
                 {feature.client}
-                <span className="font-normal text-muted"> in {feature.category}</span>
+                <span className="font-normal text-muted">, {feature.industry}, {feature.year}</span>
               </p>
               <h3 className="mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-tight tracking-tight">
                 <Link href={`/work/${feature.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
@@ -121,7 +106,7 @@ export default function Work({
         )}
 
         {rest.length > 0 && (
-          <div className="mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2">
+          <div className={`mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2 ${rest.length % 2 === 1 && rest.length > 1 ? "lg:grid-cols-3" : ""}`}>
             {rest.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

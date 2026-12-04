@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
@@ -11,6 +10,11 @@ import { getServiceDetail } from "@/data/service-details";
 import { clusterOf, servicesIn } from "@/data/clusters";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
+import ProjectCover from "@/components/work/ProjectCover";
+
+// Every part of this page depends on the slug, so there is no shared shell
+// to prefetch across links; let navigations to it render per URL.
+export const instant = false;
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -193,14 +197,7 @@ export default async function ServicePage({
           <div className="wrap">
             <Link href={`/work/${related.slug}`} className="group grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] lg:col-span-7">
-                <Image
-                  src={related.image}
-                  alt={`${related.client}: ${related.title}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  style={{ objectPosition: related.imagePosition ?? "center" }}
-                />
+                <ProjectCover slug={related.slug} />
               </div>
               <div className="lg:col-span-4 lg:col-start-9">
                 <p className="text-sm font-semibold text-steel-deep">See it in a real project</p>

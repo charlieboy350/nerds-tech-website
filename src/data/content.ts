@@ -37,6 +37,11 @@ export interface ProjectStep {
   text: string;
 }
 
+export interface ProjectFeature {
+  title: string;
+  text: string;
+}
+
 export interface Project {
   slug: string;
   client: string;
@@ -44,10 +49,21 @@ export interface Project {
   category: string;
   description: string;
   result: string;
+  /** Rendered cover image, used for social sharing and structured data. */
   image: string;
-  /** CSS object-position for the full-bleed hero (e.g. "center 25%"). Defaults to center. */
-  imagePosition?: string;
   timeline: string;
+  industry: string;
+  year: number;
+  /** Roles on the NerdsTech team for this project. */
+  team: string[];
+  /** Main tools and platforms used. */
+  stack: string[];
+  /** What we built, in three parts. */
+  built: ProjectFeature[];
+  /** The client's own palette, used to draw the portfolio cover. */
+  brand: { bg: string; surface: string; primary: string; accent: string };
+  /** What the cover shows, for screen readers. */
+  coverAlt: string;
   services: string[];
   overview: string[];
   challenge: string[];
@@ -180,8 +196,19 @@ export const PROJECTS: Project[] = [
     description:
       "New listings now route to the right agent in seconds, an AI assistant answers buyer questions 24/7, and follow ups happen without anyone remembering to.",
     result: "3.1x faster lead response",
-    image: "/projects/harbor-realty.jpg",
+    image: "/projects/harbor-realty.png",
     timeline: "5 weeks",
+    industry: "Real estate",
+    year: 2025,
+    team: ["Automation engineer", "Conversation designer", "CRM developer", "Project lead"],
+    stack: ["HubSpot CRM", "OpenAI", "Make", "Twilio"],
+    built: [
+      { title: "Lead scoring and routing", text: "Every inquiry is scored on budget, timeline and engagement, then routed to the right agent in under 30 seconds." },
+      { title: "Listings assistant", text: "A chat assistant trained on live listings, price history and school zones that books viewings straight into agent calendars." },
+      { title: "Follow-up engine", text: "Viewing reminders, price-drop alerts and check-ins that send on schedule and log back to the CRM." },
+    ],
+    brand: { bg: "#dfe9e6", surface: "#f6f2ea", primary: "#123c3a", accent: "#f0b27a" },
+    coverAlt: "the listings site with the AI assistant booking a viewing",
     services: ["AI Automation", "AI Chat Support", "CRM Integration"],
     overview: [
       "Harbor Realty is a mid size residential brokerage handling 200+ active listings across three cities. Every new listing triggered a flood of portal inquiries, but their agents were responding in the order messages arrived, which meant serious buyers waited behind casual browsers, and most after hours questions sat unanswered until morning.",
@@ -232,8 +259,19 @@ export const PROJECTS: Project[] = [
     description:
       "Incoming tickets get classified, prioritized, and answered by AI in seconds, only the tricky ones reach a human agent, with full context attached.",
     result: "68% tickets auto resolved",
-    image: "/projects/vertex-support.jpg",
+    image: "/projects/vertex-support.png",
     timeline: "4 weeks",
+    industry: "B2B software",
+    year: 2025,
+    team: ["AI engineer", "Support operations lead", "Backend developer"],
+    stack: ["Zendesk", "Claude API", "Python", "Slack"],
+    built: [
+      { title: "Ticket classifier", text: "Every ticket is categorised and prioritised on arrival. Outages page the on-call engineer immediately." },
+      { title: "Auto-resolution", text: "Routine questions are answered from docs and account data, with a confidence threshold before anything is sent." },
+      { title: "Agent copilot", text: "For tickets people handle, a reply is drafted with the plan, history and logs already attached." },
+    ],
+    brand: { bg: "#e4e1ff", surface: "#f6f5ff", primary: "#4c3fd1", accent: "#7ee0a8" },
+    coverAlt: "the support inbox with AI tags and a drafted reply",
     services: ["AI Automation", "AI Chat Support"],
     overview: [
       "Vertex SaaS runs a B2B project management platform with support volume growing threefold year over year. Their six person support team was drowning: tickets sat unclassified, urgent outages waited behind password resets, and agents spent their days copy pasting the same answers.",
@@ -284,8 +322,19 @@ export const PROJECTS: Project[] = [
     description:
       "AI predicts demand per store and triggers reorders automatically, shelves stay stocked without the spreadsheet gymnastics.",
     result: "31% less overstock",
-    image: "/projects/bloom-retail.jpg",
+    image: "/projects/bloom-retail.png",
     timeline: "6 weeks",
+    industry: "Grocery retail",
+    year: 2025,
+    team: ["Data scientist", "Automation engineer", "Dashboard designer"],
+    stack: ["Shopify POS", "BigQuery", "Python", "Looker Studio"],
+    built: [
+      { title: "Per-store forecasts", text: "Demand predicted for every product in every store, adjusted for weather, holidays and promotions." },
+      { title: "Automatic reorders", text: "Purchase orders raise themselves when forecast stock dips below a safety level. High-value items wait for approval." },
+      { title: "Operations dashboard", text: "Forecast against actual, the reorder queue and overstock alerts, in one view for store managers." },
+    ],
+    brand: { bg: "#e3ecdf", surface: "#f7f5ee", primary: "#1f6b4a", accent: "#f2c14e" },
+    coverAlt: "the demand forecast dashboard with automatic reorders",
     services: ["AI Automation", "Analytics Dashboards"],
     overview: [
       "Bloom Retail operates 24 home goods stores, and every one of them was ordering on gut feel. Bestsellers stocked out in busy locations while slow stores drowned in overstock, and the planning team spent two days a week wrestling spreadsheets to make it all work.",
@@ -336,8 +385,19 @@ export const PROJECTS: Project[] = [
     description:
       "A restaurant group’s reservation and table side check in app for iOS and Android, with push reminders that quietly cut empty tables.",
     result: "4.8★ store rating · 60k downloads",
-    image: "/projects/table-tap.jpg",
+    image: "/projects/tabletap.png",
     timeline: "10 weeks",
+    industry: "Hospitality",
+    year: 2024,
+    team: ["Product designer", "Mobile developer", "Backend developer", "QA engineer"],
+    stack: ["React Native", "Node.js", "PostgreSQL", "Stripe"],
+    built: [
+      { title: "Real-time booking", text: "Live table availability across every venue, with deposits for peak slots." },
+      { title: "Table-side check-in", text: "Guests scan to check in and the floor team sees arrivals the moment they happen." },
+      { title: "Smart reminders", text: "Push reminders and one-tap rescheduling that quietly cut empty tables." },
+    ],
+    brand: { bg: "#f3e4dc", surface: "#fbf3e8", primary: "#7a1f33", accent: "#efb54a" },
+    coverAlt: "the booking screen and the table check-in screen",
     services: ["Mobile App Development", "UI/UX Design"],
     overview: [
       "TableTap started as one restaurant group's fix for a painful problem: 18% of reservations never showed up, and Friday night front of house was controlled chaos. They needed more than a booking form, they needed the whole arrival experience rethought.",
@@ -388,9 +448,19 @@ export const PROJECTS: Project[] = [
     description:
       "A social fitness app with training plans, live challenges, and streaks, designed to bring users back every single morning.",
     result: "4.9★ · 120k downloads",
-    image: "/projects/pulse-fit.jpg",
-    imagePosition: "center 31%",
+    image: "/projects/pulsefit.png",
     timeline: "12 weeks",
+    industry: "Health and fitness",
+    year: 2024,
+    team: ["Product designer", "Two mobile developers", "Backend developer"],
+    stack: ["Swift", "Kotlin", "Firebase", "HealthKit and Health Connect"],
+    built: [
+      { title: "Adaptive plans", text: "Training plans that adjust to the sessions people complete and how well they recover." },
+      { title: "Live challenges", text: "Group challenges with real-time leaderboards that friends can join from a link." },
+      { title: "Streaks and habits", text: "A daily streak, a morning check-in and gentle nudges that bring people back." },
+    ],
+    brand: { bg: "#2a2a31", surface: "#141417", primary: "#ff6a3d", accent: "#ffd166" },
+    coverAlt: "the daily streak screen and a live challenge leaderboard",
     services: ["Mobile App Development", "Motion Graphics", "Brand Identity"],
     overview: [
       "The fitness app market is brutally crowded, and most apps lose 80% of users within 30 days. PulseFit's bet: make consistency addictive. They came to us with training science and a community vision, we turned it into an app people open every morning.",
@@ -441,8 +511,19 @@ export const PROJECTS: Project[] = [
     description:
       "Ordering, live order tracking, and rider dispatch in one snappy app, from craving to doorstep in under 30 minutes.",
     result: "45k orders in month one",
-    image: "/projects/swift-bite.jpg",
+    image: "/projects/swiftbite.png",
     timeline: "14 weeks",
+    industry: "Food delivery",
+    year: 2024,
+    team: ["Product designer", "Two mobile developers", "Backend developer", "DevOps engineer"],
+    stack: ["Flutter", "Go", "PostgreSQL", "Google Maps Platform"],
+    built: [
+      { title: "Ordering", text: "Menus, customisation and saved favourites, with two-tap reorder." },
+      { title: "Live tracking", text: "Rider location and arrival time update every few seconds." },
+      { title: "Rider dispatch", text: "Orders are batched and assigned to the nearest available rider automatically." },
+    ],
+    brand: { bg: "#fde3d6", surface: "#fff7f0", primary: "#e8432e", accent: "#ffc93c" },
+    coverAlt: "live order tracking and the lunch menu",
     services: ["Mobile App Development", "Web Design & Development", "Brand Identity"],
     overview: [
       "SwiftBite set out to launch food delivery in a mid size city in 90 days, competing against giants with a fraction of the budget. They didn't need a slightly better clone; they needed the whole three sided marketplace (customers, riders, restaurants) working flawlessly on day one.",
@@ -493,9 +574,19 @@ export const PROJECTS: Project[] = [
     description:
       "Bookings, memberships, trainer schedules, and payments, previously spread across four tools, rebuilt as one dashboard the whole team actually enjoys using.",
     result: "4 tools → 1 platform · 38% fewer no shows",
-    image: "/projects/ironpulse.jpg",
-    imagePosition: "center 25%",
+    image: "/projects/ironpulse-fitness.png",
     timeline: "8 weeks",
+    industry: "Fitness",
+    year: 2025,
+    team: ["UX designer", "Two full-stack developers", "Project lead"],
+    stack: ["Next.js", "PostgreSQL", "Stripe", "Twilio"],
+    built: [
+      { title: "Class scheduling", text: "A drag-and-drop timetable with capacity limits and waitlists." },
+      { title: "Memberships and payments", text: "Plans, freezes and failed-payment recovery, all in one place." },
+      { title: "Trainer tools", text: "Availability, client notes and session booking for every trainer." },
+    ],
+    brand: { bg: "#dde1e6", surface: "#f1f3f5", primary: "#1e2329", accent: "#ff5a4e" },
+    coverAlt: "the class schedule dashboard",
     services: ["Web Design & Development", "AI Automation"],
     overview: [
       "IronPulse Fitness was running on four disconnected tools: one for bookings, one for memberships, one for trainer schedules, and spreadsheets for payments. Staff reentered the same data three times, double bookings were weekly events, and chasing failed payments ate entire afternoons.",
@@ -546,8 +637,19 @@ export const PROJECTS: Project[] = [
     description:
       "A real time analytics product for e commerce teams, custom charts, alerts, and exports, wrapped in an interface non technical founders understand.",
     result: "0.9s avg. load · 12k daily users",
-    image: "/projects/pulseboard.jpg",
+    image: "/projects/pulseboard.png",
     timeline: "7 weeks",
+    industry: "E-commerce analytics",
+    year: 2025,
+    team: ["Product designer", "Two front-end engineers", "Data engineer"],
+    stack: ["Next.js", "TypeScript", "ClickHouse", "Vercel"],
+    built: [
+      { title: "Live metrics", text: "Revenue, orders and conversion streaming in under a second." },
+      { title: "Custom charts and alerts", text: "Build a chart in a few clicks and get alerted when a number moves." },
+      { title: "Exports and sharing", text: "Scheduled reports and shareable dashboards for non-technical founders." },
+    ],
+    brand: { bg: "#dbe7ff", surface: "#f5f8ff", primary: "#2563eb", accent: "#0f9d6e" },
+    coverAlt: "the store overview dashboard with revenue charts",
     services: ["Web Design & Development", "UI/UX Design"],
     overview: [
       "Pulseboard sells analytics to e commerce teams, but their own dashboard was slow, cluttered, and intimidating to the non technical founders who actually signed the checks. Trial users bounced before they ever saw an insight.",
@@ -598,8 +700,19 @@ export const PROJECTS: Project[] = [
     description:
       "A full identity for an architecture studio: wordmark, type system, and a guidelines book their whole team can follow without a designer on call.",
     result: "Full rebrand shipped in 5 weeks",
-    image: "/projects/atelier-north.jpg",
+    image: "/projects/atelier-north.png",
     timeline: "5 weeks",
+    industry: "Architecture",
+    year: 2026,
+    team: ["Brand strategist", "Identity designer", "Typographer"],
+    stack: ["Figma", "Adobe Illustrator", "Adobe InDesign"],
+    built: [
+      { title: "Wordmark and monogram", text: "A spaced wordmark and an A-frame monogram that work from a site hoarding down to a favicon." },
+      { title: "Type and colour system", text: "Two weights, four colours named after building materials, and clear rules for each." },
+      { title: "Guidelines book", text: "A 40-page book with templates, so the team can produce on-brand work without a designer on call." },
+    ],
+    brand: { bg: "#cfc8bd", surface: "#f3efe8", primary: "#1f1d1b", accent: "#a4532f" },
+    coverAlt: "the identity guidelines, business card and type specimen",
     services: ["Logo Design", "Brand Identity", "Content Writing"],
     overview: [
       "Atelier North designs beautiful buildings, but their own brand looked like a template. Proposals went out with inconsistent formatting, the website didn't match the pitch decks, and a premium studio was presenting like a commodity firm.",
@@ -650,8 +763,19 @@ export const PROJECTS: Project[] = [
     description:
       "Technical cleanup, service page rewrites, and a review engine for a three location dental practice competing in a crowded local map pack.",
     result: "+212% organic calls in 6 months",
-    image: "/projects/cornerstone.jpg",
+    image: "/projects/cornerstone-dental.png",
     timeline: "6 months",
+    industry: "Healthcare",
+    year: 2025,
+    team: ["SEO lead", "Content writer", "Web developer"],
+    stack: ["Google Business Profile", "Search Console", "Next.js", "Review automation"],
+    built: [
+      { title: "Technical cleanup", text: "Speed, structured data and crawl fixes across all three location sites." },
+      { title: "Service and location pages", text: "Rewritten pages for every treatment and neighbourhood, matched to how patients search." },
+      { title: "Review engine", text: "Automatic review requests after each visit, with replies drafted for the front desk." },
+    ],
+    brand: { bg: "#d9eef2", surface: "#eef8fa", primary: "#0e7c86", accent: "#f4b860" },
+    coverAlt: "local search results with Cornerstone Dental ranked first",
     services: ["SEO & AI Search", "Content Writing", "Web Design & Development"],
     overview: [
       "Cornerstone Dental runs three locations in a metro area with a dentist on every block. They were invisible where it mattered: the Google map pack. Paid ads were eating the marketing budget, and every new patient effectively had a purchase price.",

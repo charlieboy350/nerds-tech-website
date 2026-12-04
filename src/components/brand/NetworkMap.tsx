@@ -167,16 +167,17 @@ export default function NetworkMap() {
         {/* the team, at the centre */}
         <g className="node" style={{ animationDelay: "0s" }}>
           <circle cx={HUB.x} cy={HUB.y} r={46} fill="var(--color-ink)" />
-          <g transform={`translate(${HUB.x - 26} ${HUB.y - 26}) scale(0.406)`} stroke="var(--color-paper)">
-            <g fill="none" strokeWidth="7" strokeLinecap="round">
-              <path d="M30 98V30M98 98V30M30 30l68 68" />
+          <g transform={`translate(${HUB.x - 28} ${HUB.y - 28}) scale(0.875)`}>
+            <g stroke="var(--color-paper)" strokeWidth="6" strokeLinecap="round" fill="none">
+              <path d="M16 14v36M48 14v36M16 14l32 36" />
             </g>
-            <g fill="var(--color-signal)" stroke="none">
-              <circle cx="30" cy="30" r="10" />
-              <circle cx="98" cy="98" r="10" />
-              <circle cx="30" cy="98" r="10" />
-              <circle cx="98" cy="30" r="10" />
+            <g fill="var(--color-paper)">
+              <circle cx="16" cy="14" r="5.5" />
+              <circle cx="16" cy="50" r="5.5" />
+              <circle cx="48" cy="14" r="5.5" />
+              <circle cx="48" cy="50" r="5.5" />
             </g>
+            <circle cx="32" cy="32" r="7.5" fill="var(--color-signal)" stroke="var(--color-ink)" strokeWidth="3" />
           </g>
         </g>
       </svg>

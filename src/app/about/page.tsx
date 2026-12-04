@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import Stats from "@/components/home/Stats";
 import Process from "@/components/home/Process";
-import NodeMark from "@/components/brand/NodeMark";
+import { LogoMark } from "@/components/brand/Logo";
 import { SITE } from "@/site";
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section aria-label="Our story" className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <NodeMark className="size-24 text-ink" />
+            <LogoMark className="size-24" />
           </div>
           <div className="prose-nt max-w-[38rem] lg:col-span-7 lg:col-start-6">
             <p className="!text-[clamp(1.35rem,2.2vw,1.75rem)] !leading-snug !text-ink font-medium tracking-tight">
