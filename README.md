@@ -2,9 +2,9 @@
 
 Official website for **NerdsTech** (nerdstech.co) — AI automation, web design & development, branding, SEO, and mobile app studio.
 
-Built with **Next.js 16** (App Router), **React 19**, **Tailwind CSS v4**, Framer Motion, and GSAP.
+Built with **Next.js 16** (App Router), **React 19**, **Tailwind CSS v4** and Framer Motion.
 
-Theme: **Aurora** — electric violet + aurora cyan on deep ink.
+Brand system: **The Network**. The logo's node lattice is the one graphic device; cool paper `#F4F7FC`, navy ink `#0A1430`, logo cyan `#49C6E7` and steel `#5C7CBF`, set in Bricolage Grotesque. Tokens live in `src/app/globals.css`; service clusters in `src/data/clusters.ts`.
 
 ## Getting started
 

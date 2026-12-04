@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { HeartHandshake, Zap, Eye, Users } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
-import SectionHeading from "@/components/SectionHeading";
-import GsapReveal from "@/components/gsap/GsapReveal";
 import Stats from "@/components/home/Stats";
-import CtaBanner from "@/components/CtaBanner";
+import Process from "@/components/home/Process";
+import { LogoMark } from "@/components/brand/Logo";
 import { SITE } from "@/site";
 
 export const metadata: Metadata = {
@@ -22,22 +20,18 @@ export const metadata: Metadata = {
 
 const VALUES = [
   {
-    icon: Users,
     title: "One team, zero handoffs",
     text: "Designers, engineers, and AI specialists sit together, literally and figuratively. Nothing gets lost translating between vendors because there are no vendors.",
   },
   {
-    icon: Zap,
     title: "Outcomes over deliverables",
     text: "A beautiful site that doesn't convert is a failure with nice typography. We measure ourselves on calls booked, sales made, and hours saved.",
   },
   {
-    icon: Eye,
     title: "Radical transparency",
     text: "Fixed quotes, shared timelines, and honest advice, including telling you when you don't need us. You always know what's happening and why.",
   },
   {
-    icon: HeartHandshake,
     title: "Partners, not providers",
     text: "Most clients stay for years across multiple projects. We succeed when you outgrow the thing we built and come back for the next one.",
   },
@@ -57,64 +51,54 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
       <PageHero
-        eyebrow="About"
-        title="A studio built for how business runs today."
-        sub={`${SITE.name} started with a simple frustration: great companies juggling five vendors who never talked to each other. So we put AI, design, and engineering under one roof, and never looked back.`}
+        crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+        title="We started NerdsTech to end the five-vendor problem."
+        sub="Good companies kept hiring a designer, a developer, an SEO agency and an automation consultant who never spoke to each other. We put all of that under one roof."
       />
 
-      <section className="py-10 sm:py-14" aria-label="Our story">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <GsapReveal>
-            <div className="space-y-5 text-base leading-relaxed text-zinc-400 sm:text-lg">
-              <p>
-                Most agencies sell you a slice: a logo here, a website there, an ad campaign
-                somewhere else. Then you become the project manager stitching it all together,
-                the most expensive, least qualified person for that job.
-              </p>
-              <p>
-                We built {SITE.name} to be the opposite: a single team that owns the whole
-                picture. Our AI specialists automate the busywork, our designers make it
-                beautiful, our engineers make it fast, and because we all work together,
-                the brand, the site, and the systems actually agree with each other.
-              </p>
-              <p>
-                Today we work with startups finding their footing and established businesses
-                modernizing theirs, across retail, fitness, healthcare, real estate, and
-                hospitality. Different industries, same promise:{" "}
-                <span className="font-semibold text-cream">
-                  one team, zero handoffs, outcomes you can measure.
-                </span>
-              </p>
-            </div>
-          </GsapReveal>
+      <section aria-label="Our story" className="py-20 sm:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <LogoMark className="size-24" />
+          </div>
+          <div className="prose-nt max-w-[38rem] lg:col-span-7 lg:col-start-6">
+            <p className="!text-[clamp(1.35rem,2.2vw,1.75rem)] !leading-snug !text-ink font-medium tracking-tight">
+              Most agencies sell you a slice: a logo here, a website there, an ad campaign somewhere else.
+              Then you become the project manager stitching it all together.
+            </p>
+            <p>
+              We built {SITE.name} to be the opposite: one team that owns the whole picture. Our AI
+              specialists automate the busywork, our designers make it look right, and our engineers make it
+              fast. Because we work side by side, the brand, the site and the systems actually agree with each
+              other.
+            </p>
+            <p>
+              Today we work with startups finding their footing and established businesses modernising
+              theirs, across retail, fitness, healthcare, real estate and hospitality. Different industries,
+              the same promise: one team, no handoffs, and results you can measure.
+            </p>
+          </div>
         </div>
       </section>
 
       <Stats />
 
-      <section className="py-20 sm:py-24" aria-label="Our values">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <SectionHeading
-            eyebrow="Values"
-            title="What we refuse to compromise on."
-          />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {VALUES.map((v, i) => (
-              <GsapReveal key={v.title} delay={i * 0.08}>
-                <article className="h-full border-2 border-white/15 bg-ink-800 p-8">
-                  <span className="grid size-12 place-items-center bg-cobalt text-white">
-                    <v.icon className="size-6" />
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-black uppercase tracking-tight text-cream">{v.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">{v.text}</p>
-                </article>
-              </GsapReveal>
+      <section aria-label="Our values" className="py-20 sm:py-28">
+        <div className="wrap">
+          <h2 className="t-h2 max-w-2xl">Four things we will not trade away.</h2>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
+            {VALUES.map((v) => (
+              <article key={v.title} className="bg-paper p-8 sm:p-10">
+                <span className="block size-3 rounded-full border-2 border-ink" aria-hidden="true" />
+                <h3 className="t-h3 mt-6">{v.title}</h3>
+                <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted">{v.text}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBanner />
+      <Process />
     </>
   );
 }

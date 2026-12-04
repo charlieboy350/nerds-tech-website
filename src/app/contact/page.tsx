@@ -3,15 +3,14 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import ContactForm from "@/components/contact/ContactForm";
-import GsapReveal from "@/components/gsap/GsapReveal";
 import { SITE } from "@/site";
 
 export const metadata: Metadata = {
-  title: "Contact | Start Your Project | NerdsTech",
+  title: "Contact | Start Your Project",
   description:
     "Get in touch with NerdsTech. Tell us about your project and we'll get back to you within one business day.",
   openGraph: {
-    title: "Contact | Start Your Project | NerdsTech",
+    title: "Contact | Start Your Project",
     description:
       "Get in touch with NerdsTech. Tell us about your project and we'll get back to you within one business day.",
   },
@@ -38,59 +37,46 @@ export default function ContactPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
       <PageHero
-        eyebrow="Contact"
+        crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title="Let's build something worth talking about."
-        sub="Tell us where you want to go. We'll map the fastest route and give you a fixed quote, no discovery call maze."
+        sub="Tell us where you want to go. We'll map the quickest route there and send a fixed quote."
       />
 
-      <section className="relative py-14 sm:py-20" aria-label="Contact form and details">
-        <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-          {/* Contact details */}
-          <GsapReveal>
-            <div className="space-y-6">
-              <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cream">Reach us directly</h2>
-              <p className="leading-relaxed text-zinc-400">
-                Prefer email or a quick call? We reply within one business day, usually faster.
-              </p>
-              <ul className="space-y-4">
-                {INFO.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex items-start gap-4 border-2 border-white/15 bg-ink-800 p-5"
-                  >
-                    <span className="grid size-11 shrink-0 place-items-center bg-cobalt text-white">
-                      <item.icon className="size-5" />
-                    </span>
-                    <span>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500">
-                        {item.label}
-                      </span>
-                      {item.href ? (
-                        <a href={item.href} className="mt-1 block font-semibold text-cream hover:text-brand-400">
-                          {item.value}
-                        </a>
-                      ) : (
-                        <span className="mt-1 block font-semibold text-cream">{item.value}</span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </GsapReveal>
+      <section className="py-16 sm:py-24" aria-label="Contact form and details">
+        <div className="wrap grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="t-h3">Reach us directly</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-muted">
+              We reply within one business day, usually sooner.
+            </p>
+            <dl className="mt-10 border-t border-line">
+              {INFO.map((item) => (
+                <div key={item.label} className="border-b border-line py-5">
+                  <dt className="flex items-center gap-2 text-sm text-muted">
+                    <item.icon className="size-4 text-steel" aria-hidden="true" />
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1.5 text-lg font-medium">
+                    {item.href ? (
+                      <a href={item.href} className="hover:text-steel-deep">
+                        {item.value}
+                      </a>
+                    ) : (
+                      item.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
-          {/* Form */}
-          <GsapReveal delay={0.1}>
-            <div className="border-2 border-white/15 bg-ink-800 p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-black uppercase tracking-tight text-cream">Start your project</h2>
-              <p className="mt-2 text-sm text-zinc-400">
-                Fill this in and we'll respond within one business day.
-              </p>
-              <div className="mt-6">
-                <ContactForm idPrefix="page" />
-              </div>
+          <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
+            <h2 className="t-h3">Start a project</h2>
+            <p className="mt-2 text-[15px] text-muted">A few details help us reply with something useful.</p>
+            <div className="mt-8">
+              <ContactForm idPrefix="page" tone="light" />
             </div>
-          </GsapReveal>
+          </div>
         </div>
       </section>
     </>

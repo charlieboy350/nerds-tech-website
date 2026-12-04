@@ -1,50 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * NerdsTech brand system — "The Network"
+ * The logo's N is a lattice of nodes and edges. That lattice is the brand's
+ * only graphic device: nodes (circles) and edges (thin lines) carry structure
+ * wherever things genuinely connect. Everything else stays quiet.
+ *
+ * paper  #F4F7FC  cool drafting white, the default ground
+ * ink    #0A1430  deep navy, text and dark sections
+ * signal #49C6E7  logo cyan, nodes and highlights on dark
+ * steel  #5C7CBF  logo blue, accents; steel-deep for text-size links on paper
+ */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
 
-  /* Solid Color system — pure black, cream, and the logo's own colours:
-     steel blue #5C7CBF (main accent) + bright cyan #49C6E7 (highlight).
-     Flat solids only, never gradients. */
-  --color-ink-0: #f5f5f7;
-  --color-ink-950: #000000;
-  --color-ink-900: #050505;
-  --color-ink-800: #0d0d0d;
-  --color-ink-700: #171717;
+  --color-paper: #f4f7fc;
+  --color-mist: #e8eef8;
+  --color-line: #d2dcec;
+  --color-muted: #4a5878;
+  --color-ink: #0a1430;
+  --color-ink-soft: #15224a;
+  --color-ink-line: #26355f;
+  --color-on-ink: #aab7d6;
+  --color-signal: #49c6e7;
+  --color-steel: #5c7cbf;
+  --color-steel-deep: #3b5aa0;
 
-  --color-cream: #f5f5f7;
-  --color-cream-dark: #e6e6ea;
-
-  /* Main accent = logo steel blue (class names kept, values changed) */
-  --color-cobalt: #5c7cbf;
-  --color-cobalt-deep: #46679f;
-
-  /* Highlight = logo bright cyan */
-  --color-logo-cyan: #49c6e7;
-
-  /* Brand scale — steel-blue family (legacy class names, solid values) */
-  --color-brand-200: #dce6f5;
-  --color-brand-300: #b9cbea;
-  --color-brand-400: #8fabdd;
-  --color-brand-500: #6e8fcb;
-  --color-brand-600: #5c7cbf;
-  --color-brand-700: #46679f;
-
-  /* Steel scale — neutral greys (legacy class names, solid values) */
-  --color-steel-200: #d4d4d8;
-  --color-steel-300: #a1a1aa;
-  --color-steel-400: #71717a;
-  --color-steel-500: #52525b;
-  --color-steel-600: #3f3f46;
-  --color-steel-700: #27272a;
-
-  --animate-marquee: marquee 42s linear infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+  --radius-card: 1.25rem;
 }
 
 html {
@@ -53,101 +36,213 @@ html {
 }
 
 body {
-  background-color: #000000;
-  color: #f5f5f7;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   overflow-x: clip;
-}
-
-/* STRICT SOLID RULE — no shadows, no glass, no blur, anywhere. */
-*,
-*::before,
-*::after {
-  box-shadow: none !important;
-  text-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #49c6e7;
-  color: #000000;
+  background: var(--color-signal);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid #49c6e7;
+  outline: 2px solid var(--color-steel);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Buttons — flat solid blocks. Hover handled per-component with
-   instant color inversion (no transitions on background). */
-.btn-gradient,
-.btn-gradient-rev {
-  background-color: #5c7cbf;
+/* ---------- Layout ---------- */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 1.25rem;
 }
-.btn-gradient-white {
-  background-color: #f5f5f7;
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
 }
 
-/* Scrollbar — flat black/grey */
+/* ---------- Type scale (perfect fourth, 1.333) ---------- */
+.t-hero {
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-stretch: 92%;
+}
+.t-h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-stretch: 94%;
+}
+.t-h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.t-lede {
+  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  line-height: 1.6;
+}
+
+/* ---------- Buttons: pills, like the logo's nodes ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-ink:hover {
+  background: var(--color-steel-deep);
+}
+.btn-signal {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+.btn-signal:hover {
+  background: var(--color-paper);
+}
+.btn-line {
+  border: 1.5px solid var(--color-line);
+  color: var(--color-ink);
+}
+.btn-line:hover {
+  border-color: var(--color-ink);
+}
+.btn-line-dark {
+  border: 1.5px solid var(--color-ink-line);
+  color: var(--color-paper);
+}
+.btn-line-dark:hover {
+  border-color: var(--color-signal);
+}
+/* The node at the head of a primary button */
+.btn .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+/* Inline text link with an underline that sits like an edge */
+.link {
+  font-weight: 600;
+  color: var(--color-steel-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link-dark {
+  color: var(--color-signal);
+}
+
+/* ---------- The network ---------- */
+.edge {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+  transition: stroke 0.2s ease;
+}
+.edge.is-on {
+  stroke: var(--color-steel);
+}
+
+/* The page's single orchestrated moment: the hero lattice draws itself once. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.draw-in .edge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.edge-x,
+.draw-in .edge-x {
+  stroke-dasharray: 3 7;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+.draw-in .node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+
+/* Thin rule used to run nodes along (process, steps, timelines) */
+.rail {
+  position: relative;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.75rem;
+  left: 0.6875rem;
+  width: 1.5px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+/* ---------- Long-form reading ---------- */
+.prose-nt p {
+  font-size: 1.075rem;
+  line-height: 1.75;
+  color: #2b3858;
+}
+.prose-nt p + p {
+  margin-top: 1.15rem;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--color-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: var(--color-line);
+  border-radius: 10px;
 }
 
-/* Accent text — one solid logo cyan, never a gradient */
-.text-gradient {
-  color: #49c6e7;
-}
-
-/* Legacy decorative utilities — neutralised for the solid system.
-   Kept as empty shells so any missed usage renders nothing. */
-.aurora-bg,
-.light-beam,
-.bg-grid,
-.net-nodes {
-  background: transparent !important;
-}
-.grain::after {
-  display: none !important;
-}
-.lumen-card {
-  position: relative;
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.card-glow {
-  position: relative;
-}
-
-/* Eyebrow — Swiss label: small, tracked-out, uppercase, cyan square */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: inherit;
-}
-.eyebrow::before {
-  content: "";
-  width: 0.6rem;
-  height: 0.6rem;
-  flex: none;
-  background: #49c6e7;
-}
-
-/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -156,6 +251,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

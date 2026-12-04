@@ -52,7 +52,7 @@ export default function ContactModal() {
             transition={{ duration: 0.2 }}
             onClick={closeContact}
             aria-hidden="true"
-            className="absolute inset-0 bg-black/85"
+            className="absolute inset-0 bg-ink/70"
           />
 
           {/* Scroll container — clicks on the empty area close the modal */}
@@ -64,16 +64,13 @@ export default function ContactModal() {
                 exit={{ opacity: 0, y: 24, scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 320, damping: 28 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative m-auto w-full max-w-xl max-w-[calc(100vw-2rem)] border-2 border-white/20 bg-ink-800"
+                className="relative m-auto w-full max-w-xl max-w-[calc(100vw-2rem)] rounded-[var(--radius-card)] bg-paper text-ink"
               >
                 <div className="relative p-6 sm:p-8">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="eyebrow">
-                        Contact
-                      </p>
-                      <h2 className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-cream">Start your <span className="text-brand-500">project</span></h2>
-                      <p className="mt-2 text-sm text-zinc-400">
+                      <h2 className="t-h3 !text-3xl">Start a project</h2>
+                      <p className="mt-2 text-[15px] text-muted">
                         Tell us what you&apos;re building. Replies within 24 hours,
                         usually much faster.
                       </p>
@@ -82,14 +79,14 @@ export default function ContactModal() {
                       type="button"
                       onClick={closeContact}
                       aria-label="Close contact form"
-                      className="border border-white/25 p-2 text-zinc-200 hover:bg-white hover:text-black"
+                      className="grid size-10 shrink-0 place-items-center rounded-full border border-line hover:border-ink"
                     >
                       <X className="h-5 w-5" />
                     </button>
                   </div>
 
                   <div className="mt-6">
-                    <ContactForm idPrefix="modal" onSent={closeContact} />
+                    <ContactForm idPrefix="modal" tone="light" />
                   </div>
                 </div>
               </motion.div>

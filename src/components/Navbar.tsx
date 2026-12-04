@@ -2,67 +2,77 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/site";
 import { SERVICES } from "@/data/content";
+import { CLUSTERS, servicesIn } from "@/data/clusters";
 import ContactButton from "@/components/contact/ContactButton";
+import Logo from "@/components/brand/Logo";
 
-const linkBase =
-  "block whitespace-nowrap px-4 py-2 text-[13px] font-bold uppercase tracking-[0.14em]";
+function isActivePath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
-function ServicesDropdown({ pathname }: { pathname: string }) {
-  const isActive = pathname === "/services";
+function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`relative flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium ${
+        active ? "text-ink" : "text-muted hover:text-ink"
+      }`}
+    >
+      {active && <span className="size-1.5 rounded-full bg-signal ring-2 ring-signal/30" aria-hidden="true" />}
+      {label}
+    </Link>
+  );
+}
+
+function ServicesMenu({ active }: { active: boolean }) {
   return (
     <li className="group relative">
       <Link
         href="/services"
         aria-haspopup="true"
-        aria-current={isActive ? "page" : undefined}
-        className={`${linkBase} flex items-center gap-1.5 ${
-          isActive ? "bg-logo-cyan text-black" : "text-zinc-400 hover:bg-white hover:text-black"
+        aria-current={active ? "page" : undefined}
+        className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium ${
+          active ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
+        {active && <span className="size-1.5 rounded-full bg-signal ring-2 ring-signal/30" aria-hidden="true" />}
         Services
-        <ChevronDown className="size-3.5 opacity-70 transition-transform duration-300 group-hover:rotate-180" />
+        <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
       </Link>
 
-      {/* Dropdown panel — solid block, no glass, no shadow */}
-      <div className="invisible absolute left-0 top-full z-50 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-        <div className="w-[560px] max-w-[calc(100vw-2.5rem)] border border-white/15 bg-ink-800 p-3">
-          <div className="grid grid-cols-2 gap-1">
-            {SERVICES.map((service) => {
-              const Icon = service.icon;
-              return (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="group/item flex items-start gap-3 px-3 py-2.5 hover:bg-logo-cyan"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center bg-white/10 text-white group-hover/item:bg-black/15 group-hover/item:text-black">
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-white group-hover/item:text-black">
-                      {service.title}
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs text-zinc-400 group-hover/item:text-zinc-700">
-                      {service.short}
-                    </span>
-                  </span>
-                </Link>
-              );
-            })}
+      <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+        <div className="w-[760px] max-w-[calc(100vw-2.5rem)] rounded-[var(--radius-card)] border border-line bg-paper p-6">
+          <div className="grid grid-cols-4 gap-6">
+            {CLUSTERS.map((cluster) => (
+              <div key={cluster.id}>
+                <p className="flex items-center gap-2 text-sm font-semibold text-steel-deep">
+                  <span className="size-2 rounded-full bg-steel" aria-hidden="true" />
+                  {cluster.name}
+                </p>
+                <ul className="mt-3 space-y-1 border-l border-line pl-4">
+                  {servicesIn(cluster).map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/services/${s.slug}`}
+                        className="block py-1 text-[15px] leading-snug text-ink hover:text-steel-deep"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <div className="mt-2 border-t border-white/15 pt-2">
-            <Link
-              href="/services"
-              className="flex items-center justify-between px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black"
-            >
-              View all {SERVICES.length} services
-              <ArrowUpRight className="size-4" />
+          <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+            <p className="text-sm text-muted">One team runs all {SERVICES.length}. Mix them however you need.</p>
+            <Link href="/services" className="link text-sm">
+              See every service
             </Link>
           </div>
         </div>
@@ -72,145 +82,80 @@ function ServicesDropdown({ pathname }: { pathname: string }) {
 }
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
+  // The menu remembers the page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
+    setOpenOn((typeof next === "function" ? next(open) : next) ? pathname : null);
 
   useEffect(() => {
-    setOpen(false);
-    setServicesOpen(false);
-  }, [pathname]);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/15 bg-black">
-      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center" aria-label={`${SITE.name} home`}>
-          <Image
-            src="/logo.png"
-            alt={`${SITE.name} logo`}
-            width={168}
-            height={44}
-            className="h-8 w-auto lg:h-9"
-            priority
-          />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
+      <nav aria-label="Main navigation" className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
-          <ServicesDropdown pathname={pathname} />
-          {NAV_LINKS.filter((link) => link.href !== "/services").map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`${linkBase} ${
-                    isActive ? "bg-logo-cyan text-black" : "text-zinc-400 hover:bg-white hover:text-black"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
+          <ServicesMenu active={isActivePath(pathname, "/services")} />
+          {NAV_LINKS.filter((l) => l.href !== "/services").map((link) => (
+            <li key={link.href}>
+              <NavLink href={link.href} label={link.label} active={isActivePath(pathname, link.href)} />
+            </li>
+          ))}
         </ul>
 
         <div className="hidden md:block">
-          <ContactButton className="inline-flex items-center gap-1.5 whitespace-nowrap bg-logo-cyan px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-black hover:bg-cream hover:text-black">
-            Start a project
-            <ArrowUpRight className="size-4" />
-          </ContactButton>
+          <ContactButton className="btn btn-ink !py-3">Start a project</ContactButton>
         </div>
 
         <button
-          className="grid size-10 place-items-center text-zinc-200 hover:bg-white hover:text-black md:hidden"
-          onClick={() => {
-            setOpen((v) => !v);
-            setServicesOpen(false);
-          }}
+          className="grid size-11 place-items-center rounded-full border border-line md:hidden"
+          onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-white/15 bg-black md:hidden"
-          >
-            <ul className="space-y-1 px-5 py-4">
-              <li>
-                <button
-                  onClick={() => setServicesOpen((v) => !v)}
-                  aria-expanded={servicesOpen}
-                  className={`flex w-full items-center justify-between px-3 py-3 text-base font-bold uppercase tracking-wider ${
-                    pathname === "/services" ? "bg-logo-cyan text-black" : "text-zinc-200 hover:bg-white hover:text-black"
-                  }`}
-                >
-                  Services
-                  <ChevronDown className={`size-5 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
-                <AnimatePresence initial={false}>
-                  {servicesOpen && (
-                    <motion.ul
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
-                      className="overflow-hidden"
+      {open && (
+        <div className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-paper md:hidden">
+          <div className="wrap py-6">
+            <ul className="space-y-1">
+              {[{ label: "Home", href: "/" }, ...NAV_LINKS].map((link) => {
+                const active = link.href === "/" ? pathname === "/" : isActivePath(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={`flex items-center justify-between border-b border-line py-4 text-2xl font-semibold tracking-tight ${
+                        active ? "text-ink" : "text-muted"
+                      }`}
                     >
-                      {SERVICES.map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            className="block px-6 py-2.5 text-sm text-zinc-400 hover:bg-white hover:text-black"
-                          >
-                            {service.title}
-                          </Link>
-                        </li>
-                      ))}
-                      <li>
-                        <Link
-                          href="/services"
-                          className="block px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black"
-                        >
-                          View all {SERVICES.length} services
-                        </Link>
-                      </li>
-                    </motion.ul>
-                  )}
-                </AnimatePresence>
-              </li>
-              {NAV_LINKS.filter((link) => link.href !== "/services").map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`block px-3 py-3 text-base font-bold uppercase tracking-wider ${
-                      pathname === link.href ? "bg-logo-cyan text-black" : "text-zinc-200 hover:bg-white hover:text-black"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-2">
-                <ContactButton
-                  onClick={() => setOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 whitespace-nowrap bg-logo-cyan px-5 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-black hover:bg-cream hover:text-black"
-                >
-                  Start a project <ArrowUpRight className="size-4" />
-                </ContactButton>
-              </li>
+                      {link.label}
+                      {active && <span className="size-2.5 rounded-full bg-signal" aria-hidden="true" />}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <ContactButton onClick={() => setOpen(false)} className="btn btn-ink mt-8 w-full">
+              Start a project
+            </ContactButton>
+            <p className="mt-6 text-sm text-muted">
+              Or email <a href={`mailto:${SITE.email}`} className="link">{SITE.email}</a>
+            </p>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

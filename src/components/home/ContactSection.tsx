@@ -1,76 +1,44 @@
-import { Mail, Phone, MapPin } from "lucide-react";
 import { SITE } from "@/site";
-import SectionHeading from "@/components/SectionHeading";
-import BlockReveal from "@/components/BlockReveal";
-import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/contact/ContactForm";
 
-/** Contact — cream block, flat form, solid info column. */
+/** Closing section: the form, with direct lines beside it. */
 export default function ContactSection() {
   return (
-    <section aria-label="Contact">
-      <BlockReveal className="bg-cream text-black">
-        <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
-          <SectionHeading
-            dark
-            eyebrow="Contact"
-            title="Let's connect the dots."
-            sub="Tell us what you're building, we'll tell you how fast we can ship it. Replies within 24 hours, usually much faster."
-          />
-
-          <div className="mt-16 grid gap-10 lg:grid-cols-5">
-            <Reveal className="lg:col-span-2">
-              <div className="flex h-full flex-col border-2 border-black p-8">
-                <h3 className="font-display text-xl font-black uppercase tracking-tight">Get in touch directly</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                  Prefer email or a quick call? We&rsquo;re easy to reach, and a human always answers.
-                </p>
-                <ul className="mt-8 space-y-6">
-                  <li className="flex items-start gap-4">
-                    <span className="grid size-11 shrink-0 place-items-center bg-black text-cream">
-                      <Mail className="size-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500">Email</span>
-                      <a href={`mailto:${SITE.email}`} className="mt-1 block break-all font-semibold hover:text-brand-600">{SITE.email}</a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <span className="grid size-11 shrink-0 place-items-center bg-black text-cream">
-                      <Phone className="size-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500">Phone</span>
-                      <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`} className="mt-1 block font-semibold hover:text-brand-600">{SITE.phone}</a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <span className="grid size-11 shrink-0 place-items-center bg-black text-cream">
-                      <MapPin className="size-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500">Location</span>
-                      <span className="mt-1 block font-semibold">{SITE.address}</span>
-                    </span>
-                  </li>
-                </ul>
-                <div className="mt-auto pt-10">
-                  <div className="bg-cobalt p-5 text-white">
-                    <p className="text-sm font-bold uppercase tracking-wider">Average reply time: under 24 hours</p>
-                    <p className="mt-1 text-xs text-white/80">No spam, no pushy sales calls. Just a clear plan and a fixed quote.</p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1} className="lg:col-span-3">
-              <div className="border-2 border-black bg-cream p-8">
-                <ContactForm idPrefix="section" tone="light" />
-              </div>
-            </Reveal>
-          </div>
+    <section aria-label="Contact" id="contact" className="bg-ink py-24 text-paper sm:py-32">
+      <div className="wrap grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="t-h2 text-balance">Tell us what you are building.</h2>
+          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-on-ink">
+            We reply within 24 hours with a plan and, where we can, a fixed quote. A person reads every
+            message.
+          </p>
+          <dl className="mt-12 space-y-6 border-t border-ink-line pt-8 text-[15px]">
+            <div>
+              <dt className="text-on-ink">Email</dt>
+              <dd className="mt-1 text-lg font-medium">
+                <a href={`mailto:${SITE.email}`} className="hover:text-signal">
+                  {SITE.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-on-ink">Phone</dt>
+              <dd className="mt-1 text-lg font-medium">
+                <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`} className="hover:text-signal">
+                  {SITE.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-on-ink">Studio</dt>
+              <dd className="mt-1 text-lg font-medium">{SITE.address}</dd>
+            </div>
+          </dl>
         </div>
-      </BlockReveal>
+        <div className="rounded-[var(--radius-card)] border border-ink-line p-6 sm:p-10 lg:col-span-7">
+          <ContactForm idPrefix="section" tone="dark" />
+        </div>
+      </div>
     </section>
   );
 }

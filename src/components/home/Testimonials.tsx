@@ -1,34 +1,33 @@
 import { TESTIMONIALS } from "@/data/content";
-import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
 
-/** Testimonials — black block, oversized quote type, hairline grid. */
+/** Client words: one quote set large, the rest alongside. */
 export default function Testimonials() {
+  const [lead, ...rest] = TESTIMONIALS;
   return (
-    <section className="bg-black" aria-label="Client testimonials">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHeading
-          eyebrow="Client words"
-          title="Don't take our word for it."
-          sub="We're measured on outcomes, not deliverables. Here's what clients say after the dust settles."
-        />
+    <section aria-label="Client testimonials" className="py-24 sm:py-32">
+      <div className="wrap grid gap-16 lg:grid-cols-12">
+        <figure className="lg:col-span-7">
+          <span className="block h-12 text-[6rem] font-bold leading-none text-steel" aria-hidden="true">
+            &ldquo;
+          </span>
+          <blockquote className="mt-8 text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.2] tracking-tight text-balance">
+            {lead.quote}
+          </blockquote>
+          <figcaption className="mt-8 text-[15px]">
+            <span className="font-semibold">{lead.name}</span>
+            <span className="text-muted">, {lead.role}</span>
+          </figcaption>
+        </figure>
 
-        <div className="mt-16 grid gap-px bg-white/15 md:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.08} className="bg-black">
-              <figure className="flex h-full flex-col p-8">
-                <span className="font-display text-6xl font-black leading-[0.6] text-brand-500" aria-hidden="true">
-                  &ldquo;
-                </span>
-                <blockquote className="mt-6 flex-1 font-display text-xl font-bold leading-snug text-cream">
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-8 border-t border-white/15 pt-5">
-                  <p className="font-bold uppercase tracking-wider text-cream">{t.name}</p>
-                  <p className="mt-1 text-sm text-zinc-500">{t.role}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
+        <div className="space-y-10 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-line lg:pl-10">
+          {rest.map((t) => (
+            <figure key={t.name} className="border-t border-line pt-8 first:border-t-0 first:pt-0">
+              <blockquote className="text-lg leading-relaxed">{t.quote}</blockquote>
+              <figcaption className="mt-4 text-[15px]">
+                <span className="font-semibold">{t.name}</span>
+                <span className="text-muted">, {t.role}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

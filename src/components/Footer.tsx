@@ -1,11 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Mail, Phone, MapPin } from "lucide-react";
 import { XIcon, InstagramIcon, LinkedInIcon, DribbbleIcon } from "@/components/SocialIcons";
 import CopyrightYear from "@/components/CopyrightYear";
+import Logo, { LogoMark } from "@/components/brand/Logo";
 import { NAV_LINKS, SITE } from "@/site";
-import { SERVICES } from "@/data/content";
+import { CLUSTERS, servicesIn } from "@/data/clusters";
 import ContactButton from "@/components/contact/ContactButton";
+import FooterCta from "@/components/FooterCta";
 
 const SOCIAL_ICONS = [
   { label: "X (Twitter)", href: SITE.socials.x, Icon: XIcon },
@@ -14,22 +14,44 @@ const SOCIAL_ICONS = [
   { label: "Dribbble", href: SITE.socials.dribbble, Icon: DribbbleIcon },
 ];
 
-/** Footer — black block, giant wordmark, flat columns. */
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-white/15 bg-black">
-      <div className="mx-auto max-w-[1440px] px-5 pt-16 sm:px-8">
-        <p className="font-display text-[12.5vw] font-black uppercase leading-[0.85] tracking-tight text-cream lg:text-[11rem]" aria-hidden="true">
-          Nerds<span className="text-brand-500">Tech</span>
-        </p>
+    <footer className="-mt-px bg-ink text-paper">
+      <div className="wrap">
+        <FooterCta>
+        <div className="grid gap-10 pt-20 pb-16 sm:pt-24 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="flex items-start gap-6">
+            <LogoMark tone="paper" className="hidden size-20 shrink-0 sm:block" />
+            <div>
+              <p className="t-h2 max-w-2xl">Got a project in mind? Tell us where you want to go.</p>
+              <p className="mt-4 text-on-ink">
+                Reply within 24 hours, with a fixed quote. Or write to{" "}
+                <a href={`mailto:${SITE.email}`} className="link link-dark">
+                  {SITE.email}
+                </a>
+              </p>
+            </div>
+          </div>
+          <ContactButton className="btn btn-signal w-full sm:w-auto">
+            <span className="dot" aria-hidden="true" />
+            Start a project
+          </ContactButton>
+        </div>
+        </FooterCta>
 
-        <div className="mt-14 grid gap-10 border-t border-white/15 pt-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 border-t border-ink-line py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
-            <Link href="/" className="flex items-center" aria-label={`${SITE.name} home`}>
-              <Image src="/logo.png" alt={`${SITE.name} logo`} width={200} height={52} className="h-10 w-auto" />
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">{SITE.description}</p>
-            <div className="mt-5 flex gap-2">
+            <Logo tone="paper" />
+            <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-on-ink">
+              AI, design and engineering in one studio. One team, no handoffs.
+            </p>
+            <address className="mt-6 space-y-1 text-[15px] not-italic text-on-ink">
+              <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`} className="block hover:text-paper">
+                {SITE.phone}
+              </a>
+              <span className="block">{SITE.address}</span>
+            </address>
+            <div className="mt-6 flex gap-2">
               {SOCIAL_ICONS.map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -37,7 +59,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid size-10 place-items-center border border-white/20 text-zinc-300 hover:bg-white hover:text-black"
+                  className="grid size-10 place-items-center rounded-full border border-ink-line text-on-ink hover:border-signal hover:text-paper"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -45,58 +67,60 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer pages">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cream">Pages</h3>
-            <ul className="mt-4 space-y-2.5">
-              {[{ label: "Home", href: "/" }, ...NAV_LINKS].map((link) => (
-                <li key={link.href + link.label}>
-                  {link.href === "/contact" ? (
-                    <ContactButton className="text-sm text-zinc-400 hover:text-white">{link.label}</ContactButton>
-                  ) : (
-                    <Link href={link.href} className="text-sm text-zinc-400 hover:text-white">
+          {CLUSTERS.slice(0, 3).map((cluster) => (
+            <nav key={cluster.id} aria-label={`${cluster.name} services`}>
+              <p className="flex items-center gap-2 text-sm font-semibold text-signal">
+                <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+                {cluster.name}
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {servicesIn(cluster).map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="text-[15px] text-on-ink hover:text-paper">
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="space-y-10">
+            <nav aria-label={`${CLUSTERS[3].name} services`}>
+              <p className="flex items-center gap-2 text-sm font-semibold text-signal">
+                <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+                {CLUSTERS[3].name}
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {servicesIn(CLUSTERS[3]).map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="text-[15px] text-on-ink hover:text-paper">
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Studio">
+              <p className="text-sm font-semibold text-paper">Studio</p>
+              <ul className="mt-4 space-y-2.5">
+                {NAV_LINKS.filter((l) => l.href !== "/services").map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-[15px] text-on-ink hover:text-paper">
                       {link.label}
                     </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Footer services">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cream">Services</h3>
-            <ul className="mt-4 space-y-2.5">
-              {SERVICES.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`} className="text-sm text-zinc-400 hover:text-white">
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cream">Get in touch</h3>
-            <ul className="mt-4 space-y-3 text-sm text-zinc-400">
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white">{SITE.phone}</a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <span>{SITE.address}</span>
-              </li>
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 py-6 text-xs uppercase tracking-wider text-zinc-500 sm:flex-row sm:items-center">
-          <p>© <CopyrightYear /> {SITE.name}. All rights reserved.</p>
-          <p>{SITE.tagline}</p>
+        <div className="flex flex-col gap-2 border-t border-ink-line py-6 text-sm text-on-ink sm:flex-row sm:justify-between">
+          <p>
+            © <CopyrightYear /> {SITE.name}. All rights reserved.
+          </p>
+          <p>Murrysville, Pennsylvania. Working with clients worldwide.</p>
         </div>
       </div>
     </footer>

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import GsapReveal from "@/components/gsap/GsapReveal";
-import CtaBanner from "@/components/CtaBanner";
 import JsonLd from "@/components/JsonLd";
 import { BLOG_POSTS, formatDate } from "@/data/blog";
 import { SITE } from "@/site";
@@ -61,63 +59,59 @@ export default function BlogPage() {
     <>
       <JsonLd data={[listSchema, breadcrumbSchema]} />
       <PageHero
-        eyebrow="Blog"
-        title="SaaS automation, explained properly."
-        sub="Playbooks for turning manual SaaS operations into self running systems: finance, onboarding, support, and retention."
+        crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
+        title="Notes on automation, building and growth."
+        sub="Practical guides for turning manual work into systems that run themselves, and for choosing the right tools to build on."
       />
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8">
+      <div className="wrap pb-24 sm:pb-32">
         {featured && (
-          <GsapReveal>
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group mb-10 block border-2 border-white/15 bg-ink-800 p-8 hover:border-cobalt sm:p-12"
-            >
-              <span className="inline-flex items-center gap-2 bg-cobalt px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-                {featured.category}
-              </span>
-              <h2 className="mt-5 max-w-3xl font-display text-2xl font-black uppercase leading-tight tracking-tight text-cream group-hover:text-brand-400 sm:text-4xl">
+          <Link
+            href={`/blog/${featured.slug}`}
+            className="group mt-16 grid gap-8 rounded-[var(--radius-card)] bg-ink p-8 text-paper sm:p-12 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-8">
+              <p className="flex items-center gap-2 text-sm font-semibold text-signal">
+                <span className="size-2 rounded-full bg-signal" aria-hidden="true" />
+                Latest: {featured.category}
+              </p>
+              <h2 className="t-h2 mt-5 text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-8">
                 {featured.title}
               </h2>
-              <p className="mt-4 max-w-2xl leading-relaxed text-zinc-400">{featured.excerpt}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-brand-400">
-                Read the guide
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-              <span className="mt-4 flex items-center gap-3 text-xs text-zinc-500">
-                {formatDate(featured.date)} · <Clock className="size-3.5" /> {featured.readTime} min read
-              </span>
-            </Link>
-          </GsapReveal>
+            </div>
+            <div className="flex flex-col justify-end lg:col-span-4">
+              <p className="text-[16px] leading-relaxed text-on-ink">{featured.excerpt}</p>
+              <p className="mt-6 text-sm text-on-ink">
+                {formatDate(featured.date)}, {featured.readTime} min read
+              </p>
+            </div>
+          </Link>
         )}
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {rest.map((post, i) => (
-            <GsapReveal key={post.slug} delay={Math.min(i * 0.06, 0.24)}>
+        <h2 className="sr-only">All articles</h2>
+        <ul className="mt-16 border-t border-line">
+          {rest.map((post) => (
+            <li key={post.slug} className="border-b border-line">
               <Link
                 href={`/blog/${post.slug}`}
-                className="group flex h-full flex-col border-2 border-white/15 bg-ink-800 p-7 hover:border-cobalt"
+                className="group grid gap-3 py-8 md:grid-cols-12 md:gap-8"
               >
-                <span className="inline-flex w-fit items-center gap-2 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-200">
-                  {post.category}
-                </span>
-                <h2 className="mt-4 font-display text-xl font-black uppercase leading-tight tracking-tight text-cream group-hover:text-brand-400">
-                  {post.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{post.excerpt}</p>
-                <span className="mt-5 flex items-center justify-between text-xs text-zinc-500">
-                  <span>
-                    {formatDate(post.date)} · {post.readTime} min read
+                <p className="text-sm text-muted md:col-span-2 md:pt-1.5">{formatDate(post.date)}</p>
+                <div className="md:col-span-7">
+                  <h3 className="t-h3 group-hover:text-steel-deep">{post.title}</h3>
+                  <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
+                </div>
+                <div className="flex items-start justify-between gap-4 md:col-span-3 md:pt-1.5">
+                  <span className="text-sm text-muted">
+                    <span className="font-medium text-ink">{post.category}</span>, {post.readTime} min
                   </span>
-                  <ArrowUpRight className="size-4 text-zinc-500 group-hover:text-brand-400" />
-                </span>
+                  <ArrowUpRight className="size-5 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
+                </div>
               </Link>
-            </GsapReveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-
-      <CtaBanner />
     </>
   );
 }

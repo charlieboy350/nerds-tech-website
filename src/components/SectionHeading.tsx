@@ -1,35 +1,21 @@
 import type { ReactNode } from "react";
-import Reveal from "./Reveal";
-import SplitWords from "./SplitWords";
 
 interface SectionHeadingProps {
-  eyebrow: string;
   title: ReactNode;
-  sub?: string;
-  align?: "left" | "center";
-  /** Set on light (cream) blocks so the sub copy uses a darker grey */
-  dark?: boolean;
+  sub?: ReactNode;
+  tone?: "light" | "dark";
+  as?: "h2" | "h3";
 }
 
-/** Swiss section heading — label, oversized split-word title, sub. */
-export default function SectionHeading({ eyebrow, title, sub, align = "left", dark = false }: SectionHeadingProps) {
+/** Section opening: headline on the left, supporting line set against it on the right. */
+export default function SectionHeading({ title, sub, tone = "light", as: Tag = "h2" }: SectionHeadingProps) {
   return (
-    <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      <Reveal>
-        <p className="eyebrow">{eyebrow}</p>
-      </Reveal>
-      <SplitWords
-        as="h2"
-        className="mt-6 font-display text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl"
-      >
-        {title}
-      </SplitWords>
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <Tag className="t-h2 text-balance lg:col-span-7">{title}</Tag>
       {sub && (
-        <Reveal delay={0.15}>
-          <p className={`mt-6 max-w-2xl text-base leading-relaxed sm:text-lg ${dark ? "text-zinc-600" : "text-zinc-400"} ${align === "center" ? "mx-auto" : ""}`}>
-            {sub}
-          </p>
-        </Reveal>
+        <p className={`max-w-lg text-[17px] leading-relaxed lg:col-span-4 lg:col-start-9 ${tone === "dark" ? "text-on-ink" : "text-muted"}`}>
+          {sub}
+        </p>
       )}
     </div>
   );

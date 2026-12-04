@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Archivo } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,8 +10,12 @@ import ContactModal from "@/components/contact/ContactModal";
 import BackToTop from "@/components/BackToTop";
 import { SITE } from "@/site";
 
-const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const archivo = Archivo({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700", "800", "900"] });
+const brand = Bricolage_Grotesque({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} | AI Automation, Web Design & Branding Studio`,
     description: SITE.description,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: `${SITE.name} | AI, Design & Development studio` }],
+    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: `${SITE.name}: twelve disciplines, wired into one team` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -76,6 +80,8 @@ const organizationSchema = {
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-cover.png`,
   description: SITE.description,
   slogan: SITE.tagline,
   email: SITE.email,
@@ -118,14 +124,14 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivo.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-black font-sans text-cream">
+    <html lang="en" className={`${brand.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <ContactModalProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />
         <GoogleAnalytics />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
         >
           Skip to content
         </a>

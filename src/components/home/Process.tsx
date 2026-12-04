@@ -1,36 +1,40 @@
 import { PROCESS } from "@/data/content";
 import SectionHeading from "@/components/SectionHeading";
-import BlockReveal from "@/components/BlockReveal";
-import Reveal from "@/components/Reveal";
 
-/** Process — cream block, numbered Swiss rows. */
+/** How a project runs: four phases on one rail. */
 export default function Process() {
   return (
-    <section aria-label="Our process">
-      <BlockReveal className="bg-cream text-black">
-        <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
-          <SectionHeading
-            dark
-            eyebrow="How we work"
-            title="From first call to compounding growth."
-            sub="A simple, transparent process refined over 120+ launches. You'll always know what's happening, what's next, and what it costs."
-          />
+    <section aria-label="Our process" className="bg-ink py-24 text-paper sm:py-32">
+      <div className="wrap">
+        <SectionHeading
+          tone="dark"
+          title="From first call to a site that keeps improving."
+          sub="Refined over 120+ launches. You always know what is happening, what comes next, and what it costs."
+        />
 
-          <div className="mt-16 border-t-2 border-black">
-            {PROCESS.map((phase) => (
-              <Reveal key={phase.step} y={30}>
-                <div className="grid gap-3 border-b-2 border-black py-9 sm:grid-cols-[110px_260px_1fr] sm:gap-8">
-                  <span className="font-display text-5xl font-black leading-none text-brand-600 sm:text-6xl">
-                    {phase.step}
-                  </span>
-                  <h3 className="font-display text-2xl font-black uppercase tracking-tight">{phase.title}</h3>
-                  <p className="max-w-2xl text-base leading-relaxed text-zinc-600">{phase.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </BlockReveal>
+        <ol className="mt-16 border-t border-ink-line">
+          {PROCESS.map((phase, i) => (
+            <li
+              key={phase.step}
+              className="grid gap-4 border-b border-ink-line py-10 md:grid-cols-12 md:gap-8"
+            >
+              <div className="flex items-center gap-4 md:col-span-4">
+                <span
+                  className={`grid size-12 shrink-0 place-items-center rounded-full border text-lg font-semibold ${
+                    i === PROCESS.length - 1 ? "border-signal bg-signal text-ink" : "border-ink-line text-paper"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <h3 className="t-h3">{phase.title}</h3>
+              </div>
+              <p className="max-w-xl text-[17px] leading-relaxed text-on-ink md:col-span-7 md:col-start-6">
+                {phase.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

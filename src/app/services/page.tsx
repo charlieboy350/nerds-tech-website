@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import GsapReveal from "@/components/gsap/GsapReveal";
-import CtaBanner from "@/components/CtaBanner";
 import JsonLd from "@/components/JsonLd";
 import { SERVICES } from "@/data/content";
+import { CLUSTERS, servicesIn } from "@/data/clusters";
 import { SITE } from "@/site";
 
 export const metadata: Metadata = {
@@ -50,64 +48,73 @@ export default function ServicesPage() {
     <>
       <JsonLd data={[servicesSchema, breadcrumbSchema]} />
       <PageHero
-        eyebrow="Services"
-        title="Everything your brand needs. Nothing it doesn't."
-        sub="Twelve disciplines that work solo or snap together into one connected build. Scroll through, then tell us which ones fit your goals."
-      />
-
-      <div className="mx-auto max-w-[1440px] px-5 pb-8 sm:px-8">
-        <ol className="space-y-6">
-          {SERVICES.map((service, i) => (
-            <GsapReveal key={service.slug} delay={Math.min(i * 0.03, 0.2)}>
-              <li
-                id={service.slug}
-                className="scroll-mt-24 border-2 border-white/15 bg-ink-800 p-8 sm:p-10"
-              >
-                <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-4">
-                      <span className="grid size-14 shrink-0 place-items-center bg-cobalt text-white">
-                        <service.icon className="size-7" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
-                          Service {String(i + 1).padStart(2, "0")}
-                        </p>
-                        <h2 className="mt-1 font-display text-2xl font-black uppercase tracking-tight text-cream sm:text-3xl">
-                          {service.title}
-                        </h2>
-                      </div>
-                    </div>
-                    <p className="mt-5 max-w-2xl leading-relaxed text-zinc-400">{service.long}</p>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group mt-5 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-brand-400 hover:text-brand-300"
-                    >
-                      Problems it solves & how
-                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  </div>
-                  <div className="lg:w-72 lg:shrink-0">
-                    <h3 className="text-sm font-black uppercase tracking-wider text-cream">
-                      What’s included
-                    </h3>
-                    <ul className="mt-4 space-y-2.5">
-                      {service.deliverables.map((d) => (
-                        <li key={d} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                          <Check className="mt-0.5 size-4 shrink-0 text-brand-400" strokeWidth={3} />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </li>
-            </GsapReveal>
+        crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+        title="Everything a growing business needs, run by one team."
+        sub={`${SERVICES.length} services in four branches. Each works on its own, and they are built to connect, so your brand, website and automation agree with each other.`}
+      >
+        <ul className="mt-14 flex flex-wrap gap-2">
+          {CLUSTERS.map((c) => (
+            <li key={c.id}>
+              <a href={`#${c.id}`} className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[15px] font-medium hover:border-ink">
+                <span className="size-2 rounded-full bg-steel" aria-hidden="true" />
+                {c.name}
+                <span className="text-muted">{c.slugs.length}</span>
+              </a>
+            </li>
           ))}
-        </ol>
-      </div>
+        </ul>
+      </PageHero>
 
-      <CtaBanner />
+      {CLUSTERS.map((cluster, ci) => (
+        <section
+          key={cluster.id}
+          id={cluster.id}
+          aria-labelledby={`${cluster.id}-title`}
+          className={`scroll-mt-20 py-20 sm:py-28 ${ci % 2 === 1 ? "bg-mist" : ""}`}
+        >
+          <div className="wrap grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <span className="block size-3 rounded-full bg-signal ring-4 ring-signal/20" aria-hidden="true" />
+                <h2 id={`${cluster.id}-title`} className="t-h2 mt-6">
+                  {cluster.name}
+                </h2>
+                <p className="mt-4 max-w-xs text-[17px] leading-relaxed text-muted">{cluster.line}</p>
+              </div>
+            </div>
+
+            <ol className="border-t border-line lg:col-span-8">
+              {servicesIn(cluster).map((service) => (
+                <li key={service.slug} id={service.slug} className="scroll-mt-24 border-b border-line py-10">
+                  <div className="grid gap-8 md:grid-cols-[1fr_15rem]">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <service.icon className="size-5 text-steel" aria-hidden="true" />
+                        <h3 className="t-h3">{service.title}</h3>
+                      </div>
+                      <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted">{service.long}</p>
+                      <Link href={`/services/${service.slug}`} className="link mt-5 inline-block text-[15px]">
+                        Problems it solves, and how
+                      </Link>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold">Included</p>
+                      <ul className="rail mt-3 space-y-2 text-muted">
+                        {service.deliverables.map((d) => (
+                          <li key={d} className="relative flex items-start gap-3 text-[15px] text-ink">
+                            <span className="relative z-10 mt-[0.4rem] ml-[0.4rem] size-2 shrink-0 rounded-full bg-steel" aria-hidden="true" />
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ))}
     </>
   );
 }
