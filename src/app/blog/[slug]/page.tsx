@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import HoverFaq from "@/components/HoverFaq";
 import Trail from "@/components/brand/Trail";
-import { BLOG_POSTS, getPost, formatDate } from "@/data/blog";
+import { BLOG_POSTS, getPost, formatDate, seoTitle, wordCount } from "@/data/blog";
+import { pageMetadata, DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
 
@@ -25,26 +26,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  const url = `${SITE.url}/blog/${post.slug}`;
-  return {
-    title: post.title,
+  return pageMetadata({
+    title: seoTitle(post),
+    shareTitle: post.title,
     description: post.excerpt,
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated ?? post.date,
     keywords: post.keywords,
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      url,
-      publishedTime: post.date,
-      authors: [SITE.name],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-    },
-    alternates: { canonical: url },
-  };
+  });
 }
 
 export default async function BlogPostPage({
@@ -67,9 +58,15 @@ export default async function BlogPostPage({
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    mainEntityOfPage: url,
+    dateModified: post.updated ?? post.date,
+    image: `${SITE.url}${DEFAULT_SHARE_IMAGE.url}`,
+    inLanguage: "en-US",
+    articleSection: post.category,
+    wordCount: wordCount(post),
+    author: { "@id": `${SITE.url}/#organization` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@id": `${SITE.url}/#website` },
     keywords: post.keywords.join(", "),
   };
 

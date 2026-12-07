@@ -24,6 +24,8 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   date: string; // YYYY-MM-DD
+  /** Set when a post is meaningfully revised (YYYY-MM-DD). */
+  updated?: string;
   readTime: number; // minutes
   keywords: string[];
   sections: BlogSection[];
@@ -5842,4 +5844,58 @@ export function formatDate(iso: string): string {
     month: "long",
     day: "numeric",
   });
+}
+
+/**
+ * Shorter titles for search results, where Google cuts titles off at about
+ * 60 characters. The full title is still used on the page and share cards.
+ */
+const SEO_TITLES: Record<string, string> = {
+  "saas-automation-roadmap": "SaaS Automation Roadmap: Manual Ops to Self Running",
+  "automate-saas-finance-stack": "Automate Your SaaS Finance Stack: Billing and Dunning",
+  "automate-saas-onboarding": "Automating SaaS Onboarding: Signups to Active Users",
+  "ai-support-automation-saas": "AI Support Automation for SaaS: Resolve Tickets 24/7",
+  "saas-churn-prevention-automation": "SaaS Churn Prevention With Lifecycle Automation",
+  "core-web-vitals-revenue": "Core Web Vitals: Why Site Speed Is a Revenue Problem",
+  "native-vs-cross-platform-2026": "Native vs Cross Platform Apps in 2026: How to Choose",
+  "answer-engine-optimization-aeo-guide": "AEO Guide: Get AI Search to Recommend Your Business",
+  "custom-ecommerce-vs-shopify": "Custom Ecommerce vs Shopify: Which Fits Your Business?",
+  "ai-automation-real-estate-agencies": "AI Automation for Real Estate Agencies: Capture Every Lead",
+  "wordpress-to-nextjs-rebuild": "Rebuild WordPress in Next.js? A Decision Guide",
+  "custom-web-app-cost-guide": "How Much Does a Custom Web App Cost? Pricing Guide",
+  "ai-secure-websites-multiple-layers-safety": "AI Secure Websites: Multiple Layers of Safety",
+  "postgresql-vs-mysql-business-web-app": "PostgreSQL vs MySQL for a Business Web App",
+  "ai-automation-law-firms": "AI Automation for Law Firms: More Clients, Less Admin",
+  "add-ai-to-existing-business-software": "Add AI to Existing Business Software Without a Rebuild",
+  "ai-automation-dental-clinics": "AI Automation for Dental Clinics: Fill Empty Chairs",
+  "nodejs-vs-python-business-web-app": "Node.js vs Python for a Business Web App Backend",
+  "ai-automation-ecommerce-stores": "AI Automation for Ecommerce Stores: Recover Lost Sales",
+  "ai-automation-restaurants": "AI Automation for Restaurants: Fill More Tables",
+  "ai-automation-home-services": "AI Automation for Home Services: Stop Missing Calls",
+  "ai-automation-accounting-firms": "AI Automation for Accounting Firms: Beat Tax Season",
+  "react-business-web-app-choice": "Is React the Right Choice for Your Business Web App?",
+  "ai-automation-recruitment-agencies": "AI Automation for Recruitment Agencies: Fill More Roles",
+  "ai-automation-fitness-gyms": "AI Automation for Gyms and Martial Arts Academies",
+  "ai-automation-veterinary-clinics": "AI Automation for Veterinary Clinics: Fill More Slots",
+  "ai-automation-salons-spas": "AI Automation for Salons and Spas: Fill Your Books",
+  "ai-automation-hotels-boutique-stays": "AI Automation for Hotels and Boutique Stays",
+  "ai-automation-property-management-companies": "AI Automation for Property Management Companies",
+  "ai-automation-logistics-delivery-companies": "AI Automation for Logistics and Delivery Companies",
+  "ai-automation-construction-companies": "AI Automation for Construction Companies: Win More Jobs",
+  "ai-automation-insurance-brokers": "AI Automation for Insurance Brokers: Win More Clients",
+};
+
+export function seoTitle(post: BlogPost): string {
+  return SEO_TITLES[post.slug] ?? post.title;
+}
+
+export function wordCount(post: BlogPost): number {
+  const text = [
+    post.excerpt,
+    ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.list ?? [])]),
+    ...post.faqs.flatMap((f) => [f.q, f.a]),
+    post.closingHeading,
+    ...post.closingParagraphs,
+  ].join(" ");
+  return text.split(/\s+/).filter(Boolean).length;
 }

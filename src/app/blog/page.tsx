@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -6,25 +7,20 @@ import JsonLd from "@/components/JsonLd";
 import { BLOG_POSTS, formatDate } from "@/data/blog";
 import { SITE } from "@/site";
 
-export const metadata: Metadata = {
-  title: "Blog | SaaS Automation Guides & Playbooks",
+export const metadata: Metadata = pageMetadata({
+  title: "Blog: Automation, Web and AI Search Guides",
   description:
-    "Practical guides on converting SaaS systems into automated machines: finance automation, onboarding, AI support, churn prevention, and the full automation roadmap.",
+    "Practical guides on AI automation, choosing a tech stack, SEO and AI search, written for business owners deciding what to build next.",
+  path: "/blog",
   keywords: [
+    "AI automation",
+    "business automation guides",
+    "choose a tech stack",
+    "answer engine optimization",
+    "SEO guides",
     "SaaS automation",
-    "automate SaaS",
-    "SaaS finance automation",
-    "automated billing",
-    "AI customer support",
-    "churn prevention",
   ],
-  openGraph: {
-    title: "Blog | SaaS Automation Guides & Playbooks",
-    description:
-      "Practical guides on converting SaaS systems into automated machines: finance, onboarding, AI support, and retention.",
-  },
-  alternates: { canonical: `${SITE.url}/blog` },
-};
+});
 
 const listSchema = {
   "@context": "https://schema.org",

@@ -13,6 +13,7 @@ import ContactButton from "@/components/contact/ContactButton";
 import ProjectCover from "@/components/work/ProjectCover";
 import Photo from "@/components/Photo";
 import { servicePhoto } from "@/data/photos";
+import { pageMetadata } from "@/lib/seo";
 
 // Every part of this page depends on the slug, so there is no shared shell
 // to prefetch across links; let navigations to it render per URL.
@@ -30,16 +31,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return {};
-  const url = `${SITE.url}/services/${service.slug}`;
-  const title = `${service.title} | Problems We Solve & How`;
-  return {
-    title,
+  const photo = servicePhoto(service.slug);
+  return pageMetadata({
+    title: `${service.title} Services`,
+    shareTitle: `${service.title} | ${SITE.name}`,
     description: service.long,
-    keywords: [service.title.toLowerCase(), "nerdstech", "digital studio", "hire agency"],
-    openGraph: { type: "article", title, description: service.long, url },
-    twitter: { card: "summary_large_image", title, description: service.long },
-    alternates: { canonical: url },
-  };
+    path: `/services/${service.slug}`,
+    keywords: [service.title.toLowerCase(), `${service.title.toLowerCase()} agency`, "nerdstech"],
+    image: photo
+      ? { url: `/og/${service.slug}.jpg`, width: 1200, height: 630, alt: photo.alt }
+      : undefined,
+  });
 }
 
 export default async function ServicePage({

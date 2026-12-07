@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -25,25 +26,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return {};
-  const title = `${project.client} | ${project.title} | Case Study`;
-  const description = `${project.client} case study: ${project.description} Result: ${project.result}.`;
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      images: [{ url: `${SITE.url}${project.image}`, alt: `${project.client} | ${project.title}` }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`${SITE.url}${project.image}`],
-    },
-    alternates: { canonical: `${SITE.url}/work/${project.slug}` },
-  };
+  return pageMetadata({
+    title: `${project.client} Case Study: ${project.title}`,
+    description: `${project.description} Result: ${project.result}.`,
+    path: `/work/${project.slug}`,
+    type: "article",
+    image: { url: project.image, width: 1200, height: 630, alt: `${project.client}: ${project.title}` },
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

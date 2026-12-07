@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
@@ -8,17 +9,12 @@ import { SITE } from "@/site";
 import Photo from "@/components/Photo";
 import { servicePhoto } from "@/data/photos";
 
-export const metadata: Metadata = {
-  title: "Services | AI Automation, Web Design, Branding & More",
+export const metadata: Metadata = pageMetadata({
+  title: "Services: AI, Web Design, Branding & SEO",
   description:
-    "Explore all 12 NerdsTech services: AI automation, AI chat support, AI codebase integration, web design & development, logo & branding, SEO, AEO integration, content, social media, motion graphics, and mobile apps.",
-  openGraph: {
-    title: "Services | AI Automation, Web Design, Branding & More",
-    description:
-      "All 12 NerdsTech services in one place: AI automation, AI chat support, AI codebase integration, web design & development, branding, SEO, AEO integration, content, social media, motion graphics, and mobile apps.",
-  },
-  alternates: { canonical: `${SITE.url}/services` },
-};
+    "All 12 NerdsTech services: AI automation and chat support, web and app development, logo and brand identity, content, SEO, AEO and social media.",
+  path: "/services",
+});
 
 const servicesSchema = {
   "@context": "https://schema.org",

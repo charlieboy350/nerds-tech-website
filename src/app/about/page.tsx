@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import Stats from "@/components/home/Stats";
@@ -7,17 +8,13 @@ import Photo from "@/components/Photo";
 import { TEAM_PHOTOS } from "@/data/photos";
 import { SITE } from "@/site";
 
-export const metadata: Metadata = {
-  title: "About | The Studio Behind the Work",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us: One Studio, Zero Handoffs",
   description:
-    "NerdsTech is a full stack digital studio uniting AI, design, and engineering under one roof. Meet the team philosophy: one team, zero handoffs, outcomes over deliverables.",
-  openGraph: {
-    title: "About | The Studio Behind the Work",
-    description:
-      "NerdsTech is a full stack digital studio uniting AI, design, and engineering under one roof. Meet the team philosophy: one team, zero handoffs, outcomes over deliverables.",
-  },
-  alternates: { canonical: `${SITE.url}/about` },
-};
+    "NerdsTech is a digital studio where AI specialists, designers and engineers work as one team, so your brand, website and automation agree.",
+  path: "/about",
+  image: { url: "/og/team-laughing.jpg", width: 1200, height: 630, alt: "The NerdsTech team laughing together over laptops" },
+});
 
 const VALUES = [
   {

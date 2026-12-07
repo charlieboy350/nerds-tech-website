@@ -2,31 +2,55 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/site";
 import { PROJECTS, SERVICES } from "@/data/content";
 import { BLOG_POSTS } from "@/data/blog";
+import { SERVICE_PHOTOS, TEAM_PHOTOS } from "@/data/photos";
+
+/**
+ * When the site's pages (other than blog posts) last changed in a way that
+ * matters to a reader. Update it when you edit page content, so search
+ * engines can trust the dates instead of seeing "today" on every deploy.
+ */
+const PAGES_UPDATED = "2026-12-08";
+
+const abs = (path: string) => `${SITE.url}${path}`;
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/services", "/work", "/about", "/contact", "/blog"].map((route) => ({
-    url: `${SITE.url}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : route === "/blog" ? 0.9 : 0.8,
-  }));
-  const caseStudies = PROJECTS.map((project) => ({
-    url: `${SITE.url}/work/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-  const posts = BLOG_POSTS.map((post) => ({
-    url: `${SITE.url}/blog/${post.slug}`,
-    lastModified: new Date(post.date + "T12:00:00"),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-  const servicePages = SERVICES.map((service) => ({
-    url: `${SITE.url}/services/${service.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
+  const postDates = BLOG_POSTS.map((p) => p.updated ?? p.date).sort();
+  const latestPost = postDates[postDates.length - 1] ?? PAGES_UPDATED;
+
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE.url, lastModified: day(PAGES_UPDATED), priority: 1, images: [abs("/og-cover.png")] },
+    {
+      url: abs("/services"),
+      lastModified: day(PAGES_UPDATED),
+      priority: 0.9,
+      images: Object.values(SERVICE_PHOTOS).map((p) => abs(p.src)),
+    },
+    { url: abs("/work"), lastModified: day(PAGES_UPDATED), priority: 0.8, images: PROJECTS.map((p) => abs(p.image)) },
+    { url: abs("/about"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.laughing.src)] },
+    { url: abs("/contact"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.review.src)] },
+    { url: abs("/blog"), lastModified: day(latestPost), priority: 0.8 },
+  ];
+
+  const services = SERVICES.map((s) => ({
+    url: abs(`/services/${s.slug}`),
+    lastModified: day(PAGES_UPDATED),
     priority: 0.8,
+    images: SERVICE_PHOTOS[s.slug] ? [abs(SERVICE_PHOTOS[s.slug].src)] : undefined,
   }));
-  return [...routes, ...caseStudies, ...posts, ...servicePages];
+
+  const caseStudies = PROJECTS.map((p) => ({
+    url: abs(`/work/${p.slug}`),
+    lastModified: day(PAGES_UPDATED),
+    priority: 0.7,
+    images: [abs(p.image)],
+  }));
+
+  const posts = BLOG_POSTS.map((p) => ({
+    url: abs(`/blog/${p.slug}`),
+    lastModified: day(p.updated ?? p.date),
+    priority: 0.7,
+  }));
+
+  return [...pages, ...services, ...caseStudies, ...posts];
 }

@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, Phone, MapPin } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import ContactForm from "@/components/contact/ContactForm";
 import { SITE } from "@/site";
 
-export const metadata: Metadata = {
-  title: "Contact | Start Your Project",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us: Start Your Project",
   description:
-    "Get in touch with NerdsTech. Tell us about your project and we'll get back to you within one business day.",
-  openGraph: {
-    title: "Contact | Start Your Project",
-    description:
-      "Get in touch with NerdsTech. Tell us about your project and we'll get back to you within one business day.",
-  },
-  alternates: { canonical: `${SITE.url}/contact` },
-};
+    "Tell us what you are building. We reply within 24 hours with a plan and, where we can, a fixed quote. A person reads every message.",
+  path: "/contact",
+  image: { url: "/og/team-review.jpg", width: 1200, height: 630, alt: "The NerdsTech team reviewing work together" },
+});
 
 const INFO = [
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },

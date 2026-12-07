@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Work from "@/components/home/Work";
 import Testimonials from "@/components/home/Testimonials";
 import { PROJECTS } from "@/data/content";
-import { SITE } from "@/site";
 
-export const metadata: Metadata = {
-  title: "Our Work | Case Studies & Selected Projects",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Work: Case Studies and Results",
   description:
-    "Selected NerdsTech projects: web apps, brand identities, mobile apps, SEO turnarounds, and AI automation rollouts, with the results to back them up.",
-  openGraph: {
-    title: "Our Work | Case Studies & Selected Projects",
-    description:
-      "Selected NerdsTech projects: web apps, brand identities, mobile apps, SEO turnarounds, and AI automation rollouts, with the results to back them up.",
-  },
-  alternates: { canonical: `${SITE.url}/work` },
-};
+    "Selected NerdsTech projects across web apps, brand identities, mobile apps, SEO and AI automation, each with the problem, the build and the result.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
