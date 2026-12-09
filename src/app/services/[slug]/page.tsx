@@ -155,6 +155,11 @@ export default async function ServicePage({
                       </li>
                     ))}
                   </ul>
+                  {cluster.hub && (
+                    <Link href={cluster.hub.href} className="mt-4 inline-block text-[15px] font-semibold text-signal hover:underline hover:underline-offset-4">
+                      {cluster.hub.label}
+                    </Link>
+                  )}
                 </div>
               )}
             </aside>

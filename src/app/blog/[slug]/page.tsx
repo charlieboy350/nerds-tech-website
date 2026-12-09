@@ -162,7 +162,7 @@ export default async function BlogPostPage({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <ContactButton className="btn btn-signal">Talk to us about your project</ContactButton>
                 {post.serviceLink && (
-                  <Link href={`/services/${post.serviceLink.slug}`} className="btn btn-line-dark">
+                  <Link href={post.serviceLink.href ?? `/services/${post.serviceLink.slug}`} className="btn btn-line-dark">
                     Explore {post.serviceLink.label}
                   </Link>
                 )}

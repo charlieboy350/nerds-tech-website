@@ -81,6 +81,13 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                {cluster.hub && (
+                  <li>
+                    <Link href={cluster.hub.href} className="text-[15px] font-semibold text-signal hover:text-paper">
+                      {cluster.hub.label}
+                    </Link>
+                  </li>
+                )}
               </ul>
             </nav>
           ))}

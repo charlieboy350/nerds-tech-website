@@ -126,7 +126,7 @@ export const SERVICES: Service[] = [
     icon: Fingerprint,
     title: "Brand Identity",
     short: "Colors, type, and voice that hold together everywhere you show up.",
-    long: "A complete identity system, palette, typography, imagery rules, and tone of voice, documented so every touchpoint reads like one confident decision.",
+    long: "A complete identity system for digital branding: palette, typography, imagery rules, and tone of voice, documented so every touchpoint, from your website to your social channels, reads like one confident decision.",
     deliverables: ["Brand strategy", "Visual identity system", "Brand guidelines book", "Collateral templates"],
   },
   {

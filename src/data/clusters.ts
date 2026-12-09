@@ -9,6 +9,8 @@ export interface Cluster {
   name: string;
   line: string;
   slugs: string[];
+  /** An overview page that ties the cluster together, where one exists. */
+  hub?: { label: string; href: string };
 }
 
 export const CLUSTERS: Cluster[] = [
@@ -29,6 +31,7 @@ export const CLUSTERS: Cluster[] = [
     name: "Brand",
     line: "Identity, words and motion that people remember.",
     slugs: ["logo-design", "branding", "motion-graphics", "content-writing"],
+    hub: { label: "Digital branding, end to end", href: "/digital-branding" },
   },
   {
     id: "grow",

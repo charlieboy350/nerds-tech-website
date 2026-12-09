@@ -15,7 +15,7 @@ export const SITE = {
   socials: {
     x: "https://x.com/nerdstech",
     instagram: "https://instagram.com/nerdstech",
-    linkedin: "https://linkedin.com/company/nerdstech",
+    linkedin: "https://www.linkedin.com/company/nerdstechllc",
     dribbble: "https://dribbble.com/supporte494",
   },
 } as const;

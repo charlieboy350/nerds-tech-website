@@ -46,6 +46,11 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
+              {cluster.hub && (
+                <Link href={cluster.hub.href} className="mt-5 inline-block text-sm font-semibold text-signal hover:underline hover:underline-offset-4">
+                  {cluster.hub.label}
+                </Link>
+              )}
             </div>
           ))}
         </div>

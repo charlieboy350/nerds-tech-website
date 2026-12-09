@@ -31,6 +31,13 @@ NerdsTech offers 12 services. Each service page explains the problems it solves,
 
 Full services index: https://www.nerdstech.co/services
 
+## Digital branding
+
+NerdsTech is a digital branding agency. Digital branding is how a business looks, sounds and behaves everywhere people meet it online: its logo and visual identity, its brand voice, its website, its social channels, its content and its motion. NerdsTech delivers digital branding as one team: brand strategy, logo design, brand identity and guidelines, brand voice and copy, an on brand website, social templates and motion assets, in four phases (Discover, Define, Design, Deploy).
+
+- [Digital Branding](https://www.nerdstech.co/digital-branding): what NerdsTech's digital branding service includes, the process, deliverables, a case study and FAQs.
+- [What Is Digital Branding? A Business Owner's Guide](https://www.nerdstech.co/blog/what-is-digital-branding): a plain English definition, how digital branding differs from a logo and from digital marketing, what it includes, what it costs, and how to start.
+
 ## What is AEO (Answer Engine Optimization)?
 
 AEO is the practice of structuring a website so AI answer engines, such as ChatGPT, Perplexity, Google AI Overviews, Gemini, and Claude, can find, understand, and cite the business in their answers. AEO combines machine readable site files (llms.txt), structured data (schema markup), AI crawler access, and answer first content that states facts clearly enough for an engine to quote. AEO differs from SEO: SEO optimizes for a ranked list of links; AEO optimizes to be the answer itself.

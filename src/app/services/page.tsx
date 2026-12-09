@@ -78,6 +78,11 @@ export default function ServicesPage() {
                   {cluster.name}
                 </h2>
                 <p className="mt-4 max-w-xs text-[17px] leading-relaxed text-muted">{cluster.line}</p>
+                {cluster.hub && (
+                  <Link href={cluster.hub.href} className="link mt-5 inline-block font-semibold">
+                    {cluster.hub.label}
+                  </Link>
+                )}
               </div>
             </div>
 

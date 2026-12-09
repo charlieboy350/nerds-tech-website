@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: Object.values(SERVICE_PHOTOS).map((p) => abs(p.src)),
     },
     { url: abs("/work"), lastModified: day(PAGES_UPDATED), priority: 0.8, images: PROJECTS.map((p) => abs(p.image)) },
+    { url: abs("/digital-branding"), lastModified: day("2026-12-09"), priority: 0.9, images: [abs("/og/branding.jpg")] },
     { url: abs("/about"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.laughing.src)] },
     { url: abs("/contact"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.review.src)] },
     { url: abs("/blog"), lastModified: day(latestPost), priority: 0.8 },

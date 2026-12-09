@@ -16,6 +16,8 @@ export interface BlogFaq {
 export interface BlogServiceLink {
   label: string;
   slug: string; // /services/<slug>
+  /** Overrides the link target when it is not a service page. */
+  href?: string;
 }
 
 export interface BlogPost {
@@ -6877,6 +6879,133 @@ export const BLOG_POSTS: BlogPost[] = [
     },
   },
 
+  {
+    slug: "what-is-digital-branding",
+    title: "What Is Digital Branding? A Business Owner's Guide to Looking Like One Company Online",
+    excerpt:
+      "Digital branding is how your business looks, sounds and behaves everywhere people meet it online. Here is what it includes, how it differs from a logo, what it costs, and how to tell if yours is working.",
+    category: "Branding",
+    date: "2026-12-09",
+    readTime: 8,
+    keywords: [
+      "what is digital branding",
+      "digital branding",
+      "digital branding agency",
+      "digital brand identity",
+      "digital branding vs branding",
+      "digital branding for small business",
+      "digital branding cost",
+      "online brand consistency",
+    ],
+    sections: [
+      {
+        heading: "The Short Answer: Digital Branding Is Consistency People Can See",
+        paragraphs: [
+          "Digital branding is how a business looks, sounds and behaves everywhere people meet it online: the logo and visual identity, the voice in its copy, its website, social channels, video, emails and search listings. When it is done well, every one of those touchpoints feels like the same company, so people recognise it faster, remember it longer and trust it sooner.",
+          "That is the part most businesses miss. A good logo is not a digital brand. A digital brand is the logo plus the rules for using it, the colours and type around it, the way you write, and the discipline to apply all of it on every page, post and profile, not just the ones a designer touched.",
+        ],
+      },
+      {
+        heading: "What Digital Branding Includes",
+        paragraphs: [
+          "A complete digital brand has two halves. The first is the system: the decisions about who you are and how you present yourself. The second is the rollout: applying that system to every place customers actually see you. Most branding projects stop after the first half, which is why so many businesses have a beautiful brand book and an inconsistent online presence.",
+        ],
+        list: [
+          "Brand strategy: positioning, audience, personality and the one thing you want to be known for.",
+          "Logo suite: the main logo, simplified versions and a favicon that still reads at 16 pixels.",
+          "Visual identity: colour palette, typography, imagery style, icons and layout rules.",
+          "Tone of voice: how you write, with examples of what to say and what never to say.",
+          "Brand guidelines: one document that lets anyone on your team apply the brand correctly.",
+          "Digital rollout: website, social profiles and templates, email signatures, documents, video and search listings.",
+        ],
+      },
+      {
+        heading: "Why Digital Branding Matters More Than It Used To",
+        paragraphs: [
+          "Most first impressions now happen on a screen, often on a phone, often in a few seconds. A buyer might see your Google listing, then your Instagram, then your website, then a LinkedIn post, all before they ever speak to you. If those look like four different companies, the doubt adds up, even if each piece is fine on its own.",
+          "Consistency also matters to machines. Search engines and AI assistants such as ChatGPT, Perplexity and Google AI Overviews build a picture of your business from every place it appears. When your name, description, services and visual identity match across your website and profiles, it is easier for them to recognise you as one entity and recommend you with confidence.",
+          "Finally, consistency saves money. A defined brand with templates means every new post, page or proposal starts from something that already works, instead of a blank page and another round of opinions.",
+        ],
+      },
+      {
+        heading: "Digital Branding vs Branding vs Logo Design",
+        paragraphs: [
+          "Logo design is one deliverable: the mark. Branding, or brand identity, is the system around the mark: strategy, colours, type, imagery and voice. Digital branding is that system applied and maintained across every online touchpoint, with the templates and rules that keep it consistent as your team grows.",
+          "In practice, the line between branding and digital branding is about where the work stops. If a project ends with a guidelines PDF, it is branding. If it ends with your website, social profiles, listings and templates all updated and consistent, it is digital branding.",
+        ],
+      },
+      {
+        heading: "Signs Your Digital Brand Is Not Working",
+        paragraphs: [
+          "You do not need an audit to spot most problems. Open your website, your main social profiles and your Google listing side by side and look for these:",
+        ],
+        list: [
+          "Your logo appears in different versions, colours or proportions depending on where you look.",
+          "Each channel uses different colours and fonts because each was set up by someone different.",
+          "Your company description changes from profile to profile, or still describes what you did years ago.",
+          "Your website feels like a different, older company than your social media, or the other way round.",
+          "Staff make their own slides and documents because there are no templates to start from.",
+          "People describe what you do in a way that does not match how you want to be known.",
+        ],
+      },
+      {
+        heading: "How to Build a Digital Brand, Step by Step",
+        paragraphs: [
+          "Whether you work with an agency or do it in house, the order matters more than the tools. Skipping the early steps is the most common reason rebrands drift within a year.",
+        ],
+        list: [
+          "Audit what exists: list every place your brand appears and note what is inconsistent, outdated or working well.",
+          "Define before you design: agree positioning, audience and voice in writing, so design decisions have something to be judged against.",
+          "Design the identity: logo, colour, type and imagery, tested on real pages, posts and documents, not just on a presentation slide.",
+          "Write the guidelines: short, practical and full of examples, so anyone can apply the brand without asking a designer.",
+          "Roll it out everywhere: website, social profiles, listings, email, documents and templates, in one coordinated push.",
+          "Keep it consistent: review new material against the guidelines, and update the system when the business changes.",
+        ],
+      },
+      {
+        heading: "What Digital Branding Costs and How Long It Takes",
+        paragraphs: [
+          "Cost depends on how much you need. A brand starter kit, with a logo, a palette, typography and basic guidelines, is the smallest useful project. A full digital branding project adds strategy, voice, a complete guidelines document, templates, and the rollout across your website and channels. At NerdsTech, brand starter kits start from $1,900, and full projects receive a fixed quote after a free discovery call.",
+          "Timelines follow the same pattern. A starter kit can take a few weeks. A full project usually runs from six to eight weeks, because discovery, strategy and rollout take as long as the design itself. Be wary of anyone promising a complete brand in days: what usually gets cut is the thinking that makes it last.",
+        ],
+      },
+      {
+        heading: "How to Judge a Digital Branding Agency",
+        paragraphs: [
+          "Look for evidence that the agency carries a brand through to real touchpoints, not just to a moodboard. Ask to see a past project's website, social profiles and templates, not only the logo. Ask who will apply the brand to your website and channels, and whether that is the same team that designed it. Every handoff between a branding studio, a web agency and a social media freelancer is a place where consistency gets lost.",
+          "Finally, ask what you own at the end. You should receive every source file, the guidelines, the templates and access to any accounts set up for you, with no ongoing licence fees to keep using your own brand.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is digital branding in simple terms?",
+        a: "Digital branding is making your business look, sound and behave the same everywhere people meet it online, from your logo and website to your social profiles, emails, videos and search listings, so people recognise and trust you faster.",
+      },
+      {
+        q: "Is digital branding the same as digital marketing?",
+        a: "No. Digital branding defines who you are and how you present yourself. Digital marketing uses that brand to reach and convert customers through ads, content, social and search. Marketing works better and costs less when the brand underneath it is clear and consistent.",
+      },
+      {
+        q: "Do small businesses need digital branding?",
+        a: "Yes, and often more than large ones. A small business usually has fewer chances to make an impression, so looking consistent and professional across a handful of channels does a lot of work. A brand starter kit is enough for many small businesses to begin with.",
+      },
+      {
+        q: "How often should a digital brand be updated?",
+        a: "The core identity should last many years. Review how it is applied at least once a year, and refresh it when your business, audience or offer changes meaningfully. Small, regular corrections are cheaper than a full rebrand every few years.",
+      },
+      {
+        q: "Does digital branding help with SEO and AI search?",
+        a: "Indirectly, yes. A consistent name, description and identity across your website and profiles helps search engines and AI assistants recognise your business as one entity, which supports how confidently they show and recommend you. Branding does not replace SEO, but it makes it more effective.",
+      },
+    ],
+    closingHeading: "Want a digital brand that holds together everywhere?",
+    closingParagraphs: [
+      "NerdsTech builds digital brands end to end: strategy, logo, identity, voice, website, social and motion, all by one team. That means the people who design your brand are the people who put it on your website and channels, so nothing drifts between vendors.",
+      "Tell us where your brand shows up today and what is not working. We will reply within 24 hours with a plan and, where we can, a fixed quote.",
+    ],
+    serviceLink: { label: "Digital Branding", slug: "branding", href: "/digital-branding" },
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
@@ -6929,6 +7058,7 @@ const SEO_TITLES: Record<string, string> = {
   "ai-automation-construction-companies": "AI Automation for Construction Companies: Win More Jobs",
   "ai-automation-insurance-brokers": "AI Automation for Insurance Brokers: Win More Clients",
   "ai-automation-car-dealerships": "AI Automation for Car Dealerships: Sell More Cars",
+  "what-is-digital-branding": "What Is Digital Branding? A Business Owner's Guide",
 };
 
 export function seoTitle(post: BlogPost): string {

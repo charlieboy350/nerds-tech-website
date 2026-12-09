@@ -143,6 +143,11 @@ function ServicesMenu({
                     );
                   })}
                 </ul>
+                {cluster.hub && (
+                  <Link href={cluster.hub.href} className="mt-3 inline-block text-sm font-semibold text-steel-deep hover:underline hover:underline-offset-4">
+                    {cluster.hub.label}
+                  </Link>
+                )}
               </div>
             ))}
           </div>
