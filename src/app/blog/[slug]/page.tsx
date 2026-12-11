@@ -35,6 +35,7 @@ export async function generateMetadata({
     publishedTime: post.date,
     modifiedTime: post.updated ?? post.date,
     keywords: post.keywords,
+    ...(post.image && { image: { url: post.image.src, width: 1200, height: 630, alt: post.image.alt } }),
   });
 }
 
@@ -59,7 +60,7 @@ export default async function BlogPostPage({
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    image: `${SITE.url}${DEFAULT_SHARE_IMAGE.url}`,
+    image: `${SITE.url}${post.image?.src ?? DEFAULT_SHARE_IMAGE.url}`,
     inLanguage: "en-US",
     articleSection: post.category,
     wordCount: wordCount(post),

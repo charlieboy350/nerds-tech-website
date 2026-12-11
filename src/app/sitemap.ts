@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: abs(`/blog/${p.slug}`),
     lastModified: day(p.updated ?? p.date),
     priority: 0.7,
+    ...(p.image && { images: [abs(p.image.src)] }),
   }));
 
   return [...pages, ...services, ...caseStudies, ...posts];

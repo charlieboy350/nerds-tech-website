@@ -103,6 +103,7 @@ const organizationSchema = {
     "Social Media Marketing",
     "Motion Graphics",
     "Mobile App Development",
+    "SaaS Product Development",
   ],
   address: {
     "@type": "PostalAddress",

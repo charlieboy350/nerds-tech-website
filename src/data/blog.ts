@@ -35,6 +35,8 @@ export interface BlogPost {
   closingHeading: string;
   closingParagraphs: string[];
   serviceLink?: BlogServiceLink; // optional internal link rendered in the closing panel
+  /** Share image for this post (1200x630, in /public). Falls back to the site cover. */
+  image?: { src: string; alt: string };
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -7006,6 +7008,137 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     serviceLink: { label: "Digital Branding", slug: "branding", href: "/digital-branding" },
   },
+  {
+    slug: "how-we-built-groupskope",
+    title: "How We Built GroupSkope: From a WhatsApp Group Problem to Paying Customers in a Month",
+    excerpt:
+      "GroupSkope is a customer support tool for WhatsApp groups, built and launched by NerdsTech. Here is the problem it solves, the product decisions that mattered, how we built and launched it, and how it reached paying customers about a month after launch.",
+    category: "Case Study",
+    date: "2026-12-11",
+    readTime: 9,
+    image: { src: "/og/groupskope.jpg", alt: "GroupSkope, a shared inbox for client WhatsApp groups" },
+    keywords: [
+      "GroupSkope",
+      "how we built GroupSkope",
+      "WhatsApp group customer support tool",
+      "shared inbox for WhatsApp groups",
+      "SaaS case study",
+      "building a SaaS product",
+      "launching a SaaS on AppSumo",
+      "Product Hunt launch",
+      "NerdsTech",
+    ],
+    sections: [
+      {
+        heading: "What is GroupSkope?",
+        paragraphs: [
+          "GroupSkope is a customer support tool for WhatsApp groups. It lets a team manage every customer WhatsApp group from one shared inbox, send one message to many groups at once, and turn customer issues into tickets, all on the company's existing WhatsApp number. It is a product of NerdsTech, designed, built, launched and run by the same team that builds websites, apps and AI automation for our clients.",
+          "About a month after launch, GroupSkope had paying customers: teams that support their clients inside WhatsApp groups. This is the story of how we got there, and what we would tell anyone building a software product of their own.",
+        ],
+      },
+      {
+        heading: "The problem we kept seeing",
+        paragraphs: [
+          "A lot of businesses run one WhatsApp group per client. Software companies, agencies, freight forwarders, distributors, schools and property teams all do it, especially in Pakistan, India, the Middle East, Latin America and Africa, where business already runs on WhatsApp. It works well with five groups. It breaks at forty.",
+        ],
+        list: [
+          "Messages get buried, and nobody notices that a client has been waiting since yesterday.",
+          "Everyone in the group assumes someone else will reply, so nobody owns the answer.",
+          "WhatsApp shows that a message was read, not that the problem was resolved.",
+          "One phone means only one person really sees everything.",
+          "Sending the same update to fifty groups takes hours, because WhatsApp only forwards to a handful of chats at a time.",
+        ],
+      },
+      {
+        heading: "Four product decisions that made the difference",
+        paragraphs: [
+          "Most of what made GroupSkope work was decided before a line of code was written. These four choices shaped everything after them.",
+        ],
+        list: [
+          "Build for groups only. Plenty of tools handle one to one WhatsApp chats. Almost none are built for the group chat a business shares with a client. Being narrow made the product easy to explain in one sentence.",
+          "Use the number the business already has. Teams link their existing WhatsApp or WhatsApp Business number by scanning a QR code, the same way WhatsApp Web works. There is no Business API application, no approval wait and no per message fee, and clients see no change at all.",
+          "Make the AI know when to stop. SkopeAI answers only from the company's own knowledge base, stays quiet on small talk, and hands the conversation to a person with a ticket when it is unsure, when a customer is upset, or when money is involved. By default it only suggests replies for the team to approve.",
+          "Keep pricing simple. Two plans priced per user per month, a 14 day free trial with no card, and a 14 day money back guarantee. Nobody has to book a sales call to find out what it costs.",
+        ],
+      },
+      {
+        heading: "How we built it",
+        paragraphs: [
+          "GroupSkope is two separate pieces of software. The web app that teams use every day is built in Next.js and hosted on Vercel, so it is fast everywhere and installs on a phone or desktop like an app. Behind it sits an API built in Node.js with a PostgreSQL database, running on AWS, which keeps the WhatsApp connections alive, stores messages and runs the scheduler that sends campaigns.",
+          "The hard engineering was in the unglamorous parts. Campaigns send at a safe speed, track delivery for every group and let a team retry failures in one click. Images, videos, documents and voice notes all arrive in the shared inbox, and voice notes can be transcribed. Every message can be assigned, labelled and turned into a ticket with a priority and a due time.",
+          "The marketing website is a separate Next.js site in English, Spanish and Portuguese, because many of the teams who need GroupSkope most do not work in English. It was written answer first, with structured data on every page, so both Google and AI assistants can explain what the product does.",
+        ],
+      },
+      {
+        heading: "How we launched it",
+        paragraphs: [
+          "We did not wait for a perfect product. We launched with the core shared inbox and campaigns, then let early customers tell us what to build next. The launch itself happened in a few deliberate steps.",
+        ],
+        list: [
+          "A free trial with no card, so a team could connect real groups and see value on the first day.",
+          "A lifetime deal on AppSumo: one code for the Core plan for life, two codes for Pro. Early buyers got the best price, and we got committed users who wanted to shape the roadmap.",
+          "A Product Hunt launch on 9 December 2026, with a 30 day trial code for that community and no upvote services or swap groups.",
+          "Building in public on LinkedIn, X and Reddit: real updates about what shipped and what we learned, and helpful comments on other people's posts rather than pitches.",
+          "Talking to every early customer directly, so the first users met the people behind the product.",
+        ],
+      },
+      {
+        heading: "Shipping what customers asked for",
+        paragraphs: [
+          "Once paying customers arrived, the roadmap stopped being a guess. In the two weeks after the first payments we shipped what they asked for most:",
+        ],
+        list: [
+          "A Shopify connection that posts new orders, fulfilments, cancellations and abandoned checkouts straight into the right WhatsApp groups.",
+          "A product catalog, so SkopeAI can answer price and stock questions in groups.",
+          "Group admin tools that work across many groups at once.",
+          "A missed call log, so no call goes unnoticed.",
+          "Connections to Claude and ChatGPT through MCP, a public API and webhooks, Zapier, Make and HubSpot, alongside the existing Slack, ClickUp and Jira sync.",
+          "Team roles, an installable app and video guides in the Help Center.",
+        ],
+      },
+      {
+        heading: "What we would tell anyone building a product",
+        paragraphs: [
+          "Pick one painful job and do it better than anyone. GroupSkope is not a general messaging platform, and that is why people understand it in ten seconds.",
+          "Remove every reason not to start. No new phone number, no approval process, no card for the trial and a price on the website. Each one of those removed a reason to say later.",
+          "Ship the core, then listen. The features customers paid for in month two were not the ones we would have guessed in month zero.",
+          "Treat AI as a careful assistant, not a replacement. Teams trust an AI that hands over to a person far more than one that guesses.",
+          "Make the product easy for search engines and AI assistants to explain. A clear one sentence definition, structured data and answer first pages do more than any amount of clever copy.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is GroupSkope?",
+        a: "GroupSkope is a customer support tool for WhatsApp groups. It gives a team one shared inbox for every client group, lets them send one message to many groups at once, and turns customer issues into tickets with priorities and due times. It is built and run by NerdsTech.",
+      },
+      {
+        q: "Does GroupSkope use the WhatsApp Business API?",
+        a: "No. Teams link their existing WhatsApp or WhatsApp Business number by scanning a QR code, the same way WhatsApp Web works, so there is no Business API approval and no per message fee. GroupSkope is independent and is not affiliated with WhatsApp or Meta.",
+      },
+      {
+        q: "How much does GroupSkope cost?",
+        a: "The Core plan is $20 per user per month and the Pro plan, which adds tickets, automation, SkopeAI and integrations, is $30 per user per month. There is a 14 day free trial with no card required, and a lifetime deal is available on AppSumo.",
+      },
+      {
+        q: "How long did it take GroupSkope to get paying customers?",
+        a: "GroupSkope had paying customers about a month after launch. We launched with the core shared inbox and campaigns, offered a free trial and an AppSumo lifetime deal, launched on Product Hunt, and then shipped the features early customers asked for.",
+      },
+      {
+        q: "Can NerdsTech build a software product like this for my business?",
+        a: "Yes. The same team that built GroupSkope designs and builds web apps, mobile apps and AI features for clients, from the first idea through launch. Every project starts with a fixed quote, and we reply to enquiries within 24 hours.",
+      },
+    ],
+    closingHeading: "Have a product idea of your own?",
+    closingParagraphs: [
+      "We built GroupSkope end to end: product design, web app, API, AI, website and launch. If you have a software product in mind, we can help you shape it, build it and get it in front of the people who need it.",
+      "See GroupSkope at groupskope.com, or tell us about your idea and get a fixed quote.",
+    ],
+    serviceLink: {
+      label: "Web & App Development",
+      slug: "web-design-development",
+    },
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
@@ -7059,6 +7192,12 @@ const SEO_TITLES: Record<string, string> = {
   "ai-automation-insurance-brokers": "AI Automation for Insurance Brokers: Win More Clients",
   "ai-automation-car-dealerships": "AI Automation for Car Dealerships: Sell More Cars",
   "what-is-digital-branding": "What Is Digital Branding? A Business Owner's Guide",
+  "how-we-built-groupskope": "How We Built GroupSkope: Paying Customers in a Month",
+  "ai-automation-manufacturing-companies": "AI Automation for Manufacturing Companies",
+  "ai-automation-medical-clinics": "AI Automation for Medical Clinics: Fill More Slots",
+  "ai-automation-nonprofits": "AI Automation for Nonprofits: Serve More People",
+  "ai-automation-schools-training-providers": "AI Automation for Schools and Training Providers",
+  "ai-automation-travel-agencies": "AI Automation for Travel Agencies: Win More Bookings",
 };
 
 export function seoTitle(post: BlogPost): string {
