@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import HoverFaq from "@/components/HoverFaq";
 import Trail from "@/components/brand/Trail";
-import { BLOG_POSTS, getPost, formatDate, seoTitle, wordCount } from "@/data/blog";
+import { BLOG_POSTS, getPost, formatDate, relatedPosts, seoTitle, wordCount } from "@/data/blog";
 import { pageMetadata, DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
@@ -51,6 +51,7 @@ export default async function BlogPostPage({
   const idx = BLOG_POSTS.findIndex((p) => p.slug === slug);
   const prev = BLOG_POSTS[(idx - 1 + BLOG_POSTS.length) % BLOG_POSTS.length];
   const next = BLOG_POSTS[(idx + 1) % BLOG_POSTS.length];
+  const related = relatedPosts(post);
   const url = `${SITE.url}/blog/${post.slug}`;
 
   const articleSchema = {
@@ -183,6 +184,33 @@ export default async function BlogPostPage({
           </div>
         </article>
       </div>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className="border-t border-line py-16 sm:py-20">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="related-title" className="t-h3">
+                Related guides
+              </h2>
+              <Link href="/blog" className="link text-[15px]">
+                All articles
+              </Link>
+            </div>
+            <ul className="mt-8 grid gap-x-10 border-t border-line md:grid-cols-2">
+              {related.map((r) => (
+                <li key={r.slug} className="border-b border-line">
+                  <Link href={`/blog/${r.slug}`} className="group block py-6">
+                    <p className="text-sm text-muted">
+                      <span className="font-medium text-ink">{r.category}</span>, {r.readTime} min read
+                    </p>
+                    <p className="mt-2 text-lg font-semibold leading-snug group-hover:text-steel-deep">{r.title}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <nav aria-label="More articles" className="border-t border-line">
         <div className="wrap grid sm:grid-cols-2">

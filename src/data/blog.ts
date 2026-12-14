@@ -7145,6 +7145,52 @@ export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
 
+/** Newest first, by publish date. */
+export function latestPosts(limit: number): BlogPost[] {
+  return [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+}
+
+/** Categories that belong to a service when a post names no service itself. */
+const CATEGORY_SERVICE: Record<string, string> = {
+  SEO: "seo",
+  AEO: "aeo-integration",
+  "AI Support": "ai-chat-support",
+  Branding: "branding",
+  "Mobile Development": "mobile-app-development",
+};
+
+/** Posts written about a service, newest first. */
+export function postsForService(serviceSlug: string, limit: number): BlogPost[] {
+  return [...BLOG_POSTS]
+    .filter((p) => p.serviceLink?.slug === serviceSlug || CATEGORY_SERVICE[p.category] === serviceSlug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
+}
+
+/**
+ * Posts closest in subject to `post`, scored on shared service, category
+ * and keywords. Ties go to the nearest posts in publishing order, skipping
+ * the immediate neighbours (the previous and next links already cover
+ * those), so every post in a long series is linked from several others.
+ */
+export function relatedPosts(post: BlogPost, limit = 4): BlogPost[] {
+  const n = BLOG_POSTS.length;
+  const at = BLOG_POSTS.indexOf(post);
+  const keywords = new Set(post.keywords.map((k) => k.toLowerCase()));
+  return BLOG_POSTS.map((other, i) => {
+    const gap = Math.min(Math.abs(i - at), n - Math.abs(i - at));
+    let score = 0;
+    if (post.serviceLink && other.serviceLink?.slug === post.serviceLink.slug) score += 3;
+    if (other.category === post.category) score += 2;
+    score += other.keywords.filter((k) => keywords.has(k.toLowerCase())).length;
+    return { other, gap, score };
+  })
+    .filter((c) => c.gap > 1)
+    .sort((a, b) => b.score - a.score || a.gap - b.gap)
+    .slice(0, limit)
+    .map((c) => c.other);
+}
+
 export function formatDate(iso: string): string {
   return new Date(iso + "T12:00:00").toLocaleDateString("en-US", {
     year: "numeric",

@@ -8,6 +8,7 @@ import Trail from "@/components/brand/Trail";
 import { SERVICES, PROJECTS } from "@/data/content";
 import { getServiceDetail } from "@/data/service-details";
 import { clusterOf, servicesIn } from "@/data/clusters";
+import { postsForService } from "@/data/blog";
 import { SITE } from "@/site";
 import ContactButton from "@/components/contact/ContactButton";
 import ProjectCover from "@/components/work/ProjectCover";
@@ -93,6 +94,7 @@ export default async function ServicePage({
     : null;
 
   const cluster = clusterOf(service.slug);
+  const guides = postsForService(service.slug, 8);
   const siblings = cluster ? servicesIn(cluster).filter((s) => s.slug !== service.slug) : [];
 
   return (
@@ -229,6 +231,32 @@ export default async function ServicePage({
                 </span>
               </div>
             </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Guides from the blog */}
+      {guides.length > 0 && (
+        <section aria-labelledby="guides-title" className="border-t border-line py-20 sm:py-28">
+          <div className="wrap grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 id="guides-title" className="t-h2 text-balance">
+                Guides on {service.title}
+              </h2>
+              <Link href="/blog" className="link mt-6 inline-block text-[15px]">
+                All articles
+              </Link>
+            </div>
+            <ul className="border-t border-line lg:col-span-7 lg:col-start-6">
+              {guides.map((g) => (
+                <li key={g.slug} className="border-b border-line">
+                  <Link href={`/blog/${g.slug}`} className="group flex items-start justify-between gap-6 py-5">
+                    <span className="text-[17px] font-medium leading-snug group-hover:text-steel-deep">{g.title}</span>
+                    <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

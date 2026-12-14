@@ -9,6 +9,7 @@ import { ContactModalProvider } from "@/components/contact/ContactModalContext";
 import ContactModal from "@/components/contact/ContactModal";
 import BackToTop from "@/components/BackToTop";
 import { SITE } from "@/site";
+import { FEED_ALTERNATE } from "@/lib/seo";
 
 const brand = Bricolage_Grotesque({
   variable: "--font-brand",
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: ["/og-cover.png"],
   },
-  alternates: { canonical: SITE.url },
+  alternates: { canonical: SITE.url, types: FEED_ALTERNATE },
   category: "technology",
   icons: {
     icon: "/icon.png",

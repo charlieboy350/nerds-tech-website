@@ -18,6 +18,11 @@ export const DEFAULT_SHARE_IMAGE = {
   alt: `${SITE.name}: twelve disciplines, wired into one team`,
 };
 
+/** Tells crawlers and feed readers where the blog's RSS feed lives. */
+export const FEED_ALTERNATE = {
+  "application/rss+xml": [{ url: `${SITE.url}/feed.xml`, title: `${SITE.name} Blog` }],
+};
+
 const SUFFIX = ` | ${SITE.name}`;
 /** Roughly what Google shows before truncating a title (about 600px). */
 const TITLE_MAX = 62;
@@ -85,7 +90,7 @@ export function pageMetadata({
     title: searchTitle(title),
     description: desc,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: FEED_ALTERNATE },
     openGraph: {
       type,
       url,
