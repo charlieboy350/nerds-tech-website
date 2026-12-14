@@ -2,13 +2,14 @@ import type { NextConfig } from "next";
 
 /**
  * URLs from the previous (PHP) site that Google still knows about, mapped
- * to the page that replaced each one. The old privacy and terms pages have
- * no replacement, so they are left to return "not found".
+ * to the page that replaced each one.
  */
 const LEGACY_PAGES: Record<string, string> = {
   "/index.php": "/",
   "/Home": "/",
   "/contact-us.php": "/contact",
+  "/privacy-and-policy.php": "/privacy",
+  "/terms-and-conditions.php": "/terms",
   "/web-development.php": "/services/web-design-development",
   "/ai-automation-content.php": "/services/ai-automation",
   "/ai-automation-content..php": "/services/ai-automation",

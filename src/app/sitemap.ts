@@ -11,6 +11,9 @@ import { SERVICE_PHOTOS, TEAM_PHOTOS } from "@/data/photos";
  */
 const PAGES_UPDATED = "2026-12-08";
 
+/** When the privacy policy and terms last changed; keep in step with those pages. */
+const LEGAL_UPDATED = "2026-12-14";
+
 const abs = (path: string) => `${SITE.url}${path}`;
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
 
@@ -31,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/about"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.laughing.src)] },
     { url: abs("/contact"), lastModified: day(PAGES_UPDATED), priority: 0.7, images: [abs(TEAM_PHOTOS.review.src)] },
     { url: abs("/blog"), lastModified: day(latestPost), priority: 0.8 },
+    { url: abs("/privacy"), lastModified: day(LEGAL_UPDATED), priority: 0.3 },
+    { url: abs("/terms"), lastModified: day(LEGAL_UPDATED), priority: 0.3 },
   ];
 
   const services = SERVICES.map((s) => ({

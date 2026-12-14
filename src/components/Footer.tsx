@@ -127,7 +127,15 @@ export default function Footer() {
           <p>
             © <CopyrightYear /> {SITE.name}. All rights reserved.
           </p>
-          <p>Murrysville, Pennsylvania. Working with clients worldwide.</p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/privacy" className="hover:text-paper">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-paper">
+              Terms
+            </Link>
+            <span>Murrysville, Pennsylvania. Working with clients worldwide.</span>
+          </p>
         </div>
       </div>
     </footer>
