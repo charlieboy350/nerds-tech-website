@@ -22,13 +22,76 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium ${
+      className={`flex items-center rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
         active ? "text-ink" : "text-muted hover:text-ink"
       }`}
     >
-      {active && <span className="size-1.5 rounded-full bg-signal ring-2 ring-signal/30" aria-hidden="true" />}
       {label}
     </Link>
+  );
+}
+
+/**
+ * One indicator for the whole bar: an edge of the brand lattice that runs along
+ * the header's bottom rule, with a node at its centre. It rests under the current
+ * page and glides to whichever item is pointed at or focused, so labels never move.
+ */
+function NavTrace({
+  list,
+  hovered,
+  pathname,
+}: {
+  list: React.RefObject<HTMLUListElement | null>;
+  hovered: HTMLElement | null;
+  pathname: string;
+}) {
+  const [box, setBox] = useState<{ x: number; w: number } | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const ul = list.current;
+    if (!ul) return;
+    const measure = () => {
+      const target = hovered ?? ul.querySelector<HTMLElement>("[data-nav-item][data-active]");
+      const link = target?.querySelector<HTMLElement>("a");
+      if (!link) return setBox((b) => (b ? { ...b, w: 0 } : null));
+      // Positioned against the fixed header, so the full-width services menu keeps its own frame.
+      const header = ul.closest("header");
+      if (!header) return;
+      const r = link.getBoundingClientRect();
+      const inset = 14;
+      setBox({
+        x: r.left - header.getBoundingClientRect().left + inset,
+        w: Math.max(r.width - inset * 2, 12),
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    const header = ul.closest("header");
+    if (header) ro.observe(header);
+    return () => ro.disconnect();
+  }, [list, hovered, pathname]);
+
+  // Let the first position land without sliding in from the left edge.
+  useEffect(() => {
+    if (box && !ready) requestAnimationFrame(() => setReady(true));
+  }, [box, ready]);
+
+  if (!box) return null;
+  const visible = box.w > 0;
+
+  return (
+    <li
+      aria-hidden="true"
+      className={`nav-trace pointer-events-none absolute bottom-0 left-0 h-0 ${ready ? "is-ready" : ""} ${
+        visible ? "opacity-100" : "opacity-0"
+      } ${hovered ? "is-probing" : ""}`}
+      style={{ transform: `translateX(${box.x}px)`, width: visible ? box.w : 0 }}
+    >
+      <span className="nav-trace-edge" />
+      <span className="nav-trace-node" />
+    </li>
   );
 }
 
@@ -61,6 +124,8 @@ function ServicesMenu({
 
   return (
     <li
+      data-nav-item
+      data-active={active || undefined}
       className="flex items-center"
       onMouseEnter={enter}
       onMouseLeave={leave}
@@ -80,11 +145,10 @@ function ServicesMenu({
         aria-expanded={open}
         aria-controls="services-menu"
         aria-current={active ? "page" : undefined}
-        className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium ${
+        className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
           active || open ? "text-ink" : "text-muted hover:text-ink"
         }`}
       >
-        {active && <span className="size-1.5 rounded-full bg-signal ring-2 ring-signal/30" aria-hidden="true" />}
         Services
         <ChevronDown className={`size-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </Link>
@@ -185,6 +249,8 @@ export default function Navbar() {
   const [megaOn, setMegaOn] = useState<string | null>(null);
   const megaOpen = megaOn === pathname;
   const currentService = pathname.startsWith("/services/") ? pathname.split("/")[2] : undefined;
+  const listRef = useRef<HTMLUListElement>(null);
+  const [hovered, setHovered] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -200,7 +266,22 @@ export default function Navbar() {
           <Logo priority />
         </Link>
 
-        <ul className="hidden items-stretch gap-1 self-stretch md:flex">
+        <ul
+          ref={listRef}
+          onMouseOver={(e) => {
+            const item = (e.target as HTMLElement).closest("[data-nav-item]");
+            if (item) setHovered(item as HTMLElement);
+          }}
+          onMouseLeave={() => setHovered(null)}
+          onFocus={(e) => {
+            const item = (e.target as HTMLElement).closest("[data-nav-item]");
+            if (item) setHovered(item as HTMLElement);
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovered(null);
+          }}
+          className="hidden items-stretch gap-1 self-stretch md:flex"
+        >
           <ServicesMenu
             active={isActivePath(pathname, "/services")}
             open={megaOpen}
@@ -209,10 +290,16 @@ export default function Navbar() {
             current={currentService}
           />
           {NAV_LINKS.filter((l) => l.href !== "/services").map((link) => (
-            <li key={link.href} className="flex items-center">
+            <li
+              key={link.href}
+              data-nav-item
+              data-active={isActivePath(pathname, link.href) || undefined}
+              className="flex items-center"
+            >
               <NavLink href={link.href} label={link.label} active={isActivePath(pathname, link.href)} />
             </li>
           ))}
+          <NavTrace list={listRef} hovered={hovered} pathname={pathname} />
         </ul>
 
         <div className="hidden md:block">

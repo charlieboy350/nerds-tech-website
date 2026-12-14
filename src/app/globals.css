@@ -256,3 +256,44 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navbar indicator: an edge with a node, riding the header's bottom rule. */
+.nav-trace {
+  transition: opacity 200ms ease;
+}
+.nav-trace.is-ready {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+.nav-trace-edge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-signal) 18%, var(--color-signal) 82%, transparent);
+}
+.nav-trace-node {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-signal);
+  transform: translate(-50%, 50%);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+/* Resting on the current page the node is filled; while probing it is hollow. */
+.nav-trace:not(.is-probing) .nav-trace-node {
+  background: var(--color-signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-signal) 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-trace.is-ready {
+    transition: opacity 150ms ease;
+  }
+}
