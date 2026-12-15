@@ -22,6 +22,8 @@ export interface Service {
   title: string;
   short: string;
   long: string;
+  /** Search result description, when `long` is too short or too long for one. */
+  meta?: string;
   deliverables: string[];
   /** Project slug shown on the back of the flip card ("see it in action"). */
   relatedProject?: string;
@@ -100,6 +102,7 @@ export const SERVICES: Service[] = [
     title: "AI Codebase Integration",
     short: "We integrate AI into your existing product, carefully, one module at a time.",
     long: "Already have a working product? You don't need a risky rewrite to benefit from AI. We audit your codebase, pinpoint the modules where AI creates the most value, and integrate them one by one, each module shipped, tested, and stable before we move to the next.",
+    meta: "Add AI to your existing product without a rewrite. We audit your codebase, then integrate AI one tested module at a time, so the product stays stable.",
     deliverables: ["AI readiness codebase audit", "Module by module integration roadmap", "Incremental, tested AI rollouts", "Docs & team handover"],
   },
   {
@@ -109,6 +112,7 @@ export const SERVICES: Service[] = [
     title: "Web Design & Development",
     short: "Hand coded, lightning fast websites. No bloated page builders.",
     long: "Custom websites built with modern frameworks, fast by default, accessible, and easy to scale. Every page is designed around one job: turning visitors into customers.",
+    meta: "Custom, hand coded websites that load fast, rank well and turn visitors into customers. Web design and development from a studio near Pittsburgh, PA.",
     deliverables: ["UX/UI design", "Next.js development", "CMS integration", "Speed & Core Web Vitals tuning"],
   },
   {
@@ -118,6 +122,7 @@ export const SERVICES: Service[] = [
     title: "Logo Design",
     short: "A mark drawn from your story, not a template.",
     long: "Logos built from strategy first: who you are, who you're for, and where the mark has to live. The result is recognizable at a glance, from a favicon to a billboard.",
+    meta: "Strategy led logo design that is recognizable at a glance, from favicon to billboard. Original concepts and a full usage kit, delivered by one team.",
     deliverables: ["Discovery & moodboards", "3 original concepts", "Refinement rounds", "Full file & usage kit"],
   },
   {

@@ -10,7 +10,7 @@ const SUB = `The terms that apply when you use the ${SITE.name} website.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions",
-  description: SUB,
+  description: `The terms that apply when you use the ${SITE.name} website: acceptable use, who owns the content, links to other sites, liability and governing law.`,
   path: "/terms",
 });
 

@@ -11,7 +11,7 @@ import { SITE } from "@/site";
 export const metadata: Metadata = pageMetadata({
   title: "About Us: One Studio, Zero Handoffs",
   description:
-    "NerdsTech is a digital studio where AI specialists, designers and engineers work as one team, so your brand, website and automation agree.",
+    "NerdsTech is a digital studio near Pittsburgh, PA. You join one team of AI specialists, designers and engineers who turn your idea into reality.",
   path: "/about",
   image: { url: "/og/team-laughing.jpg", width: 1200, height: 630, alt: "The NerdsTech team laughing together over laptops" },
 });

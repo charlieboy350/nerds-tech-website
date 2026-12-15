@@ -36,7 +36,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: `${service.title} Services`,
     shareTitle: `${service.title} | ${SITE.name}`,
-    description: service.long,
+    description: service.meta ?? service.long,
     path: `/services/${service.slug}`,
     keywords: [service.title.toLowerCase(), `${service.title.toLowerCase()} agency`, "nerdstech"],
     image: photo

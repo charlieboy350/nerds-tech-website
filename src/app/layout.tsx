@@ -96,7 +96,20 @@ const organizationSchema = {
   slogan: SITE.tagline,
   email: SITE.email,
   telephone: SITE.phone,
-  areaServed: "Worldwide",
+  areaServed: [
+    { "@type": "City", name: "Murrysville" },
+    { "@type": "City", name: "Pittsburgh" },
+    { "@type": "State", name: "Pennsylvania" },
+    { "@type": "Country", name: "United States" },
+    "Worldwide",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: SITE.email,
+    telephone: SITE.phone,
+    availableLanguage: ["English"],
+  },
   knowsAbout: [
     "AI Automation",
     "AI Chat Support",
@@ -121,6 +134,7 @@ const organizationSchema = {
     postalCode: "15668",
     addressCountry: "US",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 40.4284, longitude: -79.6976 },
   sameAs: Object.values(SITE.socials),
   priceRange: "$$",
 };

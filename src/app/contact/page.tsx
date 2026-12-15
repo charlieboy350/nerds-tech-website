@@ -9,7 +9,7 @@ import { SITE } from "@/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us: Start Your Project",
   description:
-    "Tell us what you are building. We reply within 24 hours with a plan and, where we can, a fixed quote. A person reads every message.",
+    "Contact NerdsTech, a digital studio in Murrysville near Pittsburgh, PA. Tell us what you are building and we reply within 24 hours with a plan and a quote.",
   path: "/contact",
   image: { url: "/og/team-review.jpg", width: 1200, height: 630, alt: "The NerdsTech team reviewing work together" },
 });
