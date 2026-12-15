@@ -72,24 +72,27 @@ body {
 h1, h2, h3, h4,
 .t-hero, .t-h2, .t-h3 {
   font-family: var(--font-display);
+  /* GT Ultra Median ships one weight; never fake a bold. */
+  font-weight: 400;
+  font-synthesis-weight: none;
 }
 .t-hero {
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 400;
 }
 .t-h2 {
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
   line-height: 1.1;
   letter-spacing: -0.015em;
-  font-weight: 700;
+  font-weight: 400;
 }
 .t-h3 {
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
   line-height: 1.2;
   letter-spacing: -0.01em;
-  font-weight: 700;
+  font-weight: 400;
 }
 .t-lede {
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);

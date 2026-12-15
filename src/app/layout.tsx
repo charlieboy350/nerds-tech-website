@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,18 +12,25 @@ import { SITE } from "@/site";
 import { SERVICES } from "@/data/content";
 import { FEED_ALTERNATE } from "@/lib/seo";
 
-const brand = Bricolage_Grotesque({
+// Body text: Modern Era. Titles: GT Ultra Median. Both self-hosted.
+const brand = localFont({
   variable: "--font-brand",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
   display: "swap",
+  src: [
+    { path: "../fonts/ModernEra-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ModernEra-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../fonts/ModernEra-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ModernEra-Bold.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-const heading = Inter_Tight({
+const heading = localFont({
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["600", "700"],
   display: "swap",
+  src: [
+    { path: "../fonts/GTUltraMedian-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/GTUltraMedian-RegularItalic.woff2", weight: "400", style: "italic" },
+  ],
 });
 
 export const metadata: Metadata = {
