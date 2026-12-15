@@ -6,7 +6,6 @@ import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
 import Testimonials from "@/components/home/Testimonials";
 import AiIntegration from "@/components/home/AiIntegration";
-import Pricing from "@/components/home/Pricing";
 import LatestPosts from "@/components/home/LatestPosts";
 import Faq from "@/components/home/Faq";
 import ContactSection from "@/components/home/ContactSection";
@@ -47,7 +46,6 @@ export default function HomePage() {
       <Process />
       <Testimonials />
       <AiIntegration />
-      <Pricing />
       <LatestPosts />
       <Faq />
       <ContactSection />

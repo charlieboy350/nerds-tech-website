@@ -880,53 +880,6 @@ export const TESTIMONIALS = [
   },
 ];
 
-/* --------------------------------- Pricing -------------------------------- */
-// Placeholder tiers — edit freely in src/data/content.ts
-
-export const PRICING = [
-  {
-    name: "Launch",
-    price: "$1,900",
-    period: "starting at",
-    blurb: "For new businesses that need a credible presence, fast.",
-    features: ["Brand starter kit or landing page", "Mobile first responsive build", "Basic on page SEO", "Contact & lead capture setup", "2 revision rounds"],
-    featured: false,
-    cta: "Start with Launch",
-  },
-  {
-    name: "Grow",
-    price: "$4,900",
-    period: "starting at",
-    blurb: "Our most popular, a full website built to convert.",
-    features: [
-      "Custom multi page website",
-      "Copywriting & brand polish",
-      "Technical SEO + AI search setup",
-      "Blog / CMS integration",
-      "Analytics & conversion tracking",
-      "30 days post launch support",
-    ],
-    featured: true,
-    cta: "Grow with us",
-  },
-  {
-    name: "Scale",
-    price: "$9,900+",
-    period: "custom quote",
-    blurb: "Apps, automation, and always on growth engines.",
-    features: [
-      "Everything in Grow",
-      "AI automation & chat support",
-      "Web or mobile app build",
-      "Advanced integrations (CRM, payments)",
-      "Dedicated project manager",
-      "Priority support plan",
-    ],
-    featured: false,
-    cta: "Talk to us",
-  },
-];
-
 /* ----------------------------------- FAQ ---------------------------------- */
 
 export const FAQS = [
@@ -936,7 +889,7 @@ export const FAQS = [
   },
   {
     q: "Do you only work with large companies?",
-    a: "Not at all. Roughly half our clients are startups and small businesses. Our Launch tier exists specifically so early stage companies can get agency quality work without agency sized budgets.",
+    a: "Not at all. Roughly half our clients are startups and small businesses. We scope every project to fit, so early stage companies can get agency quality work without agency sized budgets.",
   },
   {
     q: "Who owns the final code and designs?",
