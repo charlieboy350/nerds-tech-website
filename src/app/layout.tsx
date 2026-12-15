@@ -9,6 +9,7 @@ import { ContactModalProvider } from "@/components/contact/ContactModalContext";
 import ContactModal from "@/components/contact/ContactModal";
 import BackToTop from "@/components/BackToTop";
 import { SITE } from "@/site";
+import { SERVICES } from "@/data/content";
 import { FEED_ALTERNATE } from "@/lib/seo";
 
 const brand = Bricolage_Grotesque({
@@ -136,6 +137,19 @@ const organizationSchema = {
   },
   geo: { "@type": "GeoCoordinates", latitude: 40.4284, longitude: -79.6976 },
   sameAs: Object.values(SITE.socials),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: `${SITE.name} services`,
+    itemListElement: SERVICES.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.short,
+        url: `${SITE.url}/services/${service.slug}`,
+      },
+    })),
+  },
   priceRange: "$$",
 };
 

@@ -35,6 +35,58 @@ const VALUES = [
   },
 ];
 
+/**
+ * Plain, quotable facts about the studio. Shown on the page and repeated as
+ * FAQPage schema so search engines and AI answer engines (ChatGPT, Perplexity,
+ * Google AI Overviews) can cite them directly.
+ */
+const FACTS = [
+  {
+    q: "What is NerdsTech?",
+    a: `${SITE.name} is a full stack digital studio in Murrysville, Pennsylvania, near Pittsburgh. It provides AI automation, AI chat support, web design and development, mobile apps, branding, SEO and AEO, all delivered by one team.`,
+  },
+  {
+    q: "Where is NerdsTech based?",
+    a: `${SITE.name} is based at ${SITE.address}, east of Pittsburgh. It works with clients across the United States and worldwide.`,
+  },
+  {
+    q: "What is it like to work with NerdsTech?",
+    a: "You become part of the team. You join planning, see every design and sign off each step while designers, engineers and AI specialists turn your idea into reality. Every project follows four phases: Discover, Design, Build, and Launch and Grow.",
+  },
+  {
+    q: "How is a NerdsTech project priced?",
+    a: "Every project gets a fixed quote before work begins, and the agreed number is the number you pay. Consultations are free.",
+  },
+  {
+    q: "Who owns the finished work?",
+    a: "The client does, 100%. On final payment, all source code, designs and accounts transfer to the client, with no lock in.",
+  },
+  {
+    q: "How do I contact NerdsTech?",
+    a: `Email ${SITE.email}, call ${SITE.phone}, or use the form at ${SITE.url}/contact. Every inquiry gets a reply within 24 hours.`,
+  },
+];
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${SITE.url}/about#webpage`,
+  url: `${SITE.url}/about`,
+  name: `About ${SITE.name}`,
+  about: { "@id": `${SITE.url}/#organization` },
+  isPartOf: { "@id": `${SITE.url}/#website` },
+};
+
+const factsSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FACTS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -48,6 +100,8 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={aboutSchema} />
+      <JsonLd data={factsSchema} />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         title="We started NerdsTech to end the five-vendor problem."
@@ -97,6 +151,20 @@ export default function AboutPage() {
       </section>
 
       <Process />
+
+      <section aria-label="NerdsTech at a glance" className="py-20 sm:py-28">
+        <div className="wrap">
+          <h2 className="t-h2 max-w-2xl">NerdsTech at a glance.</h2>
+          <dl className="mt-14 grid gap-x-16 gap-y-10 border-t border-line pt-10 md:grid-cols-2">
+            {FACTS.map((f) => (
+              <div key={f.q}>
+                <dt className="t-h3">{f.q}</dt>
+                <dd className="mt-3 max-w-xl text-[16px] leading-relaxed text-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </>
   );
 }
