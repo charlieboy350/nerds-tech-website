@@ -8,8 +8,8 @@ export default function Process() {
       <div className="wrap">
         <SectionHeading
           tone="dark"
-          title="From first call to a site that keeps improving."
-          sub="Refined over 120+ launches. You always know what is happening, what comes next, and what it costs."
+          title="You join our team. We turn your idea into reality."
+          sub="You sit in on planning, see every design and sign off every step, like any other member of the team. Refined over 120+ launches, so you always know what is happening and what comes next."
         />
 
         <ol className="mt-16 border-t border-ink-line">

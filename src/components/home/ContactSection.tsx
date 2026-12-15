@@ -37,7 +37,7 @@ export default function ContactSection() {
             </div>
           </dl>
           <Photo photo={TEAM_PHOTOS.review} className="mt-12 aspect-[16/10]" sizes="(min-width: 1024px) 480px, 100vw" />
-          <p className="mt-3 text-sm text-on-ink">The people who answer are the people who build it.</p>
+          <p className="mt-3 text-sm text-on-ink">Once we start, you are part of the team that builds it.</p>
         </div>
         <div className="rounded-[var(--radius-card)] border border-ink-line p-6 sm:p-10 lg:col-span-7">
           <ContactForm idPrefix="section" tone="dark" />

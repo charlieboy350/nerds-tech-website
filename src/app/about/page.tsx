@@ -30,8 +30,8 @@ const VALUES = [
     text: "Fixed quotes, shared timelines, and honest advice, including telling you when you don't need us. You always know what's happening and why.",
   },
   {
-    title: "Partners, not providers",
-    text: "Most clients stay for years across multiple projects. We succeed when you outgrow the thing we built and come back for the next one.",
+    title: "You are part of the team",
+    text: "Clients are not handed a ticket number. You join our team, share the same channel and the same plan, and we turn your idea into reality together. Most clients stay for years across multiple projects.",
   },
 ];
 
