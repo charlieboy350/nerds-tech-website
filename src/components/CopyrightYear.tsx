@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Renders the current year; computed after mount to satisfy prerender constraints. */
+const subscribe = () => () => {};
+const getYear = () => new Date().getFullYear();
+// Prerendered HTML carries the build year; the browser swaps in the current one.
+const BUILD_YEAR = new Date().getFullYear();
+const getServerYear = () => BUILD_YEAR;
+
+/** Renders the current year without a setState-in-effect re-render. */
 export default function CopyrightYear() {
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  return <>{year ?? "2026"}</>;
+  return <>{useSyncExternalStore(subscribe, getYear, getServerYear)}</>;
 }

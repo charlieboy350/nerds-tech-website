@@ -44,7 +44,7 @@ export default function ContactPage() {
           <div className="lg:col-span-4">
             <h2 className="t-h3">Reach us directly</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-muted">
-              We reply within one business day, usually sooner.
+              We reply within 24 hours, usually sooner.
             </p>
             <dl className="mt-10 border-t border-line">
               {INFO.map((item) => (
