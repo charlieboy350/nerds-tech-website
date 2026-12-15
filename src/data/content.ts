@@ -24,6 +24,8 @@ export interface Service {
   long: string;
   /** Search result description, when `long` is too short or too long for one. */
   meta?: string;
+  /** Search result title, when it should say more than `title`. */
+  seoTitle?: string;
   deliverables: string[];
   /** Project slug shown on the back of the flip card ("see it in action"). */
   relatedProject?: string;
@@ -82,8 +84,10 @@ export const SERVICES: Service[] = [
     relatedProject: "harbor-realty",
     icon: Bot,
     title: "AI Automation",
-    short: "Workflows that run themselves, lead routing, follow ups, invoicing, reporting.",
-    long: "We wire your tools together so repetitive work happens on its own. From instant lead routing and smart follow ups to invoice reminders and weekly reports, your operations keep moving while you sleep.",
+    short: "Complete business automation: lead routing, follow ups, invoicing, reporting.",
+    long: "Complete business automation, built around how you already work. We wire your tools together so repetitive work happens on its own, from instant lead routing and smart follow ups to invoice reminders and weekly reports. Your operations keep moving while you sleep.",
+    seoTitle: "AI & Business Automation Services",
+    meta: "Complete business automation and digital automation for growing companies: lead routing, follow ups, invoicing and reporting that run on their own.",
     deliverables: ["Workflow audit & mapping", "CRM / tool integrations", "AI agents & triggers", "Team training & docs"],
   },
   {

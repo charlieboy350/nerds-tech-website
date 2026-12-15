@@ -13,7 +13,7 @@ export default function Hero() {
             Twelve disciplines, wired into one team.
           </h1>
           <p className="t-lede mt-8 max-w-[34rem] text-muted">
-            NerdsTech builds AI automation, websites, brands and apps in one studio. From day one you are
+            NerdsTech builds complete business automation, websites, brands and apps in one studio. From day one you are
             part of our team: you bring the idea, we bring designers, engineers and AI specialists, and
             together we turn it into reality.
           </p>

@@ -18,10 +18,10 @@ export const metadata: Metadata = {
   // `absolute` bypasses the root layout's `%s | ${SITE.name}` template, which would
   // otherwise duplicate the brand suffix on the home page title.
   title: {
-    absolute: `${SITE.name} | AI Automation, Web Design & Branding Studio`,
+    absolute: `${SITE.name} | Business Automation, AI, Web Design & Branding`,
   },
   description:
-    "One studio for AI automation, web design & development, branding, SEO, and mobile apps. 12 services, 1 team, zero handoffs. Get a free consultation today.",
+    "Complete business automation, AI, web design, branding, SEO and mobile apps from one studio near Pittsburgh. 12 services, 1 team. Free consultation.",
   alternates: { canonical: SITE.url, types: FEED_ALTERNATE },
 };
 

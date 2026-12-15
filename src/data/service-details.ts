@@ -54,6 +54,14 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
     faqs: [
       {
+        q: "What is business automation?",
+        a: "Business automation is software that does repeatable work for you: routing new leads, sending follow ups, syncing data between tools, issuing invoices and building reports. Digital automation connects the apps you already use so information moves on its own, and AI handles the steps that need judgment, like reading an email or scoring a lead.",
+      },
+      {
+        q: "What does complete automation include?",
+        a: "Complete automation covers a whole process end to end, not one task. For a typical business that means lead capture and routing, follow up sequences, CRM updates, quotes and invoicing, payment reminders and live reporting, all connected so nobody copies data by hand. We map the full process first, then automate it in stages.",
+      },
+      {
         q: "How much does automation typically cost?",
         a: "It depends on scope, but most single workflows land in the low four figures and pay for themselves within months through recovered hours. We always start with an audit that maps the ROI before you commit to anything, so you see the math first.",
       },

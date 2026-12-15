@@ -34,7 +34,7 @@ export async function generateMetadata({
   if (!service) return {};
   const photo = servicePhoto(service.slug);
   return pageMetadata({
-    title: `${service.title} Services`,
+    title: service.seoTitle ?? `${service.title} Services`,
     shareTitle: `${service.title} | ${SITE.name}`,
     description: service.meta ?? service.long,
     path: `/services/${service.slug}`,

@@ -17,7 +17,7 @@ export const CLUSTERS: Cluster[] = [
   {
     id: "automate",
     name: "Automate",
-    line: "AI that takes repetitive work off your team.",
+    line: "Complete business automation that takes repetitive work off your team.",
     slugs: ["ai-automation", "ai-chat-support", "ai-codebase-integration"],
   },
   {
