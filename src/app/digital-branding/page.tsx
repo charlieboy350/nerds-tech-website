@@ -177,7 +177,7 @@ export default function DigitalBrandingPage() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Photo photo={SERVICE_PHOTOS.branding} className="aspect-[4/3] lg:aspect-[4/5]" sizes="(min-width: 1024px) 480px, 100vw" priority credit />
+            <Photo photo={SERVICE_PHOTOS.branding} className="aspect-[4/3] lg:aspect-[4/5]" sizes="(min-width: 1024px) 480px, 100vw" priority />
           </div>
         </div>
       </section>

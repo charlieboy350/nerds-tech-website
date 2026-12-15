@@ -168,7 +168,7 @@ export default async function ServicePage({
           </div>
           {photo && (
             <div className="mt-16">
-              <Photo photo={photo} className="aspect-[4/3] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1200px, 100vw" priority credit />
+              <Photo photo={photo} className="aspect-[4/3] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1200px, 100vw" priority />
             </div>
           )}
         </div>

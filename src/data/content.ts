@@ -888,7 +888,7 @@ export const PRICING = [
     name: "Launch",
     price: "$1,900",
     period: "starting at",
-    blurb: "For new businesses that need to look legit, fast.",
+    blurb: "For new businesses that need a credible presence, fast.",
     features: ["Brand starter kit or landing page", "Mobile first responsive build", "Basic on page SEO", "Contact & lead capture setup", "2 revision rounds"],
     featured: false,
     cta: "Start with Launch",

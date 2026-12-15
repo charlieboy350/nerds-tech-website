@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 /**
  * Renders a JSON-LD <script> tag for structured data.
  * Used for Organization, WebSite, FAQPage, and Service schemas (SEO + AI SEO).
