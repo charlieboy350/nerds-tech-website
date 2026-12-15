@@ -13,7 +13,7 @@
  */
 @theme {
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: #f4f7fc;
   --color-mist: #e8eef8;
@@ -69,25 +69,27 @@ body {
 }
 
 /* ---------- Type scale (perfect fourth, 1.333) ---------- */
+h1, h2, h3, h4,
+.t-hero, .t-h2, .t-h3 {
+  font-family: var(--font-display);
+}
 .t-hero {
-  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   font-weight: 700;
-  font-stretch: 92%;
 }
 .t-h2 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   font-weight: 700;
-  font-stretch: 94%;
 }
 .t-h3 {
-  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 650;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 .t-lede {
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);

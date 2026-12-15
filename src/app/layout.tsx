@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,6 +15,13 @@ const brand = Bricolage_Grotesque({
   variable: "--font-brand",
   subsets: ["latin"],
   axes: ["opsz", "wdth"],
+  display: "swap",
+});
+
+const heading = Inter_Tight({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -129,7 +136,7 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${brand.variable} h-full antialiased`}>
+    <html lang="en" className={`${brand.variable} ${heading.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <ContactModalProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />

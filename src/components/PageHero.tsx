@@ -14,10 +14,10 @@ export default function PageHero({ title, sub, crumbs, children }: PageHeroProps
     <section className="border-b border-line pt-32 pb-16 sm:pt-40 sm:pb-20" aria-label="Page introduction">
       <div className="wrap">
         {crumbs && <Trail crumbs={crumbs} />}
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <h1 className="t-hero text-balance lg:col-span-9">{title}</h1>
+        <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-16">
+          <h1 className={`t-hero text-balance ${sub ? "lg:col-span-7" : "lg:col-span-10"}`}>{title}</h1>
           {sub && (
-            <p className="t-lede max-w-xl text-muted lg:col-span-5 lg:col-start-8">{sub}</p>
+            <p className="t-lede max-w-xl text-muted lg:col-span-5 lg:pb-2">{sub}</p>
           )}
         </div>
         {children}
