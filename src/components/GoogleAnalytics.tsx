@@ -7,10 +7,9 @@ import Script from "next/script";
  * tracking for the marketing side of nerdstech.co.
  *
  * Setup (one-time, needs the user's Google account):
- *   1. Create a GA4 property at analytics.google.com → get the Measurement ID (G-XXXXXXXXXX)
- *   2. Set NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX in Vercel → Environment Variables
- *   3. Redeploy. Until the ID is set, this component renders nothing and all
- *      trackEvent() calls are safe no-ops.
+ *   The "NerdsTech" GA4 property (web stream "NerdsTech website") has the
+ *   Measurement ID below. Set NEXT_PUBLIC_GA_MEASUREMENT_ID in Vercel only
+ *   to send data somewhere else.
  *
  * Conversions: the contact form fires a `generate_lead` event on every
  * successful submission (see ContactSection). In Google Ads, import that
@@ -24,7 +23,8 @@ declare global {
   }
 }
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+/** NerdsTech GA4 web stream. An env var overrides it, for example on a staging deploy. */
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-WT1L2GSL6Y";
 
 /** Fire a GA4 event. Safe to call even when the tag isn't loaded. */
 export function trackEvent(eventName: string, params?: Record<string, unknown>) {
