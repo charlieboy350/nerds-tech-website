@@ -7270,6 +7270,580 @@ export const BLOG_POSTS: BlogPost[] = [
       slug: "ai-automation",
     },
   },
+  {
+    slug: "build-mobile-app-with-claude-code",
+    title: "Case Study: How to Build a Mobile App With Claude Code, Step by Step",
+    excerpt:
+      "A step by step case study of building an iOS and Android app with Claude Code and Expo, from the first plan to the App Store. Setup, screens, backend, testing, release, and where people still make the calls.",
+    category: "Case Study",
+    date: "2026-12-19",
+    readTime: 10,
+    image: { src: "/og/mobile-app-development.jpg", alt: "Designing a mobile app on screen, built with Claude Code and Expo" },
+    keywords: [
+      "build a mobile app with Claude",
+      "build mobile app with Claude Code",
+      "Claude Code mobile app",
+      "Claude Code Expo",
+      "AI mobile app development",
+      "React Native with AI",
+      "how to build an app with AI",
+      "Expo React Native",
+      "mobile app case study",
+    ],
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Yes, you can build a real iOS and Android app with Claude. The approach that works in 2026 is Claude Code, Anthropic's coding agent, working inside a React Native project built on Expo. Claude writes and edits the code, runs the commands and reads the errors, while a person decides what the app should do, reviews every change and owns the release.",
+          "This case study follows one example project from idea to app store: a booking app for a small service business, where customers pick a service, choose a time, pay a deposit and get reminders. It is the kind of app we are asked for most often, and the steps below are the same whatever the app is.",
+        ],
+      },
+      {
+        heading: "Why Claude Code and Expo work well together",
+        paragraphs: [
+          "Claude Code is an agent, not a chat window. It runs in a terminal, an editor, the desktop app or the browser, reads the whole project, makes changes across many files and runs the same commands a developer would: installing packages, starting the app, running tests and reading build logs.",
+          "Expo is the most widely used framework for React Native. One TypeScript codebase produces both the iOS and Android apps, Expo Router handles navigation with files and folders, and Expo's cloud services build the store binaries without anyone needing a Mac for every step.",
+          "Expo now ships official support for Claude Code. Installing the Expo plugin (claude plugin install expo@claude-plugins-official) gives Claude a set of Expo skills with current best practices and connects the Expo MCP server, so Claude can read the live Expo documentation for the exact SDK version in the project and check build logs instead of guessing from memory.",
+        ],
+      },
+      {
+        heading: "Step 1: Write the plan before any code",
+        paragraphs: [
+          "The biggest gains came before Claude wrote a line of the app. We wrote a one page brief: who uses the app, the five screens it needs, what has to work offline, what data is stored and what must never happen, such as charging a card twice. Then we asked Claude Code, in plan mode, to read the brief and propose a structure without changing any files.",
+          "The plan it returned covered folders, screens, data models, the libraries it wanted to use and the order it would build them in. We pushed back on two library choices and cut one feature from the first release. Ten minutes of arguing with a plan saves days of unpicking code that went in the wrong direction.",
+        ],
+        list: [
+          "Who the users are and the one job the app does for them",
+          "Every screen, in the order a user meets them",
+          "The data the app stores, and where it lives",
+          "Hard rules: payments, privacy, accessibility and what the app must never do",
+          "What is out of scope for version one",
+        ],
+      },
+      {
+        heading: "Step 2: Set up the project and the rules Claude follows",
+        paragraphs: [
+          "We created the app with npx create-expo-app, installed the Expo plugin for Claude Code and added a short CLAUDE.md file at the root of the project. That file is the project's memory: Claude reads it at the start of every session, so it never forgets the decisions already made.",
+          "Ours said which libraries to use for state, forms and the backend, the naming style, that every screen needs a loading state and an error state, that text must scale with the phone's font size, and that no change is finished until type checks and tests pass. Short, specific rules beat long ones.",
+        ],
+      },
+      {
+        heading: "Step 3: Build one screen at a time",
+        paragraphs: [
+          "We gave Claude one screen per task, each with its own acceptance criteria: the service list loads from the backend, shows a skeleton while loading, and handles an empty list and a failed request. Claude wrote the screen, ran the app in the simulator and fixed the type errors it found before handing back.",
+          "Small tasks are the secret. When a task is one screen, a person can review the change in a few minutes and understand every line. When a task is the whole app, nobody can, and that is where AI built apps go wrong.",
+          "Claude was at its best on the work that usually eats a sprint: forms with validation, list screens with pull to refresh, navigation between tabs and stacks, dark mode, and adapting layouts for small phones and tablets.",
+        ],
+      },
+      {
+        heading: "Step 4: Connect the backend, payments and notifications",
+        paragraphs: [
+          "The example app uses a hosted Postgres backend for accounts and bookings, Stripe for deposits and Expo's notification library for reminders. Claude wrote the data layer, the booking logic and the notification scheduling, and wrote tests for the parts that handle time zones and double bookings.",
+          "This is where human review matters most. We read every line that touches payments, authentication and personal data ourselves, keep secret keys on the server and never in the app, and check that the database only lets each user read their own bookings. Claude is good at writing this code. It is not the one who answers for it when something goes wrong.",
+        ],
+      },
+      {
+        heading: "Step 5: Test on real devices",
+        paragraphs: [
+          "Simulators hide problems that real phones show. We installed development builds on older Android phones and a small iPhone, then gave Claude the bugs we found as precise reports: device, steps, what happened and what should have happened. With the error output in front of it, Claude found and fixed most issues in one pass.",
+          "We also asked Claude to review the app against accessibility basics: labels for screen readers, touch targets large enough to tap, enough color contrast and no meaning carried by color alone. It caught several gaps we would have missed until a user complained.",
+        ],
+      },
+      {
+        heading: "Step 6: Ship to the App Store and Google Play",
+        paragraphs: [
+          "Expo's build service produced the iOS and Android binaries, and its submit command uploaded them to TestFlight and Google Play internal testing. Claude handled the configuration: app icons and splash screens, version numbers, permission messages that explain why the app needs notifications, and the store build profiles.",
+          "Store review is where the people take over again. Someone has to own the developer accounts, write the privacy details honestly, answer reviewer questions and decide when to release. Apple and Google both reject apps that ask for permissions they do not need or describe data collection vaguely, so we wrote those sections by hand.",
+        ],
+      },
+      {
+        heading: "What Claude did well, and what people still decide",
+        paragraphs: [
+          "The honest summary: Claude Code made us much faster at the parts of app development that are well understood, and gave us time back for the parts that are not.",
+        ],
+        list: [
+          "Claude did well: screens, forms, navigation, data layers, tests, refactors, store configuration and reading build errors",
+          "Claude did well: keeping code consistent with the rules in CLAUDE.md across hundreds of files",
+          "People decided: what the app does, what it leaves out and how it should feel",
+          "People decided: anything involving money, security, privacy and store policy",
+          "People decided: when the app was good enough to put in front of customers",
+        ],
+      },
+      {
+        heading: "Lessons for anyone building an app with AI",
+        paragraphs: [
+          "Plan first and keep tasks small. Write your rules down where the agent reads them. Use tools that give the agent current documentation instead of relying on what it remembers. Test on real phones. And treat the agent like a very fast developer on your team: brief it well, review its work and never let it be the last line of defense on payments or personal data.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can Claude build a complete mobile app?",
+        a: "Claude Code can write most of the code for a complete iOS and Android app, including screens, navigation, backend connections, tests and store configuration. A person still needs to decide what the app does, review the code, own the developer accounts and handle app store review.",
+      },
+      {
+        q: "What is the best stack for building a mobile app with Claude Code?",
+        a: "React Native with Expo is the most practical choice in 2026. One TypeScript codebase targets iOS and Android, and Expo offers an official Claude Code plugin that adds Expo skills and an MCP server with live documentation and build logs.",
+      },
+      {
+        q: "Do I need to know how to code to build an app with Claude?",
+        a: "You can get a prototype running without much coding experience. To ship a secure app to the App Store and Google Play, someone on the project needs to understand the code well enough to review payments, authentication, data access and store requirements.",
+      },
+      {
+        q: "Is an app built with AI safe to publish?",
+        a: "It can be, if it is reviewed like any other app. Keep secret keys on the server, restrict database access per user, test on real devices and have a person check every change that touches money or personal data before release.",
+      },
+      {
+        q: "Can NerdsTech build my app with Claude?",
+        a: "Yes. NerdsTech builds iOS and Android apps with React Native and Expo, using Claude Code to move faster while our developers plan, review and own every release. Every project starts with a fixed quote.",
+      },
+    ],
+    closingHeading: "Have an app idea?",
+    closingParagraphs: [
+      "We plan, design and build iOS and Android apps from one codebase, use Claude Code to move faster, and keep experienced developers in charge of every decision that matters. You see each build as it happens.",
+      "Tell us what your app needs to do and we will reply within 24 hours with a plan and a fixed quote.",
+    ],
+    serviceLink: { label: "Mobile App Development", slug: "mobile-app-development" },
+  },
+  {
+    slug: "turn-web-app-into-mobile-app-with-claude",
+    title: "Case Study: Turning an Existing Web App Into iOS and Android Apps With Claude",
+    excerpt:
+      "How we use Claude Code to turn a working web app into native iOS and Android apps without rebuilding the backend. Audit, shared code, touch screens and store release.",
+    category: "Case Study",
+    date: "2026-12-19",
+    readTime: 9,
+    image: { src: "/og/ai-codebase-integration.jpg", alt: "Code on screen while a web app is turned into a mobile app with Claude" },
+    keywords: [
+      "turn web app into mobile app",
+      "convert web app to mobile app",
+      "web app to iOS and Android",
+      "Claude Code mobile app",
+      "build mobile app with Claude",
+      "React to React Native",
+      "Expo React Native",
+      "AI mobile app development",
+    ],
+    sections: [
+      {
+        heading: "The situation",
+        paragraphs: [
+          "Many of the businesses we talk to already have a web app that works: a customer portal, a booking system or an internal dashboard built in React or Next.js. Their customers keep asking for a real app with push notifications, sign in with Face ID and an icon on the home screen. They do not want to rebuild the whole product to get one.",
+          "This case study walks through how we approach that job with Claude Code, using an example customer portal where clients check order status, message the team and approve quotes. The goal is native iOS and Android apps that reuse the existing backend and as much of the existing code as makes sense.",
+        ],
+      },
+      {
+        heading: "Why not just wrap the website?",
+        paragraphs: [
+          "The cheapest option is to put the website inside an app shell. It is fast to ship and almost always disappointing. Scrolling feels wrong, the keyboard covers form fields, offline use breaks, and Apple's review guidelines push back on apps that are only a website in a frame.",
+          "Rebuilding the screens in React Native with Expo gives a real native app, while keeping the parts that do not care about the screen: the API, the business rules, the types and the validation. Claude Code makes this route much cheaper than it used to be, because so much of the work is careful translation.",
+        ],
+      },
+      {
+        heading: "Step 1: Let Claude audit the web app first",
+        paragraphs: [
+          "Before writing any mobile code, we pointed Claude Code at the web app's repository and asked for a report, not changes: every screen, every API call, where the data types live, how authentication works and which code is tied to the browser.",
+          "The report sorted the code into three groups. Logic that can be shared as it is, such as types, validation and API clients. Logic that needs a small change, such as anything using browser storage or cookies. And screens that must be rebuilt for touch. That map became the project plan, and it was ready in an afternoon rather than a week.",
+        ],
+        list: [
+          "Share as is: data types, validation rules, formatting, API client code",
+          "Adapt: authentication (tokens instead of browser cookies), storage, file uploads",
+          "Rebuild: every screen and layout, designed for thumbs instead of a mouse",
+          "Add: push notifications, biometric sign in, deep links and offline caching",
+        ],
+      },
+      {
+        heading: "Step 2: Move shared code into one place",
+        paragraphs: [
+          "We restructured the project into a small monorepo, with the web app, the new Expo app and a shared package that both import. Claude moved the types, validation and API client into the shared package, updated every import in the web app and ran the web app's tests to prove nothing broke.",
+          "This step is pure value. A bug fixed in the shared package is fixed on the web, iOS and Android at once, and a new field added to an order shows up everywhere with type checking to catch what was missed.",
+        ],
+      },
+      {
+        heading: "Step 3: Rebuild the screens for touch",
+        paragraphs: [
+          "Mobile screens are not shrunken web pages. We designed each one for a phone first: one main action per screen, bottom tabs instead of a sidebar, large touch targets and forms that move with the keyboard. Then Claude built them one at a time with Expo Router, using the shared API client so the data was correct from the first run.",
+          "Giving Claude the web version of a screen alongside the mobile design worked well. It understood exactly what data and behavior the screen needed, and only had to rethink the layout and interaction.",
+        ],
+      },
+      {
+        heading: "Step 4: Add what only an app can do",
+        paragraphs: [
+          "The reasons customers want an app are the features a website cannot do well. Claude added push notifications for order updates and new messages, sign in with Face ID or a fingerprint after the first login, links in emails that open the right screen in the app, and a cache so recent orders still show without a signal.",
+          "On the backend, the only changes were a token based login endpoint for the app and a small service to send notifications. We reviewed both by hand, because authentication is the one place where a shortcut becomes a security incident.",
+        ],
+      },
+      {
+        heading: "Step 5: Test, release and keep both in step",
+        paragraphs: [
+          "We tested on real iPhones and Android phones, sent test builds through TestFlight and Google Play internal testing, and collected feedback from a handful of real users before release. Expo's build and submit services handled the store binaries, and over the air updates let us ship small fixes without waiting for store review.",
+          "After launch, the shared package keeps the web app and the mobile apps in step. A new feature usually means one change to shared logic, then a screen on each platform, which Claude can draft in parallel while a person reviews both.",
+        ],
+      },
+      {
+        heading: "What made the difference",
+        paragraphs: [
+          "Three choices mattered more than anything else on this kind of project.",
+        ],
+        list: [
+          "Auditing before building, so the plan was based on the real code and not assumptions",
+          "Sharing logic in one package, so the web and mobile apps can never quietly disagree",
+          "Keeping people in charge of design, authentication and app store review, and letting Claude do the careful translation work",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can Claude convert my web app into a mobile app?",
+        a: "Claude Code can do most of the work: auditing the web app, moving shared logic into a package both apps use, and building native screens in React Native with Expo. A person still designs the mobile experience, reviews authentication and handles app store release.",
+      },
+      {
+        q: "Do I need to rebuild my backend to get a mobile app?",
+        a: "Usually not. If your web app already talks to an API, the mobile app can use the same one. Most projects only add a token based login for the app and a service to send push notifications.",
+      },
+      {
+        q: "Is wrapping my website in an app good enough?",
+        a: "It is quick but rarely satisfying. Wrapped websites tend to feel slow and awkward on phones, struggle offline, and can be rejected by Apple if they add nothing beyond the website. Native screens with shared logic give a much better result.",
+      },
+      {
+        q: "How much code can be shared between a React web app and a React Native app?",
+        a: "Business logic, data types, validation and API code can usually be shared completely. Screens and layouts are rebuilt for touch, because web and mobile interfaces are built from different components.",
+      },
+      {
+        q: "Can NerdsTech turn our web app into an app?",
+        a: "Yes. NerdsTech audits your web app, plans what can be shared and builds iOS and Android apps with React Native and Expo, using Claude Code to move faster with our developers reviewing every change. You get a fixed quote first.",
+      },
+    ],
+    closingHeading: "Want your web app on the App Store?",
+    closingParagraphs: [
+      "We start with a free audit of your web app and tell you exactly what can be reused, what needs rebuilding and what it will cost to ship native iOS and Android apps.",
+      "Send us a link to your product and we will reply within 24 hours.",
+    ],
+    serviceLink: { label: "Mobile App Development", slug: "mobile-app-development" },
+  },
+  {
+    slug: "generative-engine-optimization-geo-guide",
+    title: "Generative Engine Optimization (GEO): How to Get Your Business Cited by AI Search",
+    excerpt:
+      "GEO is how a business gets cited in AI answers from ChatGPT, Google AI Overviews, Gemini, Perplexity and Claude. What it is, how it differs from SEO and AEO, and what works.",
+    category: "SEO",
+    date: "2026-12-19",
+    readTime: 9,
+    image: { src: "/og/aeo-integration.jpg", alt: "Planning a website so AI search engines can understand and cite it" },
+    keywords: [
+      "generative engine optimization",
+      "GEO",
+      "GEO SEO",
+      "AI search optimization",
+      "how to rank in ChatGPT",
+      "Google AI Overviews optimization",
+      "get cited by AI",
+      "AI visibility",
+      "llms.txt",
+    ],
+    sections: [
+      {
+        heading: "What is GEO?",
+        paragraphs: [
+          "Generative engine optimization, or GEO, is the work of making a business easy for AI search tools to find, understand, trust and cite. When someone asks ChatGPT, Gemini, Perplexity, Claude or Google's AI Overviews and AI Mode for a recommendation, those tools write an answer and name a few sources. GEO is about being one of them.",
+          "GEO, AEO and SEO overlap heavily. SEO earns a place in a ranked list of links. AEO, answer engine optimization, shapes content so it can be quoted as a direct answer. GEO is the broadest of the three: it covers everything that makes generative AI tools mention your brand, including what other websites say about you.",
+        ],
+      },
+      {
+        heading: "Why it matters now",
+        paragraphs: [
+          "More searches end with an AI written answer instead of a click. People ask longer questions, compare options in a conversation and often act on the shortlist the AI gives them. If your business is not in that answer, the customer may never see your website at all.",
+          "The good news is that most of what earns AI citations is also what earns good rankings. GEO is not a separate discipline that replaces SEO. It is SEO done with more attention to clarity, facts and reputation.",
+        ],
+      },
+      {
+        heading: "What Google says about AI search",
+        paragraphs: [
+          "Google has published guidance on optimizing for its generative AI features, and it is refreshingly plain. AI Overviews and AI Mode use Google's normal ranking and quality systems, so a page has to be indexed and eligible to show a snippet before it can be used in an AI answer.",
+          "Google is also clear that you do not need special AI files, special markup or content chopped into chunks to appear in its AI features. It recommends original content with first hand experience, accurate and up to date information, clear headings and structure, good images, crawlable pages and a good page experience. It warns against mass producing near identical pages to game rankings or AI answers.",
+          "Search Console now reports how a site performs in Google's generative AI features, so you can measure GEO instead of guessing.",
+        ],
+      },
+      {
+        heading: "What gets a business cited",
+        paragraphs: [
+          "Across engines, the same signals keep showing up in what gets cited.",
+        ],
+        list: [
+          "Clear, quotable facts: a one sentence definition of what you do, who for, where and at what price",
+          "Answer first pages: the question in the heading, the direct answer in the first two sentences, detail after",
+          "First hand experience: real projects, real numbers and opinions only you can give",
+          "Consistency: the same name, description, address and services on your site, Google Business Profile, LinkedIn and directories",
+          "Mentions elsewhere: reviews, interviews, partner pages, community answers and industry lists",
+          "Freshness: dates on content and pages updated when facts change",
+        ],
+      },
+      {
+        heading: "The technical checklist",
+        paragraphs: [
+          "Technical GEO is mostly technical SEO with a few extra checks for AI crawlers.",
+        ],
+        list: [
+          "Make sure pages render their main content in HTML, not only after JavaScript runs",
+          "Allow the AI crawlers you want in robots.txt, such as OAI-SearchBot, ClaudeBot and PerplexityBot",
+          "Keep an accurate XML sitemap with real last modified dates, and submit it in Google Search Console and Bing Webmaster Tools",
+          "Add structured data for your organization, articles, FAQs, products and local business details",
+          "Publish an llms.txt file as a plain summary for AI tools that read it; Google does not use it, but it does no harm",
+          "Use Bing Webmaster Tools and IndexNow, because several AI assistants draw on Bing's index",
+        ],
+      },
+      {
+        heading: "How to measure GEO",
+        paragraphs: [
+          "Start with a baseline. Write down twenty questions your customers actually ask, ask each AI tool, and record whether your business is mentioned, cited with a link, or missing. Repeat the same questions every month.",
+          "Then watch the numbers you can see: Google Search Console's AI performance reporting, referral traffic from chatgpt.com, perplexity.ai and other assistants in your analytics, and branded searches. AI answers vary from one run to the next, so look for trends over months, not single answers.",
+        ],
+      },
+      {
+        heading: "Mistakes to avoid",
+        paragraphs: [
+          "The most common GEO mistakes are shortcuts that worked briefly in old SEO.",
+        ],
+        list: [
+          "Publishing hundreds of near identical AI written pages, which Google treats as scaled content abuse",
+          "Blocking AI crawlers by accident with a security tool or a default robots.txt",
+          "Describing the business differently on every platform, so AI tools are unsure who you are",
+          "Writing vague marketing copy with no facts an engine could quote",
+          "Expecting llms.txt or schema alone to win citations without useful content behind them",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What does GEO stand for?",
+        a: "GEO stands for generative engine optimization: the practice of making a business easy for AI search tools such as ChatGPT, Google AI Overviews, Gemini, Perplexity and Claude to find, understand and cite in their answers.",
+      },
+      {
+        q: "Is GEO different from SEO?",
+        a: "GEO builds on SEO rather than replacing it. Google's AI features use its normal ranking systems, so good SEO is the foundation. GEO adds extra attention to quotable facts, answer first content, consistent brand information and mentions on other websites.",
+      },
+      {
+        q: "Does llms.txt help with Google AI Overviews?",
+        a: "No. Google says it does not use llms.txt or any special AI files for its AI features. Some other AI tools may read llms.txt, so publishing one is harmless, but it is not a substitute for clear, useful content.",
+      },
+      {
+        q: "How long does GEO take to show results?",
+        a: "Technical fixes can show up within weeks once pages are recrawled. Being cited consistently usually takes a few months, because it depends on content, reputation and mentions on other sites building up over time.",
+      },
+      {
+        q: "Can NerdsTech do GEO for my website?",
+        a: "Yes. NerdsTech audits how AI tools describe your business today, fixes the technical foundations, restructures key pages to be answer first and tracks citations month by month. No website rebuild is required.",
+      },
+    ],
+    closingHeading: "Want to know what AI says about your business?",
+    closingParagraphs: [
+      "We run a free AI visibility check: the questions your customers ask, what ChatGPT, Gemini, Perplexity and Google's AI Overviews answer today, and the changes that would get you cited.",
+      "Send us your website and we will reply within 24 hours.",
+    ],
+    serviceLink: { label: "AEO Integration", slug: "aeo-integration" },
+  },
+  {
+    slug: "what-is-mcp-model-context-protocol",
+    title: "What Is MCP? The Model Context Protocol Explained for Business Owners",
+    excerpt:
+      "MCP, the Model Context Protocol, is the open standard that lets AI assistants like Claude and ChatGPT use your business tools and data. What it is, how it works and how to start.",
+    category: "AI & Automation",
+    date: "2026-12-19",
+    readTime: 8,
+    image: { src: "/og/ai-automation.jpg", alt: "AI assistant connected to business tools through the Model Context Protocol" },
+    keywords: [
+      "what is MCP",
+      "Model Context Protocol",
+      "MCP server",
+      "MCP for business",
+      "Claude MCP",
+      "ChatGPT MCP",
+      "AI integrations",
+      "connect AI to business software",
+    ],
+    sections: [
+      {
+        heading: "MCP in one sentence",
+        paragraphs: [
+          "MCP, the Model Context Protocol, is an open standard that lets an AI assistant connect to other software, read the information it is allowed to see and take the actions it is allowed to take. Anthropic introduced it in late 2024, and it is now supported by Claude, ChatGPT, Gemini, Microsoft Copilot and most AI coding tools.",
+          "A simple way to think about it: MCP is to AI assistants what USB is to computers. Instead of every AI tool needing a custom connection to every app, each app offers one MCP server, and any assistant that speaks MCP can plug into it.",
+        ],
+      },
+      {
+        heading: "How MCP works",
+        paragraphs: [
+          "There are two sides. An MCP server sits in front of a piece of software, such as a CRM, a helpdesk or your own database, and describes what an AI can do with it: search contacts, read a ticket, create an invoice. An MCP client is the AI app, such as Claude or ChatGPT, that discovers those abilities and uses them when a person asks for something.",
+          "When you ask the assistant to find every customer who has not paid this month, it calls the server's tool, gets real data back and answers from that data instead of guessing. Access is controlled by the server and by the person, who signs in and approves what the AI may use.",
+        ],
+      },
+      {
+        heading: "What businesses use MCP for",
+        paragraphs: [
+          "MCP turns an AI assistant from something that only knows what it read on the internet into something that works with your actual business.",
+        ],
+        list: [
+          "Asking questions of business data in plain English: sales this quarter, overdue invoices, open tickets",
+          "Letting staff update the CRM, create tasks or draft replies from inside Claude or ChatGPT",
+          "Giving customers an AI assistant that can check an order or book an appointment for real",
+          "Letting developers' coding agents read documentation, logs and issue trackers",
+          "Offering your own product to customers' AI assistants, so they can use it without opening your app",
+        ],
+      },
+      {
+        heading: "Why MCP matters for your own software",
+        paragraphs: [
+          "If you sell software, an MCP server is quickly becoming as expected as an API. Customers increasingly do their work inside an AI assistant, and they choose tools that work there. We added MCP to GroupSkope, our WhatsApp group support product, so teams can read groups and tickets and draft replies straight from Claude or ChatGPT.",
+          "If you do not sell software, MCP still matters. Many of the tools you already pay for now offer official MCP servers, so connecting them to an AI assistant is often a setting rather than a development project.",
+        ],
+      },
+      {
+        heading: "The risks, and how to manage them",
+        paragraphs: [
+          "Giving an AI access to business systems deserves the same care as giving a new employee access. The risks are real but manageable.",
+        ],
+        list: [
+          "Give each connection the least access it needs, and start with read only",
+          "Require a person to confirm anything that sends money, deletes data or contacts customers",
+          "Only install MCP servers from the software vendor or a source you trust",
+          "Treat text that comes back from tools, such as emails and web pages, as data and not instructions",
+          "Log what the AI did through each connection, so you can review it",
+        ],
+      },
+      {
+        heading: "How to get started",
+        paragraphs: [
+          "Start by listing the three tools your team spends most time in and checking whether each offers an official MCP server or connector. Connect one, read only, and use it for a few weeks. Once the team trusts it, allow a few safe actions with confirmation.",
+          "If a tool you rely on has no MCP server, or the data lives in your own system, a custom server is usually a small, well defined project: define the actions, secure them, test them and document them.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What does MCP stand for in AI?",
+        a: "MCP stands for Model Context Protocol. It is an open standard that lets AI assistants connect to software and data sources, read information and take actions through a common interface.",
+      },
+      {
+        q: "Who created MCP?",
+        a: "Anthropic, the company behind Claude, introduced MCP as an open standard in November 2024. It has since been adopted across the industry, including by OpenAI, Google and Microsoft, and by many AI coding tools.",
+      },
+      {
+        q: "Is MCP the same as an API?",
+        a: "No. An API is how software talks to software. MCP is a standard way to describe software's abilities to an AI assistant so it can understand and use them. An MCP server is often built on top of an existing API.",
+      },
+      {
+        q: "Is MCP safe for business data?",
+        a: "It can be, with sensible controls: trusted servers only, the least access needed, human confirmation for risky actions and logs of what the AI did. Access is granted by the person and enforced by the server.",
+      },
+      {
+        q: "Can NerdsTech build an MCP server for our software?",
+        a: "Yes. NerdsTech designs and builds MCP servers for products and internal systems, with authentication, permissions and logging, and connects existing tools to Claude, ChatGPT and other assistants.",
+      },
+    ],
+    closingHeading: "Want your tools to work with AI assistants?",
+    closingParagraphs: [
+      "We connect business tools to Claude, ChatGPT and other assistants, and build MCP servers for products that want to be used inside them, with security designed in from the start.",
+      "Tell us which systems you use and we will reply within 24 hours with what is possible.",
+    ],
+    serviceLink: { label: "AI Codebase Integration", slug: "ai-codebase-integration" },
+  },
+  {
+    slug: "ai-coding-agents-software-projects",
+    title: "AI Coding Agents in 2026: What They Change for Your Software Project",
+    excerpt:
+      "AI coding agents like Claude Code now write much of the code in software projects. What that changes for cost, speed and quality, and what to ask any team that builds with AI.",
+    category: "Web Development",
+    date: "2026-12-19",
+    readTime: 8,
+    keywords: [
+      "AI coding agents",
+      "Claude Code",
+      "AI software development",
+      "AI assisted development",
+      "does AI make software cheaper",
+      "hiring a development agency 2026",
+      "AI generated code quality",
+    ],
+    sections: [
+      {
+        heading: "What an AI coding agent is",
+        paragraphs: [
+          "An AI coding agent is an AI that does not just suggest a line of code, but carries out a whole task: it reads the project, plans a change, edits many files, runs the tests and fixes what fails. Claude Code, OpenAI Codex, Cursor and GitHub Copilot's agent mode are the best known examples.",
+          "In 2026, most professional software teams use one. The question for a business commissioning software is no longer whether AI is involved, but how well the team uses it.",
+        ],
+      },
+      {
+        heading: "What changes for you",
+        paragraphs: [
+          "The biggest change is speed on well understood work. Screens, forms, integrations, tests, data migrations and refactors that took days can take hours. That shows up as earlier prototypes, faster iterations and more of the budget spent on the parts of the product that make it different.",
+          "Prototypes in particular have become cheap. It is now realistic to see a clickable, working version of an idea in the first week, then decide what to build properly. That makes it much easier to change direction early, when it costs least.",
+        ],
+        list: [
+          "Faster prototypes, so decisions are based on something you can use, not a document",
+          "More tests and documentation, because the agent writes them with the code",
+          "Easier upgrades and refactors that teams used to put off for years",
+          "Smaller teams can take on projects that once needed a large one",
+        ],
+      },
+      {
+        heading: "What does not change",
+        paragraphs: [
+          "Software still fails for the same reasons it always has: unclear goals, the wrong features, poor design and weak security. An agent can build the wrong thing very quickly.",
+          "Judgment is still the scarce part. Someone has to understand your business, decide what to leave out, design an experience people enjoy, choose an architecture that will still make sense in three years and take responsibility for security and privacy. Those are the skills to pay for.",
+        ],
+      },
+      {
+        heading: "The quality question",
+        paragraphs: [
+          "AI written code is not automatically good or bad. It reflects how it was briefed and reviewed. Well run teams give the agent clear rules, keep tasks small, require tests to pass and have an experienced developer review every change before it ships.",
+          "Poorly run projects let an agent generate large amounts of code nobody has read. They look finished quickly and become expensive later, when nobody can explain how the system works or why it broke.",
+        ],
+      },
+      {
+        heading: "Questions to ask any team that builds with AI",
+        paragraphs: [
+          "If you are hiring an agency or freelancer, these questions separate teams that use AI well from those that use it carelessly.",
+        ],
+        list: [
+          "Who reviews the code the AI writes, and how?",
+          "How do you handle security, secrets and personal data?",
+          "Will we own all the code, and can another team understand it?",
+          "What tests run before every release?",
+          "How does AI change your price and timeline compared with two years ago?",
+        ],
+      },
+      {
+        heading: "How we use AI agents at NerdsTech",
+        paragraphs: [
+          "We use Claude Code across web, mobile and AI projects, including this website. Every project starts with people: a discovery session, a written plan and designs you approve. The agent builds in small, reviewed steps against rules we write down for each project, and an experienced developer signs off every change.",
+          "The result for clients is faster progress you can see, fixed quotes that reflect the real effort, and code you own outright that any competent team can maintain.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do AI coding agents make software cheaper?",
+        a: "They make well understood work faster, which lowers the cost of many projects and speeds up prototypes. Planning, design, security and review still take experienced people, so the savings depend on how well the team uses AI.",
+      },
+      {
+        q: "Is code written by AI safe to use in production?",
+        a: "It can be, when it is reviewed and tested like any other code. The risk is not AI itself but unreviewed code, so ask who reviews changes and what tests run before release.",
+      },
+      {
+        q: "What is Claude Code?",
+        a: "Claude Code is Anthropic's AI coding agent. It works in a terminal, code editor, desktop app or browser, reads a whole project, makes changes across files, runs commands and tests, and works through tasks a developer assigns.",
+      },
+      {
+        q: "Will AI replace software developers?",
+        a: "It is changing what developers spend time on rather than removing the need for them. Typing code matters less; understanding problems, designing systems, reviewing work and owning quality matter more.",
+      },
+    ],
+    closingHeading: "Building something new?",
+    closingParagraphs: [
+      "We combine experienced developers and designers with AI coding agents, so you see working software sooner and pay for judgment rather than typing. Every project gets a fixed quote.",
+      "Tell us what you want to build and we will reply within 24 hours.",
+    ],
+    serviceLink: { label: "Web Design & Development", slug: "web-design-development" },
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
@@ -7375,6 +7949,11 @@ const SEO_TITLES: Record<string, string> = {
   "ai-automation-nonprofits": "AI Automation for Nonprofits: Serve More People",
   "ai-automation-schools-training-providers": "AI Automation for Schools and Training Providers",
   "ai-automation-travel-agencies": "AI Automation for Travel Agencies: Win More Bookings",
+  "build-mobile-app-with-claude-code": "How to Build a Mobile App With Claude Code: Case Study",
+  "turn-web-app-into-mobile-app-with-claude": "Turn a Web App Into iOS and Android Apps With Claude",
+  "generative-engine-optimization-geo-guide": "GEO Guide: How to Get Your Business Cited by AI Search",
+  "what-is-mcp-model-context-protocol": "What Is MCP? Model Context Protocol for Business",
+  "ai-coding-agents-software-projects": "AI Coding Agents: What They Change for Your Project",
 };
 
 export function seoTitle(post: BlogPost): string {

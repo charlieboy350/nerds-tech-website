@@ -93,6 +93,17 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: SITE.url, types: FEED_ALTERNATE },
   category: "technology",
+  // Search engine ownership checks. Google Search Console is also verified by
+  // public/google41ab058fd9bdfa9a.html; these meta tags are an extra method
+  // and are only rendered when the matching Vercel env var is set.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    }),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
+      other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION },
+    }),
+  },
   icons: {
     icon: "/icon.png",
     apple: "/apple-touch-icon.png",
