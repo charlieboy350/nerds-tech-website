@@ -263,13 +263,13 @@ export default function DigitalBrandingPage() {
                 <ProjectCover slug={project.slug} />
               </div>
               <div className="lg:col-span-4 lg:col-start-9">
-                <p className="text-sm font-semibold text-steel-deep">Digital branding in a real project</p>
+                <p className="text-sm font-semibold text-steel-deep">Digital branding in a concept project</p>
                 <h2 className="t-h2 mt-4 text-balance">
-                  {project.client}: {project.title}
+                  {project.title}
                 </h2>
                 <p className="mt-4 text-[16px] leading-relaxed text-muted">{project.description}</p>
                 <span className="link mt-8 inline-flex items-center gap-1.5">
-                  Read the case study <ArrowUpRight className="size-4" aria-hidden="true" />
+                  See the concept <ArrowUpRight className="size-4" aria-hidden="true" />
                 </span>
               </div>
             </Link>

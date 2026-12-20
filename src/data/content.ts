@@ -48,13 +48,22 @@ export interface ProjectFeature {
 
 export interface Project {
   slug: string;
+  /**
+   * "product": something NerdsTech built and runs itself (real).
+   * "concept": a sample project that shows how we would approach a brief.
+   * The business, people and numbers in a concept project are fictional.
+   */
+  kind: "product" | "concept";
   client: string;
   title: string;
   category: string;
   description: string;
+  /** A real result for a product; the project's goal for a concept. */
   result: string;
   /** Rendered cover image, used for social sharing and structured data. */
   image: string;
+  /** A real screenshot or photo to use as the cover instead of a drawn one. */
+  photo?: string;
   timeline: string;
   industry: string;
   year: number;
@@ -72,8 +81,10 @@ export interface Project {
   overview: string[];
   challenge: string[];
   approach: ProjectStep[];
+  /** Real, measured facts only. Concept projects have none. */
   metrics: ProjectMetric[];
-  testimonial: { quote: string; name: string; role: string };
+  /** Product homepage, for a real product. */
+  url?: string;
 }
 
 /* -------------------------------- Services -------------------------------- */
@@ -198,13 +209,62 @@ export const SERVICES: Service[] = [
 
 export const PROJECTS: Project[] = [
   {
+    kind: "product",
+    slug: "groupskope",
+    client: "GroupSkope",
+    title: "Support tool for WhatsApp groups",
+    category: "SaaS Product",
+    description:
+      "Our own product: one shared inbox for every client WhatsApp group, campaigns to many groups at once, tickets, and an AI assistant that answers from the team's knowledge base.",
+    result: "Paying customers about a month after launch",
+    image: "/og/groupskope.jpg",
+    photo: "/og/groupskope.jpg",
+    url: "https://groupskope.com",
+    timeline: "Launched 2026, in active development",
+    industry: "SaaS, customer support",
+    year: 2026,
+    team: ["Product designer", "Full stack developers", "AI engineer", "Marketing and launch"],
+    stack: ["Next.js", "Vercel", "Node.js", "PostgreSQL", "AWS"],
+    built: [
+      { title: "Shared inbox for groups", text: "Every client WhatsApp group in one inbox, with assignment, labels, media, voice note transcription and tickets with priorities and due times." },
+      { title: "Campaigns at a safe speed", text: "One message to many groups at once, sent at a safe pace, with delivery tracked for every group and one click retries." },
+      { title: "SkopeAI", text: "An assistant that answers only from the company's knowledge base, suggests replies for approval, and hands over to a person when unsure." },
+    ],
+    brand: { bg: "#e7f4ee", surface: "#ffffff", primary: "#128c5e", accent: "#49c6e7" },
+    coverAlt: "the GroupSkope shared inbox for client WhatsApp groups",
+    services: ["Web Design & Development", "AI Automation", "SEO & AI Search"],
+    overview: [
+      "GroupSkope is a customer support tool for WhatsApp groups, designed, built, launched and run by NerdsTech. Teams link their existing WhatsApp number by QR code, with no Business API and no per message fees, and manage every client group from one shared inbox.",
+      "It is our own product, not client work, and it is the clearest example of how we build: one team covering product design, the web app, the API, AI, the marketing website in three languages, and the launch.",
+    ],
+    challenge: [
+      "Businesses that run one WhatsApp group per client lose messages once they have dozens of groups.",
+      "Everyone in a group assumes someone else will answer, so nobody owns the reply.",
+      "WhatsApp shows that a message was read, not that the problem was solved.",
+      "Sending one update to fifty groups takes hours by hand.",
+    ],
+    approach: [
+      { title: "Pick one painful job", text: "We built only for the group chat a business shares with a client, so the product can be explained in one sentence." },
+      { title: "Remove reasons to wait", text: "The existing WhatsApp number, a QR code to connect, a free trial with no card and prices on the website." },
+      { title: "Launch the core", text: "Shared inbox and campaigns first, then an AppSumo lifetime deal, a Product Hunt launch and building in public." },
+      { title: "Ship what customers ask for", text: "Shopify orders in groups, a product catalog for SkopeAI, group admin tools, MCP for Claude and ChatGPT, and integrations." },
+    ],
+    metrics: [
+      { value: "~1 month", label: "From launch to paying customers" },
+      { value: "3", label: "Languages: English, Spanish, Portuguese" },
+      { value: "$20", label: "Core plan, per user per month" },
+      { value: "14 days", label: "Free trial, no card needed" },
+    ],
+  },
+  {
+    kind: "concept",
     slug: "harbor-realty",
     client: "Harbor Realty",
     title: "Workflow & chatbot rollout",
     category: "AI Automation",
     description:
       "New listings now route to the right agent in seconds, an AI assistant answers buyer questions 24/7, and follow ups happen without anyone remembering to.",
-    result: "3.1x faster lead response",
+    result: "Goal: answer every buyer in seconds",
     image: "/projects/harbor-realty.png",
     timeline: "5 weeks",
     industry: "Real estate",
@@ -247,27 +307,17 @@ export const PROJECTS: Project[] = [
         text: "Nurture sequences now run themselves: viewing reminders, price drop alerts, and check ins go out on schedule, logged back to the CRM with full context.",
       },
     ],
-    metrics: [
-      { value: "3.1x", label: "Faster lead response time" },
-      { value: "74%", label: "After hours questions answered instantly" },
-      { value: "41%", label: "More qualified viewings booked" },
-      { value: "5 hrs", label: "Saved per agent, every week" },
-    ],
-    testimonial: {
-      quote:
-        "Our agents used to lose entire evenings to inbox triage. Now the hot leads are already talking to someone before the agent's coffee is done, and nobody drops a follow up anymore.",
-      name: "Sofia L.",
-      role: "CMO, Harbor Realty",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "vertex-support",
     client: "Vertex SaaS",
     title: "AI support ticket triage",
     category: "AI Automation",
     description:
       "Incoming tickets get classified, prioritized, and answered by AI in seconds, only the tricky ones reach a human agent, with full context attached.",
-    result: "68% tickets auto resolved",
+    result: "Goal: resolve routine tickets without an agent",
     image: "/projects/vertex-support.png",
     timeline: "4 weeks",
     industry: "B2B software",
@@ -310,27 +360,17 @@ export const PROJECTS: Project[] = [
         text: "Confidence thresholds decide what auto resolves versus what gets reviewed. Every AI action is logged and reversible, and the team retrains the model monthly on edge cases.",
       },
     ],
-    metrics: [
-      { value: "68%", label: "Tickets fully auto resolved" },
-      { value: "38 sec", label: "Median first response (was 4 min)" },
-      { value: "+19 pts", label: "CSAT improvement in one quarter" },
-      { value: "2 agents", label: "Redeployed to customer success roles" },
-    ],
-    testimonial: {
-      quote:
-        "Support went from our biggest cost center to a quiet machine. Our agents finally do the interesting work, the AI handles the repetitive 70%.",
-      name: "Arjun M.",
-      role: "Head of Support, Vertex SaaS",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "bloom-retail",
     client: "Bloom Retail",
     title: "Inventory forecasting automation",
     category: "AI Automation",
     description:
       "AI predicts demand per store and triggers reorders automatically, shelves stay stocked without the spreadsheet gymnastics.",
-    result: "31% less overstock",
+    result: "Goal: order stock from real demand",
     image: "/projects/bloom-retail.png",
     timeline: "6 weeks",
     industry: "Grocery retail",
@@ -373,27 +413,17 @@ export const PROJECTS: Project[] = [
         text: "A simple dashboard shows forecast accuracy, stock health, and money tied up in overstock, the numbers the CFO actually cares about.",
       },
     ],
-    metrics: [
-      { value: "31%", label: "Less capital locked in overstock" },
-      { value: "22%", label: "Fewer stockouts on bestsellers" },
-      { value: "89%", label: "Forecast accuracy at SKU level" },
-      { value: "15 hrs", label: "Manual planning work eliminated weekly" },
-    ],
-    testimonial: {
-      quote:
-        "We stopped guessing. The system orders better than our best manager did, and our planners finally spend their time on strategy instead of spreadsheets.",
-      name: "Priya S.",
-      role: "Operations Director, Bloom Retail",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "tabletap",
     client: "TableTap",
     title: "Booking & check in app",
     category: "Mobile App",
     description:
       "A restaurant group’s reservation and table side check in app for iOS and Android, with push reminders that quietly cut empty tables.",
-    result: "4.8★ store rating · 60k downloads",
+    result: "Goal: fewer empty tables",
     image: "/projects/tabletap.png",
     timeline: "10 weeks",
     industry: "Hospitality",
@@ -436,27 +466,17 @@ export const PROJECTS: Project[] = [
         text: "Built cross platform from a single codebase for iOS and Android, with a staff web dashboard for hosts and managers, shipped to both stores in one release cycle.",
       },
     ],
-    metrics: [
-      { value: "4.8★", label: "Average store rating" },
-      { value: "60k", label: "Downloads in year one" },
-      { value: "34%", label: "Fewer no shows across locations" },
-      { value: "12", label: "Restaurant locations live" },
-    ],
-    testimonial: {
-      quote:
-        "Friday nights used to be controlled chaos. Now the hosts run the whole floor from one screen, and our no shows fell by a third in two months.",
-      name: "Marcus T.",
-      role: "Founder, TableTap",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "pulsefit",
     client: "PulseFit",
     title: "Workout tracking app",
     category: "Mobile App",
     description:
       "A social fitness app with training plans, live challenges, and streaks, designed to bring users back every single morning.",
-    result: "4.9★ · 120k downloads",
+    result: "Goal: keep members training week after week",
     image: "/projects/pulsefit.png",
     timeline: "12 weeks",
     industry: "Health and fitness",
@@ -499,27 +519,17 @@ export const PROJECTS: Project[] = [
         text: "Custom exercise animations and celebration micro interactions make every PR feel like an event, not a database row.",
       },
     ],
-    metrics: [
-      { value: "4.9★", label: "Average store rating" },
-      { value: "120k", label: "Downloads in year one" },
-      { value: "2.3x", label: "D30 retention vs. category average" },
-      { value: "41%", label: "Daily active users" },
-    ],
-    testimonial: {
-      quote:
-        "They obsessed over the first 90 seconds the way most agencies obsess over the logo. Our day 30 retention is more than double the category, that was the whole bet, and it paid off.",
-      name: "Lena W.",
-      role: "CEO, PulseFit",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "swiftbite",
     client: "SwiftBite",
     title: "Food delivery app",
     category: "Mobile App",
     description:
       "Ordering, live order tracking, and rider dispatch in one snappy app, from craving to doorstep in under 30 minutes.",
-    result: "45k orders in month one",
+    result: "Goal: a delivery app that launches on both stores",
     image: "/projects/swiftbite.png",
     timeline: "14 weeks",
     industry: "Food delivery",
@@ -562,27 +572,17 @@ export const PROJECTS: Project[] = [
         text: "We stayed embedded through launch: live dashboards, instant hotfixes, and daily tuning of dispatch parameters against real order data.",
       },
     ],
-    metrics: [
-      { value: "45k", label: "Orders in launch month" },
-      { value: "28 min", label: "Average craving to doorstep time" },
-      { value: "4.7★", label: "Customer app rating" },
-      { value: "300+", label: "Restaurant partners onboarded" },
-    ],
-    testimonial: {
-      quote:
-        "From idea to 45,000 orders in a month. The dispatch engine they built is the reason we survived launch week, and the reason we're still growing.",
-      name: "Omar F.",
-      role: "Cofounder, SwiftBite",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "ironpulse-fitness",
     client: "IronPulse Fitness",
     title: "Gym management platform",
     category: "Web App",
     description:
       "Bookings, memberships, trainer schedules, and payments, previously spread across four tools, rebuilt as one dashboard the whole team actually enjoys using.",
-    result: "4 tools → 1 platform · 38% fewer no shows",
+    result: "Goal: one platform instead of four tools",
     image: "/projects/ironpulse-fitness.png",
     timeline: "8 weeks",
     industry: "Fitness",
@@ -625,27 +625,17 @@ export const PROJECTS: Project[] = [
         text: "Integrated billing with automatic retries and polite dunning sequences, failed payments get resolved by the system, not by front desk staff.",
       },
     ],
-    metrics: [
-      { value: "4 → 1", label: "Tools consolidated into one platform" },
-      { value: "38%", label: "Fewer class no shows" },
-      { value: "6 hrs", label: "Admin time saved weekly" },
-      { value: "99.98%", label: "Platform uptime since launch" },
-    ],
-    testimonial: {
-      quote:
-        "They replaced three separate vendors with one team that actually talks to itself. Our new platform paid for itself in the first quarter.",
-      name: "Maya R.",
-      role: "Founder, IronPulse Fitness",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "pulseboard",
     client: "Pulseboard",
     title: "Analytics dashboard",
     category: "Web App",
     description:
       "A real time analytics product for e commerce teams, custom charts, alerts, and exports, wrapped in an interface non technical founders understand.",
-    result: "0.9s avg. load · 12k daily users",
+    result: "Goal: a dashboard that loads in under a second",
     image: "/projects/pulseboard.png",
     timeline: "7 weeks",
     industry: "E-commerce analytics",
@@ -688,27 +678,17 @@ export const PROJECTS: Project[] = [
         text: "Threshold and anomaly alerts push to email and Slack, so teams hear about problems before their customers do.",
       },
     ],
-    metrics: [
-      { value: "0.9s", label: "Average dashboard load (was 6.2s)" },
-      { value: "12k", label: "Daily active users" },
-      { value: "4.6/5", label: "Usability score in user testing" },
-      { value: "60%", label: "Fewer 'how do I…?' support tickets" },
-    ],
-    testimonial: {
-      quote:
-        "Our merchants finally understand their own numbers. Trial to paid conversion jumped the month the new dashboard shipped, speed and clarity sold it.",
-      name: "David C.",
-      role: "CTO, Pulseboard",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "atelier-north",
     client: "Atelier North",
     title: "Studio identity system",
     category: "Branding",
     description:
       "A full identity for an architecture studio: wordmark, type system, and a guidelines book their whole team can follow without a designer on call.",
-    result: "Full rebrand shipped in 5 weeks",
+    result: "Goal: one brand that holds together everywhere",
     image: "/projects/atelier-north.png",
     timeline: "5 weeks",
     industry: "Architecture",
@@ -751,27 +731,17 @@ export const PROJECTS: Project[] = [
         text: "Shipped 12 ready to use templates (proposals, presentations, site boards, email) so the system survives contact with real deadlines.",
       },
     ],
-    metrics: [
-      { value: "5 weeks", label: "From kickoff to full system delivery" },
-      { value: "40+", label: "Page identity guidelines book" },
-      { value: "12", label: "Production ready templates shipped" },
-      { value: "3x", label: "Proposal win rate after rebrand" },
-    ],
-    testimonial: {
-      quote:
-        "They gave us a look as considered as our buildings. Our proposals finally feel like they come from the studio we actually are.",
-      name: "Ingrid H.",
-      role: "Principal, Atelier North",
-    },
+    metrics: [],
   },
   {
+    kind: "concept",
     slug: "cornerstone-dental",
     client: "Cornerstone Dental",
     title: "Local search overhaul",
     category: "SEO",
     description:
       "Technical cleanup, service page rewrites, and a review engine for a three location dental practice competing in a crowded local map pack.",
-    result: "+212% organic calls in 6 months",
+    result: "Goal: more calls from local search",
     image: "/projects/cornerstone-dental.png",
     timeline: "6 months",
     industry: "Healthcare",
@@ -814,18 +784,7 @@ export const PROJECTS: Project[] = [
         text: "Structured content with FAQ schema and llms.txt so the practice gets cited in AI generated answers, not just classic search results.",
       },
     ],
-    metrics: [
-      { value: "+212%", label: "Organic calls in 6 months" },
-      { value: "Top 3", label: "Map pack rankings across 38 keywords" },
-      { value: "600+", label: "Genuine reviews at 4.9★ average" },
-      { value: "71%", label: "Of new patients now come from search" },
-    ],
-    testimonial: {
-      quote:
-        "We used to pay for every single patient click. Now the phone rings on its own, and it keeps ringing even when we pause the ads.",
-      name: "Daniel K.",
-      role: "Owner, Cornerstone Dental",
-    },
+    metrics: [],
   },
 ];
 
@@ -868,26 +827,6 @@ export function serviceSlugFor(tag: string): string | undefined {
   return SERVICES.find((s) => s.title === tag)?.slug ?? SERVICE_TAG_LINKS[tag];
 }
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "They replaced three separate vendors with one team that actually talks to itself. Our new site paid for itself in the first quarter.",
-    name: "Maya R.",
-    role: "Founder, IronPulse Fitness",
-  },
-  {
-    quote:
-      "The AI assistant handles 70% of our after hours questions now. My front desk finally gets to do front desk work.",
-    name: "Daniel K.",
-    role: "Owner, Cornerstone Dental",
-  },
-  {
-    quote:
-      "Fast, honest, and allergic to jargon. They told us what we didn't need, then built exactly what we did.",
-    name: "Sofia L.",
-    role: "CMO, Harbor Realty",
-  },
-];
 
 /* ----------------------------------- FAQ ---------------------------------- */
 
@@ -898,7 +837,7 @@ export const FAQS = [
   },
   {
     q: "Do you only work with large companies?",
-    a: "Not at all. Roughly half our clients are startups and small businesses. We scope every project to fit, so early stage companies can get agency quality work without agency sized budgets.",
+    a: "Not at all. We are built for startups and small businesses. We scope every project to fit, so early stage companies can get agency quality work without agency sized budgets.",
   },
   {
     q: "Who owns the final code and designs?",
@@ -910,11 +849,11 @@ export const FAQS = [
   },
   {
     q: "Do you provide support after launch?",
-    a: "Yes. Every project includes a post launch support window, and most clients move to a simple monthly care plan covering updates, backups, monitoring, and small improvements.",
+    a: "Yes. Every project includes a post launch support window, and you can move to a simple monthly care plan covering updates, backups, monitoring, and small improvements.",
   },
   {
     q: "Can you take over or fix my existing website?",
-    a: "Absolutely. We audit what's there, tell you what's worth keeping, and rebuild or repair only what needs it. About a third of our work starts as rescue missions.",
+    a: "Absolutely. We audit what's there, tell you what's worth keeping, and rebuild or repair only what needs it.",
   },
 ];
 
@@ -922,7 +861,7 @@ export const FAQS = [
 
 export const STATS = [
   { value: 12, suffix: "", label: "Services under one roof" },
-  { value: 120, suffix: "+", label: "Projects shipped" },
-  { value: 98, suffix: "%", label: "Client satisfaction" },
+  { value: "Fixed", suffix: "", label: "Quote before any work starts" },
+  { value: 100, suffix: "%", label: "Code and design ownership for you" },
   { value: 24, suffix: "h", label: "Max. response time", prefix: "<" },
 ];

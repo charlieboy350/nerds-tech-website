@@ -71,7 +71,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       },
       {
         q: "Do we need our own engineers to maintain this?",
-        a: "No. We build on platforms your team can understand, document everything, and hand over with training. Most clients run their automations with zero engineering involvement, and we offer a care plan if you want us to monitor and maintain them.",
+        a: "No. We build on platforms your team can understand, document everything, and hand over with training. Your team can run the automations without engineers, and we offer a care plan if you want us to monitor and maintain them.",
       },
     ],
   },
@@ -165,7 +165,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       },
       {
         q: "How long does a typical integration take?",
-        a: "The audit and roadmap take two to three weeks. Individual AI modules typically ship in three to six weeks each, depending on complexity. Most clients have their first AI feature in production within two months of kickoff.",
+        a: "The audit and roadmap take two to three weeks. Individual AI modules typically ship in three to six weeks each, depending on complexity. The aim is a first AI feature in production within two months of kickoff.",
       },
     ],
   },
@@ -345,7 +345,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     faqs: [
       {
         q: "Can you match our brand voice?",
-        a: "Yes, that is the job. We start with a voice workshop and samples of your existing writing, then draft in your tone for your approval. Most clients cannot tell our drafts from their own writing after the first two pieces.",
+        a: "Yes, that is the job. We start with a voice workshop and samples of your existing writing, then draft in your tone for your approval.",
       },
       {
         q: "Is this just AI generated content?",
@@ -588,7 +588,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       },
       {
         q: "How long until AI assistants start citing our business?",
-        a: "Technical implementation lands in two to four weeks. Citation changes follow each engine's crawl and index cycle: most clients see their first measurable citation movement within four to eight weeks, with visibility compounding as content and monitoring iterations build. We give you a baseline report at the start so progress is measured, not vibes.",
+        a: "Technical implementation lands in two to four weeks. Citation changes follow each engine's crawl and index cycle: the first measurable citation movement typically takes four to eight weeks, with visibility compounding as content and monitoring iterations build. We give you a baseline report at the start so progress is measured, not vibes.",
       },
       {
         q: "Do we need to rebuild our website for AEO?",

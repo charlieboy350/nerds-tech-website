@@ -17,6 +17,19 @@ function Result({ text }: { text: string }) {
   );
 }
 
+/** "Our product" or "Concept project": says plainly what each project is. */
+export function KindLabel({ project }: { project: Project }) {
+  return (
+    <span
+      className={`ml-2 inline-block rounded-full border px-2 py-0.5 align-middle text-[12px] font-medium ${
+        project.kind === "product" ? "border-signal text-ink" : "border-line text-muted"
+      }`}
+    >
+      {project.kind === "product" ? "Our product" : "Concept project"}
+    </span>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative">
@@ -25,7 +38,8 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
       <p className="mt-6 text-sm font-semibold text-steel-deep">
         {project.client}
-        <span className="font-normal text-muted">, {project.industry}, {project.year}</span>
+        <span className="font-normal text-muted">, {project.industry}</span>
+        <KindLabel project={project} />
       </p>
       <h3 className="t-h3 mt-2">
         <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
@@ -58,8 +72,8 @@ export default function Work({
       <div className="wrap">
         {showHeading && (
           <SectionHeading
-            title="Recent work, and what it changed."
-            sub="Every project here combined at least two of our disciplines. That overlap is where most of the results came from."
+            title="Our product, and how we would build yours."
+            sub="GroupSkope is our own live product. The rest are concept projects: sample briefs with fictional businesses, showing how we would approach the work."
           />
         )}
 
@@ -92,7 +106,8 @@ export default function Work({
             <div className="lg:col-span-4">
               <p className="text-sm font-semibold text-steel-deep">
                 {feature.client}
-                <span className="font-normal text-muted">, {feature.industry}, {feature.year}</span>
+                <span className="font-normal text-muted">, {feature.industry}</span>
+                <KindLabel project={feature} />
               </p>
               <h3 className="mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-tight tracking-tight">
                 <Link href={`/work/${feature.slug}`} className="before:absolute before:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
@@ -116,7 +131,7 @@ export default function Work({
         {limit < PROJECTS.length && (
           <div className="mt-16 flex justify-start">
             <Link href="/work" className="btn btn-line">
-              All {PROJECTS.length} case studies
+              All {PROJECTS.length} projects
             </Link>
           </div>
         )}

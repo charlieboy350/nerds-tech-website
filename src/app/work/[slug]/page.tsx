@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import Trail from "@/components/brand/Trail";
 import ContactButton from "@/components/contact/ContactButton";
 import ProjectCover from "@/components/work/ProjectCover";
+import { KindLabel } from "@/components/home/Work";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -26,9 +27,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return {};
+  const concept = project.kind === "concept";
   return pageMetadata({
-    title: `${project.client} Case Study: ${project.title}`,
-    description: `${project.description} Result: ${project.result}.`,
+    title: concept ? `Concept Project: ${project.title}` : `${project.client}: How We Built It`,
+    description: concept
+      ? `A NerdsTech concept project with a fictional business: ${project.description}`
+      : `${project.description} ${project.result}.`,
     path: `/work/${project.slug}`,
     type: "article",
     image: { url: project.image, width: 1200, height: 630, alt: `${project.client}: ${project.title}` },
@@ -42,12 +46,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const project = PROJECTS[index];
   const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const concept = project.kind === "concept";
+  const navName = (p: (typeof PROJECTS)[number]) =>
+    p.kind === "concept" ? `Concept: ${p.title}` : `${p.client}: ${p.title}`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: `${project.client} | ${project.title}`,
-    description: project.description,
+    headline: concept ? `Concept project: ${project.title}` : `${project.client}: ${project.title}`,
+    description: concept ? `Concept project with a fictional business. ${project.description}` : project.description,
+    ...(concept ? {} : { about: { "@type": "SoftwareApplication", name: project.client, url: project.url, applicationCategory: "BusinessApplication" } }),
     image: `${SITE.url}${project.image}`,
     author: { "@type": "Organization", name: "NerdsTech", url: SITE.url },
     publisher: { "@type": "Organization", name: "NerdsTech", url: SITE.url },
@@ -63,7 +71,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       {
         "@type": "ListItem",
         position: 3,
-        name: `${project.client} | ${project.title}`,
+        name: navName(project),
         item: `${SITE.url}/work/${project.slug}`,
       },
     ],
@@ -80,16 +88,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Work", href: "/work" },
-              { label: project.client },
+              { label: concept ? `Concept: ${project.title}` : project.client },
             ]}
           />
           <div className="mt-10 max-w-4xl">
             <p className="text-sm font-semibold text-steel-deep">
               {project.client}
               <span className="font-normal text-muted">, {project.industry}</span>
+              <KindLabel project={project} />
             </p>
             <h1 className="t-hero mt-4 text-balance">{project.title}</h1>
             <p className="t-lede mt-6 max-w-2xl text-muted">{project.description}</p>
+            {concept ? (
+              <p className="mt-8 max-w-2xl rounded-[var(--radius-card)] border border-line bg-mist px-5 py-4 text-[15px] leading-relaxed">
+                <strong className="font-semibold">This is a concept project.</strong> {project.client} is a fictional
+                business, and this page shows how we would plan and build a project like this. It is not client work, and
+                there are no real results or testimonials here.
+              </p>
+            ) : (
+              project.url && (
+                <a href={project.url} className="link mt-8 inline-flex" rel="noopener">
+                  Visit {project.url.replace("https://", "")}
+                </a>
+              )
+            )}
           </div>
         </div>
       </header>
@@ -105,17 +127,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <section aria-label="Project at a glance" className="wrap pt-12">
         <dl className="grid gap-x-8 gap-y-8 border-b border-line pb-12 text-[15px] sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <dt className="text-muted">Client</dt>
+            <dt className="text-muted">{concept ? "Fictional business" : "Product"}</dt>
             <dd className="mt-1.5 font-medium">{project.client}</dd>
           </div>
           <div>
-            <dt className="text-muted">Industry and year</dt>
+            <dt className="text-muted">{concept ? "Industry" : "Industry and year"}</dt>
             <dd className="mt-1.5 font-medium">
-              {project.industry}, {project.year}
+              {project.industry}
+              {concept ? "" : `, ${project.year}`}
             </dd>
           </div>
           <div>
-            <dt className="text-muted">Timeline</dt>
+            <dt className="text-muted">{concept ? "Typical timeline" : "Timeline"}</dt>
             <dd className="mt-1.5 font-medium">{project.timeline}</dd>
           </div>
           <div>
@@ -159,8 +182,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </dl>
       </section>
 
-      {/* Metrics */}
-      <section aria-label="Key results" className="wrap">
+      {/* Metrics: real products only */}
+      {project.metrics.length > 0 && (
+      <section aria-label="Key facts" className="wrap">
         <dl className="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
           {project.metrics.map((metric, i) => (
             <div key={metric.label} className={`flex flex-col-reverse gap-1 bg-paper py-8 ${i % 2 === 1 ? "pl-6" : ""} ${i > 0 ? "lg:pl-8" : ""}`}>
@@ -170,6 +194,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           ))}
         </dl>
       </section>
+      )}
 
       {/* Overview + challenge */}
       <section aria-label="Overview and challenge" className="py-20 sm:py-28">
@@ -200,7 +225,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <section aria-labelledby="built-title" className="bg-mist py-20 sm:py-28">
         <div className="wrap">
           <h2 id="built-title" className="t-h2 max-w-2xl">
-            What we built.
+            {concept ? "What we would build." : "What we built."}
           </h2>
           <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-3">
             {project.built.map((feature) => (
@@ -223,7 +248,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="approach-title" className="t-h2">
-              How we got there.
+              {concept ? "How we would get there." : "How we got there."}
             </h2>
           </div>
           <ol className="lg:col-span-7 lg:col-start-6">
@@ -249,43 +274,36 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Outcome + testimonial */}
-      <section aria-label="Outcome" className="py-20 sm:py-28">
+      {/* Outcome or goal */}
+      <section aria-label={concept ? "Goal" : "Outcome"} className="py-20 sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="text-sm font-semibold text-steel-deep">The outcome</p>
-            <p className="t-h2 mt-4 text-balance">{project.result}</p>
+          <div className="lg:col-span-6">
+            <p className="text-sm font-semibold text-steel-deep">{concept ? "The goal" : "The outcome"}</p>
+            <p className="t-h2 mt-4 text-balance">{project.result.replace(/^Goal: /, "")}</p>
           </div>
-          <figure className="lg:col-span-7 lg:col-start-6">
-            <blockquote className="text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-snug tracking-tight">
-              &ldquo;{project.testimonial.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 text-[15px]">
-              <span className="font-semibold">{project.testimonial.name}</span>
-              <span className="text-muted">, {project.testimonial.role}</span>
-            </figcaption>
-            <ContactButton className="btn btn-ink mt-10">
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+            <ContactButton className="btn btn-ink">
               <span className="dot text-signal" aria-hidden="true" />
               Start a project like this
             </ContactButton>
-          </figure>
+          </div>
         </div>
       </section>
 
       {/* Prev / Next */}
-      <nav aria-label="More case studies" className="border-t border-line">
+      <nav aria-label="More projects" className="border-t border-line">
         <div className="wrap grid sm:grid-cols-2">
           <Link href={`/work/${prev.slug}`} className="group flex items-center gap-4 border-b border-line py-10 sm:border-b-0 sm:border-r sm:pr-8">
             <ArrowLeft className="size-5 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
             <span>
               <span className="block text-sm text-muted">Previous</span>
-              <span className="mt-1 block text-lg font-semibold">{prev.client}: {prev.title}</span>
+              <span className="mt-1 block text-lg font-semibold">{navName(prev)}</span>
             </span>
           </Link>
           <Link href={`/work/${next.slug}`} className="group flex items-center justify-end gap-4 py-10 text-right sm:pl-8">
             <span>
               <span className="block text-sm text-muted">Next</span>
-              <span className="mt-1 block text-lg font-semibold">{next.client}: {next.title}</span>
+              <span className="mt-1 block text-lg font-semibold">{navName(next)}</span>
             </span>
             <ArrowRight className="size-5 shrink-0 text-muted group-hover:text-ink" aria-hidden="true" />
           </Link>

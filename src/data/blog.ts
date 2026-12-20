@@ -7295,7 +7295,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "The short answer",
         paragraphs: [
           "Yes, you can build a real iOS and Android app with Claude. The approach that works in 2026 is Claude Code, Anthropic's coding agent, working inside a React Native project built on Expo. Claude writes and edits the code, runs the commands and reads the errors, while a person decides what the app should do, reviews every change and owns the release.",
-          "This case study follows one example project from idea to app store: a booking app for a small service business, where customers pick a service, choose a time, pay a deposit and get reminders. It is the kind of app we are asked for most often, and the steps below are the same whatever the app is.",
+          "This case study walks through a concept project from idea to app store: a booking app for a fictional small service business, where customers pick a service, choose a time, pay a deposit and get reminders. It is an example to show the process, not a client build, and the steps are the same whatever the app is.",
         ],
       },
       {
@@ -7310,7 +7310,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Step 1: Write the plan before any code",
         paragraphs: [
           "The biggest gains came before Claude wrote a line of the app. We wrote a one page brief: who uses the app, the five screens it needs, what has to work offline, what data is stored and what must never happen, such as charging a card twice. Then we asked Claude Code, in plan mode, to read the brief and propose a structure without changing any files.",
-          "The plan it returned covered folders, screens, data models, the libraries it wanted to use and the order it would build them in. We pushed back on two library choices and cut one feature from the first release. Ten minutes of arguing with a plan saves days of unpicking code that went in the wrong direction.",
+          "The plan it returned covered folders, screens, data models, the libraries it wanted to use and the order it would build them in. Expect to push back on some of its choices and cut a feature or two from the first release. Ten minutes of arguing with a plan saves days of unpicking code that went in the wrong direction.",
         ],
         list: [
           "Who the users are and the one job the app does for them",
@@ -7346,7 +7346,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Step 5: Test on real devices",
         paragraphs: [
           "Simulators hide problems that real phones show. We installed development builds on older Android phones and a small iPhone, then gave Claude the bugs we found as precise reports: device, steps, what happened and what should have happened. With the error output in front of it, Claude found and fixed most issues in one pass.",
-          "We also asked Claude to review the app against accessibility basics: labels for screen readers, touch targets large enough to tap, enough color contrast and no meaning carried by color alone. It caught several gaps we would have missed until a user complained.",
+          "We also asked Claude to review the app against accessibility basics: labels for screen readers, touch targets large enough to tap, enough color contrast and no meaning carried by color alone. This catches gaps that would otherwise surface only when a user complains.",
         ],
       },
       {
@@ -7428,8 +7428,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The situation",
         paragraphs: [
-          "Many of the businesses we talk to already have a web app that works: a customer portal, a booking system or an internal dashboard built in React or Next.js. Their customers keep asking for a real app with push notifications, sign in with Face ID and an icon on the home screen. They do not want to rebuild the whole product to get one.",
-          "This case study walks through how we approach that job with Claude Code, using an example customer portal where clients check order status, message the team and approve quotes. The goal is native iOS and Android apps that reuse the existing backend and as much of the existing code as makes sense.",
+          "Many businesses already have a web app that works: a customer portal, a booking system or an internal dashboard built in React or Next.js. Their customers keep asking for a real app with push notifications, sign in with Face ID and an icon on the home screen. They do not want to rebuild the whole product to get one.",
+          "This concept case study walks through how we approach that job with Claude Code, using an example customer portal for a fictional business where its clients check order status, message the team and approve quotes. It shows the process, not a client build. The goal is native iOS and Android apps that reuse the existing backend and as much of the existing code as makes sense.",
         ],
       },
       {
@@ -7443,7 +7443,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Step 1: Let Claude audit the web app first",
         paragraphs: [
           "Before writing any mobile code, we pointed Claude Code at the web app's repository and asked for a report, not changes: every screen, every API call, where the data types live, how authentication works and which code is tied to the browser.",
-          "The report sorted the code into three groups. Logic that can be shared as it is, such as types, validation and API clients. Logic that needs a small change, such as anything using browser storage or cookies. And screens that must be rebuilt for touch. That map became the project plan, and it was ready in an afternoon rather than a week.",
+          "The report sorted the code into three groups. Logic that can be shared as it is, such as types, validation and API clients. Logic that needs a small change, such as anything using browser storage or cookies. And screens that must be rebuilt for touch. That map becomes the project plan, and it can be ready in an afternoon rather than a week.",
         ],
         list: [
           "Share as is: data types, validation rules, formatting, API client code",

@@ -2,9 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { PROJECTS, type Project } from "@/data/content";
 
 /**
- * Portfolio covers: each one shows the thing we actually shipped for the
- * client (an app, a dashboard, an assistant, an identity) in the client's own
- * colours. Everything is sized in container units (cqw), so a cover renders
+ * Portfolio covers. A concept project gets a drawn cover of the thing it
+ * describes (an app, a dashboard, an assistant, an identity) in its own
+ * colours; a real product with a `photo` shows that image instead. Everything is sized in container units (cqw), so a cover renders
  * crisply at any size, from a card to a full-width case study hero.
  */
 
@@ -723,6 +723,10 @@ export default function ProjectCover({ slug, label }: { slug: string; label?: st
       <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: "50%", height: u(62.5), transform: "translateY(-50%)" }}>
         {Cover ? <Cover b={project.brand} /> : null}
       </div>
+      {!Cover && project.photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={project.photo} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover" />
+      )}
     </div>
   );
 }

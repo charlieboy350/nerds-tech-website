@@ -31,7 +31,7 @@ const VALUES = [
   },
   {
     title: "You are part of the team",
-    text: "Clients are not handed a ticket number. You join our team, share the same channel and the same plan, and we turn your idea into reality together. Most clients stay for years across multiple projects.",
+    text: "Clients are not handed a ticket number. You join our team, share the same channel and the same plan, and we turn your idea into reality together.",
   },
 ];
 

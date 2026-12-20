@@ -4,7 +4,6 @@ import Stats from "@/components/home/Stats";
 import Services from "@/components/home/Services";
 import Work from "@/components/home/Work";
 import Process from "@/components/home/Process";
-import Testimonials from "@/components/home/Testimonials";
 import AiIntegration from "@/components/home/AiIntegration";
 import LatestPosts from "@/components/home/LatestPosts";
 import Faq from "@/components/home/Faq";
@@ -44,7 +43,6 @@ export default function HomePage() {
       <Services />
       <Work limit={5} />
       <Process />
-      <Testimonials />
       <AiIntegration />
       <LatestPosts />
       <Faq />

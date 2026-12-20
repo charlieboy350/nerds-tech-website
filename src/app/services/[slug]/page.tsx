@@ -217,17 +217,20 @@ export default async function ServicePage({
                 <ProjectCover slug={related.slug} />
               </div>
               <div className="lg:col-span-4 lg:col-start-9">
-                <p className="text-sm font-semibold text-steel-deep">See it in a real project</p>
+                <p className="text-sm font-semibold text-steel-deep">
+                  {related.kind === "concept" ? "See it in a concept project" : "See it in our own product"}
+                </p>
                 <h2 className="t-h2 mt-4 text-balance">
-                  {related.client}: {related.title}
+                  {related.kind === "concept" ? related.title : `${related.client}: ${related.title}`}
                 </h2>
                 <p className="mt-4 text-[16px] leading-relaxed text-muted">{related.description}</p>
                 <p className="mt-6 flex items-center gap-2.5 font-medium">
                   <span className="size-2 rounded-full bg-signal ring-4 ring-signal/20" aria-hidden="true" />
                   {related.result}
+                  {related.kind === "concept" && <span className="text-muted">(fictional business)</span>}
                 </p>
                 <span className="link mt-8 inline-flex items-center gap-1.5">
-                  Read the case study <ArrowUpRight className="size-4" aria-hidden="true" />
+                  {related.kind === "concept" ? "See the concept" : "Read how we built it"} <ArrowUpRight className="size-4" aria-hidden="true" />
                 </span>
               </div>
             </Link>

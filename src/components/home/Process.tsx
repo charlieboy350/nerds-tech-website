@@ -9,7 +9,7 @@ export default function Process() {
         <SectionHeading
           tone="dark"
           title="You join our team. We turn your idea into reality."
-          sub="You sit in on planning, see every design and sign off every step, like any other member of the team. Refined over 120+ launches, so you always know what is happening and what comes next."
+          sub="You sit in on planning, see every design and sign off every step, like any other member of the team. So you always know what is happening and what comes next."
         />
 
         <ol className="mt-16 border-t border-ink-line">
