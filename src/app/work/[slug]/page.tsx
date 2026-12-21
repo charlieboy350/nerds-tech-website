@@ -244,7 +244,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </section>
 
       {/* Approach: a real sequence */}
-      <section aria-labelledby="approach-title" className="bg-ink py-20 text-paper sm:py-28">
+      <section aria-labelledby="approach-title" className="bg-deep py-20 text-paper sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="approach-title" className="t-h2">
@@ -283,7 +283,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
             <ContactButton className="btn btn-ink">
-              <span className="dot" aria-hidden="true" />
+              <span className="dot text-signal" aria-hidden="true" />
               Start a project like this
             </ContactButton>
           </div>

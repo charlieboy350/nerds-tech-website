@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 /** How a project runs: four phases on one rail. */
 export default function Process() {
   return (
-    <section aria-label="Our process" className="bg-ink py-24 text-paper sm:py-32">
+    <section aria-label="Our process" className="bg-deep py-24 text-paper sm:py-32">
       <div className="wrap">
         <SectionHeading
           tone="dark"

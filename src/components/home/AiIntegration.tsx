@@ -24,7 +24,7 @@ const STEPS = [
 /** Bringing AI into an existing product: a four-step sequence on a single line. */
 export default function AiIntegration() {
   return (
-    <section aria-label="AI codebase integration" className="bg-mist py-24 sm:py-32">
+    <section aria-label="AI codebase integration" className="bg-sunny py-24 [--color-line:#c9bc2f] sm:py-32">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -49,7 +49,7 @@ export default function AiIntegration() {
               <span
                 data-motion="node"
                 className={`relative z-10 grid size-6 place-items-center rounded-full border-2 border-ink ${
-                  i === STEPS.length - 1 ? "bg-signal" : "bg-mist"
+                  i === STEPS.length - 1 ? "bg-deep" : "bg-sunny"
                 }`}
                 aria-hidden="true"
               />

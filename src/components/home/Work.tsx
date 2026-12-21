@@ -87,7 +87,7 @@ export default function Work({
                   aria-pressed={isActive}
                   onClick={() => setActive(cat)}
                   className={`rounded-full border px-4 py-2 text-[15px] font-medium transition-colors ${
-                    isActive ? "border-ink bg-ink text-paper" : "border-line text-ink hover:border-ink"
+                    isActive ? "border-ink bg-deep text-paper" : "border-line text-ink hover:border-ink"
                   }`}
                 >
                   {cat}

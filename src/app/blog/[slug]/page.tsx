@@ -154,7 +154,7 @@ export default async function BlogPostPage({
               </section>
             ))}
 
-            <section className="mb-16 rounded-[var(--radius-card)] bg-ink p-8 text-paper sm:p-10">
+            <section className="mb-16 rounded-[var(--radius-card)] bg-deep p-8 text-paper sm:p-10">
               <h2 className="t-h3">{post.closingHeading}</h2>
               <div className="mt-4 space-y-4 text-[16px] leading-relaxed text-on-ink">
                 {post.closingParagraphs.map((para, j) => (

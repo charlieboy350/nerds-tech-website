@@ -147,7 +147,7 @@ export default function DigitalBrandingPage() {
       >
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <ContactButton className="btn btn-ink">
-            <span className="dot" aria-hidden="true" />
+            <span className="dot text-signal" aria-hidden="true" />
             Start a branding project
           </ContactButton>
           <a href="#included" className="btn btn-line">
@@ -233,7 +233,7 @@ export default function DigitalBrandingPage() {
       </section>
 
       {/* Deliverables */}
-      <section aria-labelledby="deliverables-title" className="bg-ink py-20 text-paper sm:py-28">
+      <section aria-labelledby="deliverables-title" className="bg-deep py-20 text-paper sm:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="deliverables-title" className="t-h2 text-balance">

@@ -6,30 +6,33 @@
  * only graphic device: nodes (circles) and edges (thin lines) carry structure
  * wherever things genuinely connect. Everything else stays quiet.
  *
- * paper  #FFFDF3  the palette's cream, thinned to a page colour
- * mist   #FAEB95  cream at full strength, for highlighted sections
- * ink    #33121F  deep plum, text and dark sections
- * signal #90DCCA  mint, nodes and highlights on dark
- * steel  #E65747  coral, accents; steel-deep for text-size links on paper
- * amber  #F5C46B  where the wires start; they run from amber to coral
+ * deep   #006199  the brand blue: dark sections, main buttons (steel is the
+ *                 same blue as an accent; steel-deep is for text-size links)
+ * sky    #8ACFF8  where the wires start; they run from sky to deep
+ * sunny  #F4EB6C  highlighted sections
+ * signal #FFD444  gold: nodes, highlights and buttons on dark
+ * paper  #F7FBFF  sky thinned to a page colour; mist is one step stronger
+ * ink    #042C45  text
  */
 @theme {
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #fffdf3;
-  --color-mist: #faeb95;
-  --color-line: #e2ca80;
-  --color-muted: #6b4650;
-  --color-ink: #33121f;
-  --color-ink-soft: #451a2b;
-  --color-ink-line: #5f3040;
-  --color-on-ink: #dfc4c4;
-  --color-signal: #90dcca;
-  --color-steel: #e65747;
-  --color-steel-deep: #b0382b;
-  --color-amber: #f5c46b;
-  --color-prose: #4d2a35;
+  --color-paper: #f7fbff;
+  --color-mist: #dcf0fd;
+  --color-line: #bcd9eb;
+  --color-muted: #3d5f75;
+  --color-ink: #042c45;
+  --color-ink-soft: #00507f;
+  --color-ink-line: #3b8fbd;
+  --color-on-ink: #d8edfb;
+  --color-signal: #ffd444;
+  --color-steel: #006199;
+  --color-steel-deep: #005585;
+  --color-sky: #8acff8;
+  --color-deep: #006199;
+  --color-sunny: #f4eb6c;
+  --color-prose: #1e4358;
 
   --radius-card: 1.25rem;
 }
@@ -117,13 +120,12 @@ h1, h2, h3, h4,
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-/* Coral with ink text: white on this coral is too faint to read. */
 .btn-ink {
-  background: var(--color-steel);
-  color: var(--color-ink);
+  background: var(--color-deep);
+  color: var(--color-paper);
 }
 .btn-ink:hover {
-  background: var(--color-amber);
+  background: var(--color-ink);
 }
 .btn-signal {
   background: var(--color-signal);
@@ -359,7 +361,7 @@ h1, h2, h3, h4,
 }
 .nf-socket {
   r: calc(var(--nf-node) * 1.5);
-  fill: var(--color-ink);
+  fill: var(--color-deep);
   stroke: var(--color-signal);
   stroke-width: 3px;
   transform-box: fill-box;

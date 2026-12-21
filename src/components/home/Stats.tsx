@@ -3,9 +3,9 @@ import { STATS } from "@/data/content";
 /** Quiet proof row: figures set in type, no counters. */
 export default function Stats({ tone = "light" }: { tone?: "light" | "dark" }) {
   const dark = tone === "dark";
-  const cell = dark ? "bg-ink" : "bg-paper";
+  const cell = dark ? "bg-deep" : "bg-paper";
   return (
-    <section aria-label="Studio in numbers" className={dark ? "bg-ink text-paper" : ""}>
+    <section aria-label="Studio in numbers" className={dark ? "bg-deep text-paper" : ""}>
       <div className="wrap">
         <dl
           className={`grid grid-cols-2 gap-px border-y lg:grid-cols-4 ${

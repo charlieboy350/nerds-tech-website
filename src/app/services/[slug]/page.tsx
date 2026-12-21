@@ -126,7 +126,7 @@ export default async function ServicePage({
               <p className="t-lede mt-6 max-w-2xl text-muted">{service.long}</p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <ContactButton className="btn btn-ink">
-                  <span className="dot" aria-hidden="true" />
+                  <span className="dot text-signal" aria-hidden="true" />
                   Start a project
                 </ContactButton>
                 <Link href="/services" className="btn btn-line">
@@ -135,7 +135,7 @@ export default async function ServicePage({
               </div>
             </div>
 
-            <aside className="rounded-[var(--radius-card)] bg-ink p-8 text-paper lg:col-span-4 lg:col-start-9 lg:self-start">
+            <aside className="rounded-[var(--radius-card)] bg-deep p-8 text-paper lg:col-span-4 lg:col-start-9 lg:self-start">
               <h2 className="font-semibold">What you get</h2>
               <ul className="rail mt-5 space-y-3">
                 {service.deliverables.map((d) => (

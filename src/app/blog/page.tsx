@@ -64,7 +64,7 @@ export default function BlogPage() {
         {featured && (
           <Link
             href={`/blog/${featured.slug}`}
-            className="group mt-16 grid gap-8 rounded-[var(--radius-card)] bg-ink p-8 text-paper sm:p-12 lg:grid-cols-12"
+            className="group mt-16 grid gap-8 rounded-[var(--radius-card)] bg-deep p-8 text-paper sm:p-12 lg:grid-cols-12"
           >
             <div className="lg:col-span-8">
               <p className="flex items-center gap-2 text-sm font-semibold text-signal">

@@ -6,7 +6,7 @@ import { TEAM_PHOTOS } from "@/data/photos";
 /** Closing section: the form, with direct lines beside it. */
 export default function ContactSection() {
   return (
-    <section aria-label="Contact" id="contact" className="bg-ink py-24 text-paper sm:py-32">
+    <section aria-label="Contact" id="contact" className="bg-deep py-24 text-paper sm:py-32">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="t-h2 text-balance">Tell us what you are building.</h2>

@@ -50,8 +50,8 @@ export default function Unplugged404() {
       >
         <defs>
           <linearGradient id="nf-current" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={VIEW.width} y2="0">
-            <stop offset="0" stopColor="var(--color-amber)" />
-            <stop offset="1" stopColor="var(--color-steel)" />
+            <stop offset="0" stopColor="var(--color-sky)" />
+            <stop offset="1" stopColor="var(--color-paper)" />
           </linearGradient>
         </defs>
 

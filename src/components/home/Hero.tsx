@@ -19,7 +19,7 @@ export default function Hero() {
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ContactButton className="btn btn-ink">
-              <span className="dot" aria-hidden="true" />
+              <span className="dot text-signal" aria-hidden="true" />
               Start a project
             </ContactButton>
             <Link href="/work" className="btn btn-line">

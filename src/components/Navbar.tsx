@@ -157,7 +157,7 @@ function ServicesMenu({
       <div
         aria-hidden="true"
         onMouseEnter={onClose}
-        className={`fixed inset-x-0 top-[4.5rem] bottom-0 -z-10 bg-ink/25 transition-opacity duration-200 ${
+        className={`fixed inset-x-0 top-[4.5rem] bottom-0 -z-10 bg-deep/25 transition-opacity duration-200 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />

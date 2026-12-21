@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="overflow-x-clip border-b border-ink-line bg-ink pt-28 pb-16 text-paper sm:pt-32 sm:pb-20" aria-label="Page not found">
+    <section className="overflow-x-clip border-b border-ink-line bg-deep pt-28 pb-16 text-paper sm:pt-32 sm:pb-20" aria-label="Page not found">
       <div className="wrap">
         <div className="mx-auto max-w-[60rem]">
           <Unplugged404 />

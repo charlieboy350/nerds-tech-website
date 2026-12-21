@@ -81,9 +81,9 @@ export default function FlatSelect({ id, name, options, placeholder, tone = "dar
                     selected
                       ? dark
                         ? "bg-signal text-ink"
-                        : "bg-ink text-paper"
+                        : "bg-deep text-paper"
                       : dark
-                        ? "text-paper hover:bg-ink"
+                        ? "text-paper hover:bg-deep"
                         : "text-ink hover:bg-mist"
                   }`}
                 >

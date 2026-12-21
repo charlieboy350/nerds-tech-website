@@ -52,7 +52,7 @@ export default function ContactModal() {
             transition={{ duration: 0.2 }}
             onClick={closeContact}
             aria-hidden="true"
-            className="absolute inset-0 bg-ink/70"
+            className="absolute inset-0 bg-deep/70"
           />
 
           {/* Scroll container — clicks on the empty area close the modal */}

@@ -8,7 +8,7 @@ import { servicePhoto } from "@/data/photos";
 /** The twelve services, organised as the four branches of the network. */
 export default function Services() {
   return (
-    <section aria-label="Services" className="bg-ink py-24 text-paper sm:py-32">
+    <section aria-label="Services" className="bg-deep py-24 text-paper sm:py-32">
       <div className="wrap">
         <SectionHeading
           tone="dark"

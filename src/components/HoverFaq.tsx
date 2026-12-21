@@ -30,7 +30,7 @@ export default function HoverFaq({ faqs, idPrefix = "faq" }: { faqs: HoverFaqEnt
                 <span className="text-lg font-semibold leading-snug tracking-tight sm:text-xl">{faq.q}</span>
                 <span
                   className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border transition-colors ${
-                    open ? "border-ink bg-ink text-paper" : "border-line text-ink"
+                    open ? "border-ink bg-deep text-paper" : "border-line text-ink"
                   }`}
                   aria-hidden="true"
                 >

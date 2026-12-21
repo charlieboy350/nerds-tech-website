@@ -16,7 +16,7 @@ const SOCIAL_ICONS = [
 
 export default function Footer() {
   return (
-    <footer className="-mt-px bg-ink text-paper">
+    <footer className="-mt-px bg-deep text-paper">
       <div className="wrap">
         <FooterCta>
         <div className="grid gap-10 pt-20 pb-16 sm:pt-24 lg:grid-cols-[1fr_auto] lg:items-end">
