@@ -303,7 +303,7 @@ h1, h2, h3, h4,
   }
 }
 
-/* ---------- 404: the unplugged network ---------- */
+/* ---------- The living network: 404 page and homepage map ---------- */
 .nf-lattice {
   --nf-edge: 6px;
   --nf-node: 10.5px;
@@ -406,4 +406,60 @@ h1, h2, h3, h4,
   50% {
     transform: scale(1.35);
   }
+}
+
+/* Homepage map: the same parts, drawn on paper. */
+.net-map {
+  --nf-edge: 4px;
+  --nf-node: 9px;
+}
+.net-map .edge {
+  stroke: url(#net-current);
+  stroke-width: 3.5;
+  transition: stroke-width 0.2s ease;
+}
+.net-map .edge-x {
+  stroke-width: 2;
+}
+.net-map.is-connected .edge:not(.edge-x) {
+  stroke-width: 4.5;
+}
+.net-map .edge.is-on {
+  stroke: var(--color-steel-deep);
+  stroke-width: 5.5;
+}
+.net-map .nf-pulse {
+  fill: var(--color-ink);
+}
+.net-map .nf-spark {
+  fill: var(--color-steel);
+}
+.net-map .nf-socket {
+  fill: var(--color-paper);
+  stroke: var(--color-steel);
+}
+.net-map:not(.is-loose) .nf-socket {
+  animation: none;
+}
+.net-map .nf-plug:focus-visible .nf-plug-ring {
+  stroke: var(--color-ink);
+}
+.net-you {
+  font-size: 17px;
+  fill: var(--color-ink);
+}
+@media (max-width: 639px) {
+  .net-map {
+    --nf-node: 11px;
+  }
+  .net-you {
+    font-size: 26px;
+  }
+}
+/* Labels keep a paper-coloured edge so lines never run through the words. */
+.net-map text {
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }

@@ -3,21 +3,10 @@
  * All coordinates are in the drawing's own 1000 x 440 space.
  */
 
-export type Group = "first" | "zero" | "last" | "lead" | "out";
+import type { NetworkEdge, NetworkNode } from "@/components/brand/network-engine";
 
-export interface LatticeNode {
+interface LatticeNode extends NetworkNode {
   id: string;
-  x: number;
-  y: number;
-  group: Group;
-  /** Off-canvas ends of the cable: they hold a line but show no node. */
-  hidden?: boolean;
-}
-
-export interface LatticeEdge {
-  a: number;
-  b: number;
-  group: Group;
 }
 
 export const VIEW = { width: 1000, height: 440 };
@@ -34,51 +23,51 @@ const FOUR_EDGES =
   "AB BC CD DQ QR RE EF FG GH HI IJ JK KL LM MA NO OP PN AP BP CP CN DN DE NH NE HE HF DR OI OJ OK OL LP MP ON IN";
 
 const nodes: LatticeNode[] = [];
-const edges: LatticeEdge[] = [];
+const edges: NetworkEdge[] = [];
 const at = new Map<string, number>();
 
-function addNode(id: string, x: number, y: number, group: Group, hidden = false) {
+function addNode(id: string, x: number, y: number, loose = false, hidden = false) {
   at.set(id, nodes.length);
-  nodes.push({ id, x, y, group, hidden });
+  nodes.push({ id, x, y, loose, hidden });
 }
 
-function addEdge(a: string, b: string, group: Group) {
-  edges.push({ a: at.get(a)!, b: at.get(b)!, group });
+function addEdge(a: string, b: string, loose = false) {
+  edges.push({ a: at.get(a)!, b: at.get(b)!, loose });
 }
 
-function addFour(prefix: string, x0: number, group: Group) {
-  for (const [k, [x, y]] of Object.entries(FOUR)) addNode(prefix + k, x0 + x, TOP + y, group);
+function addFour(prefix: string, x0: number, loose = false) {
+  for (const [k, [x, y]] of Object.entries(FOUR)) addNode(prefix + k, x0 + x, TOP + y, loose);
   for (const pair of FOUR_EDGES.split(" ")) {
-    if (pair[0] !== pair[1]) addEdge(prefix + pair[0], prefix + pair[1], group);
+    if (pair[0] !== pair[1]) addEdge(prefix + pair[0], prefix + pair[1], loose);
   }
 }
 
 // The cable arrives from the left edge of the screen and leaves on the right.
-addNode("in", -1600, TOP + 246, "lead", true);
-addFour("a", 40, "first");
+addNode("in", -1600, TOP + 246, false, true);
+addFour("a", 40);
 
 const ZERO = { x: 497, y: TOP + 183 };
 const RING = 10;
 for (let i = 0; i < RING; i++) {
   const t = (i / RING) * Math.PI * 2;
   // Rounded to keep server and browser markup identical.
-  addNode(`o${i}`, Math.round(ZERO.x + 127 * Math.cos(t)), Math.round(ZERO.y + 186 * Math.sin(t)), "zero");
-  addNode(`i${i}`, Math.round(ZERO.x + 55 * Math.cos(t + 0.31)), Math.round(ZERO.y + 108 * Math.sin(t + 0.31)), "zero");
+  addNode(`o${i}`, Math.round(ZERO.x + 127 * Math.cos(t)), Math.round(ZERO.y + 186 * Math.sin(t)));
+  addNode(`i${i}`, Math.round(ZERO.x + 55 * Math.cos(t + 0.31)), Math.round(ZERO.y + 108 * Math.sin(t + 0.31)));
 }
 for (let i = 0; i < RING; i++) {
   const n = (i + 1) % RING;
-  addEdge(`o${i}`, `o${n}`, "zero");
-  addEdge(`i${i}`, `i${n}`, "zero");
-  addEdge(`o${i}`, `i${i}`, "zero");
-  addEdge(`o${n}`, `i${i}`, "zero");
+  addEdge(`o${i}`, `o${n}`);
+  addEdge(`i${i}`, `i${n}`);
+  addEdge(`o${i}`, `i${i}`);
+  addEdge(`o${n}`, `i${i}`);
 }
 
-addFour("b", 716, "last");
-addNode("end", 2600, TOP + 246, "out", true);
+addFour("b", 716, true);
+addNode("end", 2600, TOP + 246, true, true);
 
-addEdge("in", "aJ", "lead");
-addEdge("aQ", "o5", "lead");
-addEdge("bR", "end", "out");
+addEdge("in", "aJ");
+addEdge("aQ", "o5");
+addEdge("bR", "end", true);
 
 export const NODES = nodes;
 export const EDGES = edges;
