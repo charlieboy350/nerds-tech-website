@@ -43,10 +43,11 @@ export default function AiIntegration() {
         </div>
 
         <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
-          <span className="absolute left-0 right-0 top-[11px] hidden h-px bg-line md:block" aria-hidden="true" />
+          <span data-motion="wire" className="absolute left-0 right-0 top-[11px] hidden h-px bg-line md:block" aria-hidden="true" />
           {STEPS.map((step, i) => (
             <li key={step.title} className="relative grid grid-cols-[auto_1fr] gap-x-5 md:block">
               <span
+                data-motion="node"
                 className={`relative z-10 grid size-6 place-items-center rounded-full border-2 border-ink ${
                   i === STEPS.length - 1 ? "bg-signal" : "bg-mist"
                 }`}

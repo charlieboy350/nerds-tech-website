@@ -20,6 +20,7 @@ export default function Process() {
             >
               <div className="flex items-center gap-4 md:col-span-4">
                 <span
+                  data-motion="node"
                   className={`grid size-12 shrink-0 place-items-center rounded-full border text-lg font-semibold ${
                     i === PROCESS.length - 1 ? "border-signal bg-signal text-ink" : "border-ink-line text-paper"
                   }`}

@@ -33,7 +33,7 @@ export function KindLabel({ project }: { project: Project }) {
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative">
-      <div className="relative aspect-[16/11] overflow-hidden rounded-[var(--radius-card)]">
+      <div data-motion="cover" className="relative aspect-[16/11] overflow-hidden rounded-[var(--radius-card)]">
         <ProjectCover slug={project.slug} />
       </div>
       <p className="mt-6 text-sm font-semibold text-steel-deep">
@@ -100,7 +100,7 @@ export default function Work({
 
         {feature && (
           <article className={`group relative grid gap-8 lg:grid-cols-12 lg:items-end ${showHeading ? "mt-16" : "mt-10"}`}>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] lg:col-span-8">
+            <div data-motion="cover" className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] lg:col-span-8">
               <ProjectCover slug={feature.slug} />
             </div>
             <div className="lg:col-span-4">

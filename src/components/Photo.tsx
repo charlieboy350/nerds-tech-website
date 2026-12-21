@@ -21,7 +21,7 @@ export default function Photo({
   rounded?: boolean;
 }) {
   const img = (
-    <div className={`relative overflow-hidden bg-mist ${rounded ? "rounded-[var(--radius-card)]" : ""} ${className}`}>
+    <div data-motion="cover" className={`relative overflow-hidden bg-mist ${rounded ? "rounded-[var(--radius-card)]" : ""} ${className}`}>
       <Image
         src={photo.src}
         alt={photo.alt}

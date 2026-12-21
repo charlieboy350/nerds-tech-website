@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/data/content";
 import { CLUSTERS, SHORT_NAMES, clusterOf } from "@/data/clusters";
-import { PULSES, SPARKS, runNetwork, type NetworkNode, type Phase } from "@/components/brand/network-engine";
+import { PULSES, SPARKS, runNetwork, type NetworkNode, type Phase, type Point3 } from "@/components/brand/network-engine";
 
 type Pt = { x: number; y: number };
 
@@ -43,14 +43,46 @@ const CROSS: [string, string][] = [
 /** Where the visitor joins: the socket for the team's loose cable. */
 const YOU: Pt = { x: 484, y: 316 };
 
+/**
+ * How far each node stands in front of (or behind) the team, for the 3D view.
+ * Chosen so that labels stay clear of each other as the map sways.
+ */
+const DEPTH: Record<string, number> = {
+  automate: 105,
+  build: 110,
+  brand: -95,
+  grow: 110,
+  you: -80,
+  "ai-automation": 210,
+  "ai-chat-support": 195,
+  "ai-codebase-integration": 145,
+  "web-design-development": 205,
+  "mobile-app-development": -130,
+  "logo-design": -170,
+  branding: -200,
+  "motion-graphics": -110,
+  "content-writing": -210,
+  seo: 195,
+  "aeo-integration": -175,
+  "social-media-marketing": -120,
+};
+
+/** An even scatter of dots on a globe around the network; it makes the turning visible. */
+const SHELL: Point3[] = Array.from({ length: 130 }, (_, i) => {
+  const y = 1 - (2 * (i + 0.5)) / 130;
+  const ring = Math.sqrt(1 - y * y);
+  const angle = i * Math.PI * (3 - Math.sqrt(5));
+  return { x: 300 * ring * Math.cos(angle), y: 300 * y, z: 300 * ring * Math.sin(angle) };
+});
+
 // The same network as data, for the animation. Order matters: nodes are
 // looked up by index, and edges are drawn in this order.
 const NODE_IDS = ["hub", ...CLUSTERS.map((c) => c.id), ...SERVICES.filter((s) => SERVICE_PTS[s.slug]).map((s) => s.slug), "you"];
 const nodeIndex = (id: string) => NODE_IDS.indexOf(id);
 const NODES: NetworkNode[] = NODE_IDS.map((id) => {
   if (id === "hub") return HUB;
-  if (id === "you") return { ...YOU, loose: true };
-  return CLUSTER_PTS[id] ?? SERVICE_PTS[id];
+  if (id === "you") return { ...YOU, z: DEPTH.you, loose: true };
+  return { ...(CLUSTER_PTS[id] ?? SERVICE_PTS[id]), z: DEPTH[id] };
 });
 
 interface MapEdge {
@@ -71,7 +103,8 @@ const EDGES: MapEdge[] = [
  * The brand's centrepiece: all twelve services drawn as one network around
  * the team. Pointing at (or tabbing to) a node lights its path to the hub
  * and shows what that service does. The nodes give way to the cursor, and the
- * team's loose cable can be plugged into "You".
+ * team's loose cable can be plugged into "You". The whole map stands in 3D and
+ * can be dragged round.
  */
 export default function NetworkMap() {
   const [active, setActive] = useState<string | null>(null);
@@ -87,9 +120,10 @@ export default function NetworkMap() {
       edges: EDGES,
       anchor: nodeIndex("hub"),
       socket: nodeIndex("you"),
-      cable: 180,
+      cable: 190,
       // Gentle, because most of these nodes are links to click.
       push: 1100,
+      shell: SHELL,
       onPhase: setPhase,
     });
     pressRef.current = network.press;
@@ -117,7 +151,21 @@ export default function NetworkMap() {
             <stop offset="0" stopColor="var(--color-signal)" />
             <stop offset="1" stopColor="var(--color-steel)" />
           </linearGradient>
+          {[
+            { id: "net-pearl", from: "#ffffff", to: "#c3d1ea" },
+            { id: "net-lit", from: "#c9f2fc", to: "#2ea9cd" },
+            { id: "net-deep", from: "#4b69b3", to: "#0a1430" },
+          ].map((ball) => (
+            <radialGradient key={ball.id} id={ball.id} cx="0.36" cy="0.3" r="0.75">
+              <stop offset="0" stopColor={ball.from} />
+              <stop offset="1" stopColor={ball.to} />
+            </radialGradient>
+          ))}
         </defs>
+
+        {SHELL.map((_, i) => (
+          <circle key={i} data-shell cx={HUB.x} cy={HUB.y} r={1} fill="var(--color-steel)" style={{ opacity: 0 }} aria-hidden="true" />
+        ))}
 
         {EDGES.map((e, i) => {
           const on = active !== null && (e.slugs?.includes(active) || (e.cluster !== undefined && e.cluster === activeCluster));
@@ -155,10 +203,10 @@ export default function NetworkMap() {
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={6}
+                r={8}
                 className="node"
                 style={{ animationDelay: popDelay(ci) }}
-                fill={on ? "var(--color-steel)" : "var(--color-ink)"}
+                fill={on ? "url(#net-lit)" : "url(#net-deep)"}
               />
               <text
                 x={p.x}
@@ -194,12 +242,12 @@ export default function NetworkMap() {
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={on ? 14 : 10}
+                r={on ? 16 : 12}
                 className="node"
                 style={{ animationDelay: popDelay(CLUSTERS.length + si), transition: "r 0.15s ease" }}
-                fill={on ? "var(--color-signal)" : "var(--color-paper)"}
+                fill={on ? "url(#net-lit)" : "url(#net-pearl)"}
                 stroke="var(--color-ink)"
-                strokeWidth={2}
+                strokeWidth={1.5}
               />
               <text
                 x={p.x}
@@ -220,7 +268,7 @@ export default function NetworkMap() {
         {/* the team, at the centre */}
         <g data-node={0}>
           <g className="node" style={{ animationDelay: "0s" }}>
-            <circle cx={HUB.x} cy={HUB.y} r={46} fill="var(--color-ink)" />
+            <circle cx={HUB.x} cy={HUB.y} r={46} fill="url(#net-deep)" />
             <image href="/brand/mark-dark.png" x={HUB.x - 24} y={HUB.y - 25} width={48} height={50} />
           </g>
         </g>
@@ -264,7 +312,7 @@ export default function NetworkMap() {
           <p className="max-w-md text-[15px] leading-snug text-muted">
             {phase === "connected"
               ? "You’re plugged in. One team in the middle, and all twelve services within reach."
-              : "Twelve services, one team in the middle. Point at any node to see what it does, or plug the loose cable into “You” to join."}
+              : "Twelve services, one team. Drag to turn it, point at a node to see what it does, or plug the cable into “You”."}
           </p>
         )}
       </div>

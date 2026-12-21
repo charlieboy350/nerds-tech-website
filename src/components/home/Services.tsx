@@ -21,8 +21,8 @@ export default function Services() {
             <div key={cluster.id}>
               <Photo photo={servicePhoto(cluster.slugs[0])} className="mb-8 aspect-[4/3]" sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" />
               <div className="flex items-center gap-3">
-                <span className="size-3 rounded-full bg-signal" aria-hidden="true" />
-                <span className="h-px flex-1 bg-ink-line" aria-hidden="true" />
+                <span data-motion="node" className="size-3 rounded-full bg-signal" aria-hidden="true" />
+                <span data-motion="wire" className="h-px flex-1 bg-ink-line" aria-hidden="true" />
               </div>
               <h3 className="t-h3 mt-5">{cluster.name}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-on-ink">{cluster.line}</p>

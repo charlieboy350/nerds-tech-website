@@ -412,17 +412,24 @@ h1, h2, h3, h4,
 .net-map {
   --nf-edge: 4px;
   --nf-node: 9px;
+  cursor: grab;
+  /* Sideways drags turn the map; up and down still scrolls the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+.net-map:active {
+  cursor: grabbing;
 }
 .net-map .edge {
   stroke: url(#net-current);
-  stroke-width: 3.5;
+  stroke-width: calc(3.5px * var(--near, 1));
   transition: stroke-width 0.2s ease;
 }
 .net-map .edge-x {
   stroke-width: 2;
 }
 .net-map.is-connected .edge:not(.edge-x) {
-  stroke-width: 4.5;
+  stroke-width: calc(4.5px * var(--near, 1));
 }
 .net-map .edge.is-on {
   stroke: var(--color-steel-deep);

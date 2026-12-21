@@ -8,6 +8,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { ContactModalProvider } from "@/components/contact/ContactModalContext";
 import ContactModal from "@/components/contact/ContactModal";
 import BackToTop from "@/components/BackToTop";
+import ScrollMotion from "@/components/ScrollMotion";
 import PageTransition from "@/components/PageTransition";
 import { SITE } from "@/site";
 import { SERVICES } from "@/data/content";
@@ -209,6 +210,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ContactModal />
         <BackToTop />
         <PageTransition />
+        <ScrollMotion />
         </ContactModalProvider>
       </body>
     </html>
