@@ -22,10 +22,10 @@ function destinationOf(e: MouseEvent): URL | null {
 }
 
 /**
- * Moves between pages through the brand lattice: nodes and edges spread over
- * the old page and open onto the new one (styles in globals.css). Browsers
- * without view transitions, and people who prefer less motion, get the
- * normal instant navigation. So do the browser's own back and forward.
+ * Softly crossfades between pages while the header stays still (styles in
+ * globals.css). Browsers without view transitions, and people who prefer
+ * less motion, get the normal instant navigation. So do the browser's own
+ * back and forward.
  */
 export default function PageTransition() {
   const router = useRouter();
