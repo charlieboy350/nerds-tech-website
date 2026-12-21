@@ -2,13 +2,14 @@ import Image from "next/image";
 
 /**
  * The original NerdsTech logo (lattice "N" plus NERDSTECH wordmark),
- * recoloured to the brand palette:
- * - tone "ink", for light backgrounds: ink to steel-deep
- * - tone "paper", for dark backgrounds: signal to steel
+ * recoloured to the brand palette (new file names, so cached copies of the old
+ * colours are never served):
+ * - tone "ink", for light backgrounds: plum to coral
+ * - tone "paper", for dark backgrounds: mint to amber
  */
 
-const WORDMARK = { ink: "/brand/logo.png", paper: "/brand/logo-dark.png", width: 1477, height: 315 };
-const MARK = { ink: "/brand/mark.png", paper: "/brand/mark-dark.png", width: 300, height: 315 };
+const WORDMARK = { ink: "/brand/logo-coral.png", paper: "/brand/logo-dark-coral.png", width: 1477, height: 315 };
+const MARK = { ink: "/brand/mark-coral.png", paper: "/brand/mark-dark-coral.png", width: 300, height: 315 };
 
 type Tone = "ink" | "paper";
 

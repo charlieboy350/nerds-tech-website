@@ -144,7 +144,7 @@ export default async function BlogPostPage({
                 {section.list && section.list.length > 0 && (
                   <ul className="mt-6 space-y-3 border-l-2 border-line pl-6">
                     {section.list.map((item, j) => (
-                      <li key={j} className="relative text-[1.05rem] leading-relaxed text-[#2b3858]">
+                      <li key={j} className="relative text-[1.05rem] leading-relaxed text-prose">
                         <span className="absolute -left-[1.85rem] top-[0.6rem] size-2.5 rounded-full bg-steel" aria-hidden="true" />
                         {item}
                       </li>

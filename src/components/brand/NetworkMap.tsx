@@ -148,13 +148,13 @@ export default function NetworkMap() {
       >
         <defs>
           <linearGradient id="net-current" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="590" y2="0">
-            <stop offset="0" stopColor="var(--color-signal)" />
+            <stop offset="0" stopColor="var(--color-amber)" />
             <stop offset="1" stopColor="var(--color-steel)" />
           </linearGradient>
           {[
-            { id: "net-pearl", from: "#ffffff", to: "#c3d1ea" },
-            { id: "net-lit", from: "#c9f2fc", to: "#2ea9cd" },
-            { id: "net-deep", from: "#4b69b3", to: "#0a1430" },
+            { id: "net-pearl", from: "#ffffff", to: "#f5c46b" },
+            { id: "net-lit", from: "#e3f9f3", to: "#4fbfa6" },
+            { id: "net-deep", from: "#8f3247", to: "#33121f" },
           ].map((ball) => (
             <radialGradient key={ball.id} id={ball.id} cx="0.36" cy="0.3" r="0.75">
               <stop offset="0" stopColor={ball.from} />
@@ -254,7 +254,7 @@ export default function NetworkMap() {
                 y={above ? p.y - 20 : p.y + 32}
                 textAnchor="middle"
                 className={`hidden text-[17px] sm:block ${on ? "font-bold" : "font-medium"}`}
-                fill={dim ? "#8a97b5" : "var(--color-ink)"}
+                fill={dim ? "#8f6f76" : "var(--color-ink)"}
               >
                 {SHORT_NAMES[s.slug]}
               </text>
@@ -269,7 +269,7 @@ export default function NetworkMap() {
         <g data-node={0}>
           <g className="node" style={{ animationDelay: "0s" }}>
             <circle cx={HUB.x} cy={HUB.y} r={46} fill="url(#net-deep)" />
-            <image href="/brand/mark-dark.png" x={HUB.x - 24} y={HUB.y - 25} width={48} height={50} />
+            <image href="/brand/mark-dark-coral.png" x={HUB.x - 24} y={HUB.y - 25} width={48} height={50} />
           </g>
         </g>
 

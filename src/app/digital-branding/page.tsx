@@ -147,7 +147,7 @@ export default function DigitalBrandingPage() {
       >
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <ContactButton className="btn btn-ink">
-            <span className="dot text-signal" aria-hidden="true" />
+            <span className="dot" aria-hidden="true" />
             Start a branding project
           </ContactButton>
           <a href="#included" className="btn btn-line">

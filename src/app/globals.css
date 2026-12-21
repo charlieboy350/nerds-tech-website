@@ -6,26 +6,30 @@
  * only graphic device: nodes (circles) and edges (thin lines) carry structure
  * wherever things genuinely connect. Everything else stays quiet.
  *
- * paper  #F4F7FC  cool drafting white, the default ground
- * ink    #0A1430  deep navy, text and dark sections
- * signal #49C6E7  logo cyan, nodes and highlights on dark
- * steel  #5C7CBF  logo blue, accents; steel-deep for text-size links on paper
+ * paper  #FFFDF3  the palette's cream, thinned to a page colour
+ * mist   #FAEB95  cream at full strength, for highlighted sections
+ * ink    #33121F  deep plum, text and dark sections
+ * signal #90DCCA  mint, nodes and highlights on dark
+ * steel  #E65747  coral, accents; steel-deep for text-size links on paper
+ * amber  #F5C46B  where the wires start; they run from amber to coral
  */
 @theme {
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f4f7fc;
-  --color-mist: #e8eef8;
-  --color-line: #d2dcec;
-  --color-muted: #4a5878;
-  --color-ink: #0a1430;
-  --color-ink-soft: #15224a;
-  --color-ink-line: #26355f;
-  --color-on-ink: #aab7d6;
-  --color-signal: #49c6e7;
-  --color-steel: #5c7cbf;
-  --color-steel-deep: #3b5aa0;
+  --color-paper: #fffdf3;
+  --color-mist: #faeb95;
+  --color-line: #e2ca80;
+  --color-muted: #6b4650;
+  --color-ink: #33121f;
+  --color-ink-soft: #451a2b;
+  --color-ink-line: #5f3040;
+  --color-on-ink: #dfc4c4;
+  --color-signal: #90dcca;
+  --color-steel: #e65747;
+  --color-steel-deep: #b0382b;
+  --color-amber: #f5c46b;
+  --color-prose: #4d2a35;
 
   --radius-card: 1.25rem;
 }
@@ -113,12 +117,13 @@ h1, h2, h3, h4,
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
+/* Coral with ink text: white on this coral is too faint to read. */
 .btn-ink {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-steel);
+  color: var(--color-ink);
 }
 .btn-ink:hover {
-  background: var(--color-steel-deep);
+  background: var(--color-amber);
 }
 .btn-signal {
   background: var(--color-signal);
@@ -230,7 +235,7 @@ h1, h2, h3, h4,
 .prose-nt p {
   font-size: 1.075rem;
   line-height: 1.75;
-  color: #2b3858;
+  color: var(--color-prose);
 }
 .prose-nt p + p {
   margin-top: 1.15rem;

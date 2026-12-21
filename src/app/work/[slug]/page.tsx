@@ -283,7 +283,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
             <ContactButton className="btn btn-ink">
-              <span className="dot text-signal" aria-hidden="true" />
+              <span className="dot" aria-hidden="true" />
               Start a project like this
             </ContactButton>
           </div>

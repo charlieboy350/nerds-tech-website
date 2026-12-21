@@ -126,7 +126,7 @@ export default async function ServicePage({
               <p className="t-lede mt-6 max-w-2xl text-muted">{service.long}</p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <ContactButton className="btn btn-ink">
-                  <span className="dot text-signal" aria-hidden="true" />
+                  <span className="dot" aria-hidden="true" />
                   Start a project
                 </ContactButton>
                 <Link href="/services" className="btn btn-line">

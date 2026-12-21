@@ -53,7 +53,7 @@ export default function LegalPage({
               {section.list && (
                 <ul className="mt-5 space-y-3 border-l-2 border-line pl-6">
                   {section.list.map((item, i) => (
-                    <li key={i} className="relative text-[1.05rem] leading-relaxed text-[#2b3858]">
+                    <li key={i} className="relative text-[1.05rem] leading-relaxed text-prose">
                       <span className="absolute -left-[1.85rem] top-[0.6rem] size-2.5 rounded-full bg-steel" aria-hidden="true" />
                       {item}
                     </li>
