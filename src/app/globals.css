@@ -463,3 +463,78 @@ h1, h2, h3, h4,
   stroke-width: 6px;
   stroke-linejoin: round;
 }
+
+/* ---------- Page transitions: through the lattice ---------- */
+/*
+ * Two copies of one lattice mask. The first cuts the old page away, the
+ * second follows a beat later and lets the new page in; the logo's gradient
+ * shows in the gap between them. --cut is the node radius, --rail half the
+ * thickness of the edges.
+ */
+@property --cut {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rail {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+/* Direct child only: some pages have a <header> of their own. */
+.is-changing-page body > header {
+  view-transition-name: site-header;
+}
+::view-transition {
+  pointer-events: none;
+}
+.is-changing-page::view-transition-group(root) {
+  background: linear-gradient(100deg, var(--color-signal), var(--color-steel));
+}
+.is-changing-page::view-transition-old(root),
+.is-changing-page::view-transition-new(root) {
+  --tile: 132px;
+  --node: #000 var(--cut), transparent calc(var(--cut) + 0.5px);
+  --edge: transparent calc(50% - var(--rail)), #000 calc(50% - var(--rail)) calc(50% + var(--rail)),
+    transparent calc(50% + var(--rail));
+  mix-blend-mode: normal;
+  mask-image: linear-gradient(#000 0 0), radial-gradient(circle, var(--node)), radial-gradient(circle, var(--node)),
+    linear-gradient(45deg, var(--edge)), linear-gradient(-45deg, var(--edge));
+  mask-size: auto, var(--tile) var(--tile), var(--tile) var(--tile), var(--tile) var(--tile), var(--tile) var(--tile);
+  mask-position: 0 0, 0 0, calc(var(--tile) / 2) calc(var(--tile) / 2), 0 0, 0 0;
+  animation: lattice-open 460ms linear both;
+}
+.is-changing-page::view-transition-old(root) {
+  mask-composite: exclude, add, add, add;
+}
+.is-changing-page::view-transition-new(root) {
+  mask-composite: intersect, add, add, add;
+  animation-delay: 210ms;
+}
+@keyframes lattice-open {
+  0% {
+    --cut: 0px;
+    --rail: 0px;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+  40% {
+    --cut: 13px;
+    --rail: 3px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  100% {
+    --cut: 70px;
+    --rail: 24px;
+  }
+}
+/* The header holds still, so there is always something steady to look at. */
+.is-changing-page::view-transition-group(site-header) {
+  animation: none;
+  z-index: 1;
+}
+.is-changing-page::view-transition-old(site-header) {
+  display: none;
+}
+.is-changing-page::view-transition-new(site-header) {
+  animation: none;
+}

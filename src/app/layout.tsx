@@ -8,6 +8,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { ContactModalProvider } from "@/components/contact/ContactModalContext";
 import ContactModal from "@/components/contact/ContactModal";
 import BackToTop from "@/components/BackToTop";
+import PageTransition from "@/components/PageTransition";
 import { SITE } from "@/site";
 import { SERVICES } from "@/data/content";
 import { FEED_ALTERNATE } from "@/lib/seo";
@@ -189,7 +190,7 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${brand.variable} ${heading.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${brand.variable} ${heading.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <ContactModalProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />
@@ -207,6 +208,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ContactModal />
         <BackToTop />
+        <PageTransition />
         </ContactModalProvider>
       </body>
     </html>
