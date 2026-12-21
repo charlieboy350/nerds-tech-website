@@ -302,3 +302,108 @@ h1, h2, h3, h4,
     transition: opacity 150ms ease;
   }
 }
+
+/* ---------- 404: the unplugged network ---------- */
+.nf-lattice {
+  --nf-edge: 6px;
+  --nf-node: 10.5px;
+}
+@media (max-width: 639px) {
+  .nf-lattice {
+    --nf-edge: 7px;
+    --nf-node: 12.5px;
+  }
+}
+.nf-edge {
+  stroke: var(--color-ink-line);
+  stroke-width: var(--nf-edge);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  transition: stroke 0.5s ease;
+}
+.nf-edge.is-live {
+  stroke: url(#nf-current);
+}
+.nf-node {
+  r: var(--nf-node);
+  fill: var(--color-ink-line);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+  transition: fill 0.5s ease;
+}
+.nf-node.is-live {
+  fill: url(#nf-current);
+}
+.nf-cable {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: var(--nf-edge);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nf-appear 0.3s ease 0.8s backwards;
+}
+.nf-pulse {
+  r: calc(var(--nf-node) * 0.55);
+  fill: var(--color-paper);
+}
+.nf-spark {
+  fill: var(--color-paper);
+}
+.nf-socket {
+  r: calc(var(--nf-node) * 1.5);
+  fill: var(--color-ink);
+  stroke: var(--color-signal);
+  stroke-width: 3px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nf-beckon 1.8s ease-in-out infinite;
+}
+.nf-plug {
+  outline: none;
+  touch-action: none;
+  animation: nf-appear 0.3s ease 1s backwards;
+}
+.is-loose .nf-plug {
+  cursor: grab;
+}
+.is-loose .nf-plug:active {
+  cursor: grabbing;
+}
+.nf-plug-hit {
+  r: 48px;
+  fill: transparent;
+}
+@media (max-width: 639px) {
+  .nf-plug-hit {
+    r: 70px;
+  }
+}
+.nf-plug-ring {
+  r: calc(var(--nf-node) * 1.7);
+  fill: var(--color-signal);
+  transition: r 0.2s ease;
+}
+.nf-plug-core {
+  r: calc(var(--nf-node) * 0.7);
+  fill: var(--color-ink);
+}
+.is-loose .nf-plug:hover .nf-plug-ring {
+  r: calc(var(--nf-node) * 2.1);
+}
+.nf-plug:focus-visible .nf-plug-ring {
+  stroke: var(--color-paper);
+  stroke-width: 5px;
+}
+@keyframes nf-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nf-beckon {
+  50% {
+    transform: scale(1.35);
+  }
+}
