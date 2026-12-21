@@ -4,7 +4,7 @@ Official website for **NerdsTech** (nerdstech.co) — AI automation, web design 
 
 Built with **Next.js 16** (App Router), **React 19**, **Tailwind CSS v4** and Framer Motion.
 
-Brand system: **The Network**. The logo's node lattice is the one graphic device; cool paper `#F4F7FC`, navy ink `#0A1430`, logo cyan `#49C6E7` and steel `#5C7CBF`, set in Bricolage Grotesque. Tokens live in `src/app/globals.css`; service clusters in `src/data/clusters.ts`.
+Brand system: **The Network**. The logo's node lattice is the one graphic device; deep blue `#006199`, sky `#8ACFF8`, yellow `#F4EB6C` and gold `#FFD444` on a pale sky paper, with navy text; titles in GT Ultra Median, body in Modern Era. Tokens live in `src/app/globals.css`; service clusters in `src/data/clusters.ts`.
 
 ## Getting started
 
